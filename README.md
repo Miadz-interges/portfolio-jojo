@@ -238,6 +238,20 @@ Sur téléphone et tablette (`pointer: coarse`) :
 📖 https://developer.mozilla.org/fr/docs/Web/API/Fullscreen_API ·
 https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps
 
+## 7 quater. Le gacha : tirage d'un projet au hasard (`js/gacha.js`)
+
+Sur la page Projets, la bannière **召喚 « Invocation de projet »** tire un projet au hasard.
+- **Tirage pondéré** : on tire d'abord une rareté selon les taux (SSR 15 %, SR 35 %, R 50 %),
+  puis un projet de cette rareté. La rareté de chaque projet est dans le HTML :
+  `<article data-rarity="SSR">`. Le même projet ne peut pas sortir deux fois de suite.
+- **Animation par étapes** : chaque étape ajoute une classe CSS à la `<dialog>`
+  (`is-charging` → `is-beam` → `is-hype` pour une SSR → `is-revealed`), et le CSS anime le reste.
+  La couleur du rayon annonce la rareté avant la révélation, comme dans les vrais jeux.
+- **Retournement de carte** : deux faces superposées, `backface-visibility: hidden`, et on
+  anime `rotate: y 180deg`.
+- **« Passer »** (ou Échap) : toutes les attentes se terminent d'un coup, et on saute à la révélation.
+- **« Ouvrir le dossier »** ouvre la modale « Stand » du projet tiré.
+
 ## 8. Autres techniques CSS à étudier dans le projet
 
 | Technique | Où la voir | Doc |

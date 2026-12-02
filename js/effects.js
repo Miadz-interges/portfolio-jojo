@@ -244,7 +244,7 @@
   const SFX = ["ドン!", "バン!", "ドドン!", "ゴッ!", "バーン!"];
   document.addEventListener("pointerdown", (event) => {
     if (reduceMotion || !isJojo()) return;
-    if (!event.target.closest(".btn, .gacha-btn, .project__open, .site-nav a, .theme-toggle, .chapters a")) return;
+    if (!event.target.closest(".btn, .gacha-btn, .gacha-pull, .project__open, .site-nav a, .theme-toggle, .chapters a")) return;
     const burst = document.createElement("span");
     burst.className = "burst";
     burst.setAttribute("aria-hidden", "true");

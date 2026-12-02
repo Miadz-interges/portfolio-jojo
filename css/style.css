@@ -1723,3 +1723,259 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   .id-card__stats { display: none; }
   .id-card__portrait { width: 110px; }
 }
+
+
+/* =========================================================================
+   15. GACHA — bannière + invocation (voir js/gacha.js)
+   Chaque étape de l'invocation est une classe sur la <dialog> :
+   .is-charging → .is-beam → (.is-hype si SSR) → .is-revealed
+   ========================================================================= */
+
+/* --- Bannière sur la page Projets --- */
+.gacha-banner {
+  --d: 18px; --f: 18px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  margin-top: 18px;
+  padding: 34px 28px;
+  color: #fff;
+  scroll-margin-top: 90px;
+  --panel-bg:
+    repeating-conic-gradient(from 0deg at 12% 50%, rgba(255, 255, 255, .07) 0 4deg, transparent 4deg 12deg),
+    linear-gradient(110deg, #4b1f8f, #b8327a 60%, #ffb02e);
+}
+.gacha-banner__art {
+  font: 900 clamp(2.6rem, 6vw, 4rem) / 1 var(--font-jp);
+  color: var(--yellow);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--ink);
+  rotate: -6deg;
+}
+.gacha-banner__tag { margin: 0; font: 900 .75rem var(--font-jp); letter-spacing: .1em; color: var(--yellow); }
+.gacha-banner__title { margin: 2px 0 4px; font-size: clamp(1.8rem, 4vw, 2.6rem); -webkit-text-stroke: 1.5px var(--ink); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--ink); }
+.gacha-banner__rates { margin: 0; font-size: .9rem; }
+.r-ssr { color: #fff; background: linear-gradient(90deg, #ff5fa8, #ffd84a, #2fd3c1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.r-sr { color: #ffd84a; }
+.r-r { color: #8ff3e8; }
+.gacha-pull {
+  display: grid;
+  justify-items: center;
+  padding: 12px 34px;
+  font: 1.8rem var(--font-title);
+  letter-spacing: .06em;
+  color: var(--ink);
+  background: linear-gradient(180deg, #fff3a6, var(--yellow) 45%, #ffb02e);
+  border: 0;
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  cursor: pointer;
+  animation: start-blink 1.6s ease-in-out infinite;
+  transition: scale .2s var(--ease-punch);
+}
+.gacha-pull small { font: 900 .8rem var(--font-jp); letter-spacing: .2em; }
+.gacha-pull:hover, .gacha-pull:focus-visible { scale: 1.06; }
+@media (max-width: 700px) {
+  .gacha-banner { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; }
+}
+
+/* --- La fenêtre d'invocation (plein écran) --- */
+.gacha-summon {
+  --rc: #2fd3c1;                                   /* couleur de rareté : R turquoise */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: #fff;
+  background: radial-gradient(circle at 50% 50%, #3a1670, #0d0618 75%);
+}
+.gacha-summon[data-rarity="SR"]  { --rc: #ffc93c; }  /* SR : doré */
+.gacha-summon[data-rarity="SSR"] { --rc: #ff5fa8; }  /* SSR : rose + arc-en-ciel */
+.gacha-summon[open] { display: grid; grid-template: 100% / 100%; place-items: center; }   /* une seule case = l'écran */
+.gacha-summon::backdrop { background: #0d0618; }
+.gacha-summon > * { grid-area: 1 / 1; }            /* tout est empilé au centre */
+
+.gs__rays {
+  position: absolute;                              /* hors de la grille : sa taille géante ne l'élargit pas */
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 220vmax;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .06) 0 4deg, transparent 4deg 12deg);
+  animation: rays-spin 14s linear infinite;
+}
+.gs__circle { width: min(70vmin, 420px); opacity: 0; scale: .3; }
+.gs__circle svg { width: 100%; animation: rays-spin 6s linear infinite; }
+.gs__circle svg * { fill: none; stroke: var(--rc); stroke-width: 2.5; filter: drop-shadow(0 0 6px var(--rc)); }
+.gs__chant {
+  margin: 0;
+  align-self: end;
+  padding-bottom: 12vh;
+  font: 900 clamp(2rem, 7vmin, 3.4rem) var(--font-jp);
+  color: var(--violet);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  opacity: 0;
+}
+.gs__beam {
+  position: absolute;
+  left: 50%;
+  top: -20vh;
+  margin-left: calc(min(40vw, 260px) / -2);
+  width: min(40vw, 260px);
+  height: 140vh;
+  opacity: 0;
+  scale: 0 1;
+  background: linear-gradient(90deg, transparent, var(--rc) 30%, #fff 50%, var(--rc) 70%, transparent);
+  filter: blur(6px);
+}
+.gacha-summon[data-rarity="SSR"] .gs__beam {
+  background: linear-gradient(90deg, transparent, #ff5fa8 20%, #ffd84a 40%, #fff 50%, #2fd3c1 60%, #9b6bdf 80%, transparent);
+}
+.gs__rarity {
+  margin: 0;
+  align-self: start;
+  padding-top: 8vh;
+  font: clamp(3.5rem, 16vmin, 8rem) / 1 var(--font-title);
+  letter-spacing: .05em;
+  color: #fff;
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 0 30px var(--rc), 6px 6px 0 var(--ink);
+  opacity: 0;
+  z-index: 3;
+}
+
+/* La carte : deux faces, retournement 3D */
+.gs__card {
+  position: relative;
+  width: min(300px, 72vw);
+  aspect-ratio: 5 / 7;
+  perspective: 1000px;
+  opacity: 0;
+  translate: 0 -120vh;
+  z-index: 2;
+}
+.gs__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;                   /* on ne voit pas l'envers d'une face */
+  transition: rotate .7s var(--ease-punch);
+  border: 4px solid var(--ink);
+  box-shadow: 0 0 0 4px var(--rc), 0 0 40px var(--rc);
+}
+.gs__back {
+  display: grid;
+  place-items: center;
+  rotate: y 0deg;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .12) 0 6deg, transparent 6deg 16deg),
+    linear-gradient(160deg, #4b1f8f, #1b0f2e);
+}
+.gs__back span {
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 78px;
+  font: 2.4rem var(--font-title);
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--yellow), #ffb02e);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.gs__front {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 14px 14px;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  rotate: y 180deg;
+}
+.gs__cover { height: 38%; margin: 0 -14px 4px; font-size: clamp(1.4rem, 6vmin, 2.2rem); }
+.gs__stars { margin: 0; font: 1.3rem var(--font-title); letter-spacing: .06em; color: var(--magenta); }
+.gs__title { margin: 0; font-size: 1.5rem; line-height: 1.05; }
+.gs__status { margin: 0; }
+.gacha-summon[data-rarity="SSR"] .gs__face { box-shadow: 0 0 0 4px #fff, 0 0 0 8px #ff5fa8, 0 0 50px #ffd84a; }
+
+.gs__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  align-self: end;
+  padding: 0 16px max(22px, env(safe-area-inset-bottom));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.gs__actions .btn { font-size: 1.15rem; padding: 8px 18px; }
+.gs__close { padding: 8px 14px; font: 700 .9rem var(--font-body); color: #fff; background: rgba(0, 0, 0, .4); border: 2px solid rgba(255, 255, 255, .5); cursor: pointer; }
+.gs__skip {
+  align-self: start;
+  justify-self: end;
+  margin: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 0 0;
+  padding: 6px 14px;
+  font: 1rem var(--font-title);
+  letter-spacing: .08em;
+  color: #fff;
+  background: rgba(0, 0, 0, .45);
+  border: 0;
+  cursor: pointer;
+  z-index: 4;
+}
+
+/* --- Étapes --- */
+.gacha-summon.is-charging .gs__circle { animation: circle-in .6s var(--ease-punch) forwards, circle-pulse .5s ease-in-out .6s infinite alternate; }
+.gacha-summon.is-charging .gs__chant { animation: chant 1.1s ease-out forwards; }
+@keyframes circle-in { to { opacity: 1; scale: 1; } }
+@keyframes circle-pulse { to { scale: 1.06; } }
+@keyframes chant {
+  0% { opacity: 0; translate: 0 20px; }
+  20%, 80% { opacity: 1; translate: 0 0; }
+  30%, 50%, 70% { translate: -3px 2px; }
+  40%, 60% { translate: 3px -2px; }
+  100% { opacity: 0; }
+}
+.gacha-summon.is-beam .gs__beam { animation: beam .9s ease-out forwards; }
+@keyframes beam { 0% { opacity: 0; scale: 0 1; } 30% { opacity: 1; scale: 1 1; } 100% { opacity: .35; scale: .6 1; } }
+.gacha-summon.is-beam .gs__card { animation: card-drop .55s var(--ease-punch) .25s forwards; }
+@keyframes card-drop { to { opacity: 1; translate: 0 0; } }
+.gacha-summon.is-beam .gs__circle { animation: circle-out .5s ease-in forwards; }
+@keyframes circle-out { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 2.2; } }
+.gacha-summon.is-hype .gs__rarity { animation: sfx-pop .35s cubic-bezier(.2, 1.8, .4, 1) forwards; }
+.gacha-summon.is-hype { animation: shake .38s linear 2; }
+.gacha-summon.is-revealed .gs__card { opacity: 1; translate: 0 0; animation: none; }
+.gacha-summon.is-revealed .gs__back { rotate: y -180deg; }
+.gacha-summon.is-revealed .gs__front { rotate: y 0deg; }
+.gacha-summon.is-revealed .gs__beam { opacity: .3; scale: .6 1; animation: none; }
+.gacha-summon.is-revealed .gs__circle, .gacha-summon.is-revealed .gs__chant { opacity: 0; animation: none; }
+.gacha-summon.is-revealed .gs__rarity { opacity: 1; animation: none; }
+.gacha-summon.is-revealed .gs__actions { opacity: 1; pointer-events: auto; transition: opacity .3s .5s; }
+.gacha-summon.is-revealed .gs__skip { display: none; }
+
+/* Téléphone couché : carte plus petite, boutons sur le côté */
+@media (orientation: landscape) and (max-height: 520px) {
+  .gs__card { width: auto; height: 78vh; }
+  .gs__rarity { justify-self: start; align-self: center; padding: 0 0 0 5vw; font-size: 4rem; }
+  .gs__actions { justify-self: end; align-self: center; flex-direction: column; padding-right: max(20px, env(safe-area-inset-right)); }
+  .gs__title { font-size: 1.15rem; }
+  .gs__front .tags { display: none; }
+}
+
+/* Thème sobre : bannière simple, révélation directe */
+[data-style="sobre"] .gacha-banner { color: var(--ink); }
+[data-style="sobre"] .gacha-banner__art { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; rotate: 0deg; }
+[data-style="sobre"] .gacha-banner__title { -webkit-text-stroke: 0; text-shadow: none; }
+[data-style="sobre"] .gacha-banner__tag { color: var(--purple); }
+[data-style="sobre"] .gacha-pull { clip-path: none; border-radius: 10px; background: var(--pink); color: #fff; font-family: var(--font-body); font-weight: 700; font-size: 1.2rem; animation: none; }
+[data-style="sobre"] .gacha-summon { background: rgba(20, 25, 40, .85); }
+[data-style="sobre"] .gs__rays, [data-style="sobre"] .gs__beam { display: none; }

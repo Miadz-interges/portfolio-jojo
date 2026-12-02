@@ -732,14 +732,14 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 
 
 /* =========================================================================
-   9. THÈME SOBRE
+   9. THÈME VOLLEY (noir et orange, sans flash)
    -------------------------------------------------------------------------
    Activé quand <html data-style="sobre">. On redéfinit d'abord les variables
    (couleurs, polices, bordures), puis on "éteint" les effets JoJo un par un.
    👉 Pour changer les couleurs du thème sobre : modifie les variables ci-dessous.
    👉 Pour changer le thème par défaut : data-style="jojo" ou "sobre" sur <html>.
    ========================================================================= */
-[data-style="sobre"] {
+[data-style="volley"] {
   --ink: #1d2330;          /* texte */
   --paper: #ffffff;        /* cartes */
   --pink: #2b59c3;         /* couleur d'accent (boutons, lien actif) */
@@ -754,22 +754,22 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 8px 24px rgba(20, 30, 60, .06);
   --shard-bg: #f4f6fa;     /* écran d'attente pendant le fondu entre pages */
 }
-[data-style="sobre"] { --page-bg: #f4f6fa; }
-[data-style="sobre"] h1, [data-style="sobre"] h2, [data-style="sobre"] h3 { font-weight: 700; letter-spacing: -.01em; }
+[data-style="volley"] { --page-bg: #f4f6fa; }
+[data-style="volley"] h1, [data-style="volley"] h2, [data-style="volley"] h3 { font-weight: 700; letter-spacing: -.01em; }
 
 /* Effets décoratifs masqués */
-[data-style="sobre"] .go,
-[data-style="sobre"] .sfx,
-[data-style="sobre"] .stand-modal__cry,
-[data-style="sobre"] .tbc,
-[data-style="sobre"] .town { display: none; }
-[data-style="sobre"] .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 40px; }
+[data-style="volley"] .go,
+[data-style="volley"] .sfx,
+[data-style="volley"] .stand-modal__cry,
+[data-style="volley"] .tbc,
+[data-style="volley"] .town { display: none; }
+[data-style="volley"] .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 40px; }
 
 /* Titres : plus de contour, d'ombre ni d'inclinaison */
-[data-style="sobre"] .title-manga,
-[data-style="sobre"] .title-section,
-[data-style="sobre"] .group-title,
-[data-style="sobre"] .town__kanji {
+[data-style="volley"] .title-manga,
+[data-style="volley"] .title-section,
+[data-style="volley"] .group-title,
+[data-style="volley"] .town__kanji {
   -webkit-text-stroke: 0;
   text-shadow: none;
   transform: none;
@@ -777,17 +777,17 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   font-weight: 700;
   letter-spacing: -.02em;
 }
-[data-style="sobre"] .title-manga { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; }
-[data-style="sobre"] .group-num { display: none; }
-[data-style="sobre"] .hero__intro,
-[data-style="sobre"] .group-intro { color: var(--purple); }
+[data-style="volley"] .title-manga { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; }
+[data-style="volley"] .group-num { display: none; }
+[data-style="volley"] .hero__intro,
+[data-style="volley"] .group-intro { color: var(--purple); }
 
 /* Formes : plus d'inclinaison, coins arrondis, ombres douces */
-[data-style="sobre"] .panel,
-[data-style="sobre"] .project,
-[data-style="sobre"] .project:hover { transform: none; border-radius: 12px; }
-[data-style="sobre"] .project:hover { box-shadow: 0 2px 4px rgba(20, 30, 60, .08), 0 14px 34px rgba(20, 30, 60, .1); }
-[data-style="sobre"] .project__cover {
+[data-style="volley"] .panel,
+[data-style="volley"] .project,
+[data-style="volley"] .project:hover { transform: none; border-radius: 12px; }
+[data-style="volley"] .project:hover { box-shadow: 0 2px 4px rgba(20, 30, 60, .08), 0 14px 34px rgba(20, 30, 60, .1); }
+[data-style="volley"] .project__cover {
   height: 72px;
   border-radius: 12px 12px 0 0;
   border-bottom: var(--border);
@@ -796,59 +796,59 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   color: transparent;                    /* on masque les onomatopées */
   -webkit-text-stroke: 0;
 }
-[data-style="sobre"] .site-header { background: #fff; border-bottom: var(--border); }
-[data-style="sobre"] .logo span { color: var(--pink); }
-[data-style="sobre"] .site-nav a,
-[data-style="sobre"] .chapters a,
-[data-style="sobre"] .btn,
-[data-style="sobre"] .project__open,
-[data-style="sobre"] .theme-toggle,
-[data-style="sobre"] .stand-badge,
-[data-style="sobre"] .tags li {
+[data-style="volley"] .site-header { background: #fff; border-bottom: var(--border); }
+[data-style="volley"] .logo span { color: var(--pink); }
+[data-style="volley"] .site-nav a,
+[data-style="volley"] .chapters a,
+[data-style="volley"] .btn,
+[data-style="volley"] .project__open,
+[data-style="volley"] .theme-toggle,
+[data-style="volley"] .stand-badge,
+[data-style="volley"] .tags li {
   transform: none;
   border-radius: 8px;
   box-shadow: none;
   font-family: var(--font-body);
   letter-spacing: 0;
 }
-[data-style="sobre"] .site-nav a { font-size: 1rem; font-weight: 500; border: 1px solid transparent; background: transparent; }
-[data-style="sobre"] .site-nav a:hover { background: var(--yellow); }
-[data-style="sobre"] .site-nav a[aria-current="page"] { background: var(--pink); color: #fff; }
-[data-style="sobre"] .btn { font-size: 1rem; font-weight: 700; border: 1px solid var(--pink); }
-[data-style="sobre"] .btn--alt { background: #fff; color: var(--pink); }
-[data-style="sobre"] .btn:hover { transform: none; box-shadow: none; filter: brightness(1.08); }
-[data-style="sobre"] .project__open { font-size: .95rem; font-weight: 700; background: #fff; border: 1px solid #c8d0de; color: var(--pink); }
-[data-style="sobre"] .theme-toggle { border: 1px solid #c8d0de; background: #fff; color: var(--ink); }
-[data-style="sobre"] .stand-badge { background: var(--yellow); color: var(--purple); font-weight: 500; }
-[data-style="sobre"] .tags li { border: 0; background: var(--yellow); font-weight: 500; }
-[data-style="sobre"] .chapters a { background: #fff; color: var(--ink); border: 1px solid #c8d0de; font-size: .95rem; }
-[data-style="sobre"] .ticker { background: #fff; color: var(--purple); border-block: 1px solid #d9dee8; font-family: var(--font-body); font-size: 1rem; }
-[data-style="sobre"] .ticker__track { animation-duration: 40s; }
-[data-style="sobre"] .label,
-[data-style="sobre"] .stand-card h2,
-[data-style="sobre"] .timeline strong,
-[data-style="sobre"] .socials a,
-[data-style="sobre"] .form label,
-[data-style="sobre"] .project h3,
-[data-style="sobre"] .stand-modal__body h4 { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
-[data-style="sobre"] .project h3 { font-size: 1.25rem; }
-[data-style="sobre"] .timeline li { border-left-width: 3px; border-color: var(--pink); }
-[data-style="sobre"] .form input,
-[data-style="sobre"] .form textarea { border: 1px solid #c8d0de; box-shadow: none; border-radius: 8px; }
-[data-style="sobre"] .stand-chart .value { fill: var(--pink); fill-opacity: .25; stroke: var(--pink); }
-[data-style="sobre"] .skills { box-shadow: var(--shadow); }
-[data-style="sobre"] .skills__list dd { color: var(--purple); }
-[data-style="sobre"] .stand-chart .stat-grade--s { fill: var(--pink); }
-[data-style="sobre"] .stand-chart .stat-grade { font-family: var(--font-body); font-weight: 700; fill: var(--pink); stroke: none; font-size: 20px; }
+[data-style="volley"] .site-nav a { font-size: 1rem; font-weight: 500; border: 1px solid transparent; background: transparent; }
+[data-style="volley"] .site-nav a:hover { background: var(--yellow); }
+[data-style="volley"] .site-nav a[aria-current="page"] { background: var(--pink); color: #fff; }
+[data-style="volley"] .btn { font-size: 1rem; font-weight: 700; border: 1px solid var(--pink); }
+[data-style="volley"] .btn--alt { background: #fff; color: var(--pink); }
+[data-style="volley"] .btn:hover { transform: none; box-shadow: none; filter: brightness(1.08); }
+[data-style="volley"] .project__open { font-size: .95rem; font-weight: 700; background: #fff; border: 1px solid #c8d0de; color: var(--pink); }
+[data-style="volley"] .theme-toggle { border: 1px solid #c8d0de; background: #fff; color: var(--ink); }
+[data-style="volley"] .stand-badge { background: var(--yellow); color: var(--purple); font-weight: 500; }
+[data-style="volley"] .tags li { border: 0; background: var(--yellow); font-weight: 500; }
+[data-style="volley"] .chapters a { background: #fff; color: var(--ink); border: 1px solid #c8d0de; font-size: .95rem; }
+[data-style="volley"] .ticker { background: #fff; color: var(--purple); border-block: 1px solid #d9dee8; font-family: var(--font-body); font-size: 1rem; }
+[data-style="volley"] .ticker__track { animation-duration: 40s; }
+[data-style="volley"] .label,
+[data-style="volley"] .stand-card h2,
+[data-style="volley"] .timeline strong,
+[data-style="volley"] .socials a,
+[data-style="volley"] .form label,
+[data-style="volley"] .project h3,
+[data-style="volley"] .stand-modal__body h4 { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
+[data-style="volley"] .project h3 { font-size: 1.25rem; }
+[data-style="volley"] .timeline li { border-left-width: 3px; border-color: var(--pink); }
+[data-style="volley"] .form input,
+[data-style="volley"] .form textarea { border: 1px solid #c8d0de; box-shadow: none; border-radius: 8px; }
+[data-style="volley"] .stand-chart .value { fill: var(--pink); fill-opacity: .25; stroke: var(--pink); }
+[data-style="volley"] .skills { box-shadow: var(--shadow); }
+[data-style="volley"] .skills__list dd { color: var(--purple); }
+[data-style="volley"] .stand-chart .stat-grade--s { fill: var(--pink); }
+[data-style="volley"] .stand-chart .stat-grade { font-family: var(--font-body); font-weight: 700; fill: var(--pink); stroke: none; font-size: 20px; }
 
 /* Modale sobre : simple fondu + léger glissement */
-[data-style="sobre"] .stand-modal::backdrop { background: rgba(20, 25, 40, .5); }
-[data-style="sobre"] .stand-modal__panel { border-radius: 14px; box-shadow: 0 24px 60px rgba(20, 30, 60, .25); }
-[data-style="sobre"] .stand-modal[open] .stand-modal__frame { animation: soft-in .25s ease-out both; }
-[data-style="sobre"] .stand-modal[open] .stand-modal__panel { animation: none; }
-[data-style="sobre"] .stand-modal.is-closing .stand-modal__frame { animation: soft-in .18s ease-in reverse forwards; }
-[data-style="sobre"] .stand-modal__cover { height: 56px; border-radius: 14px 14px 0 0; }
-[data-style="sobre"] .stand-modal__close { top: 8px; right: 8px; background: #fff; color: var(--ink); border: 1px solid #c8d0de; border-radius: 50%; }
+[data-style="volley"] .stand-modal::backdrop { background: rgba(20, 25, 40, .5); }
+[data-style="volley"] .stand-modal__panel { border-radius: 14px; box-shadow: 0 24px 60px rgba(20, 30, 60, .25); }
+[data-style="volley"] .stand-modal[open] .stand-modal__frame { animation: soft-in .25s ease-out both; }
+[data-style="volley"] .stand-modal[open] .stand-modal__panel { animation: none; }
+[data-style="volley"] .stand-modal.is-closing .stand-modal__frame { animation: soft-in .18s ease-in reverse forwards; }
+[data-style="volley"] .stand-modal__cover { height: 56px; border-radius: 14px 14px 0 0; }
+[data-style="volley"] .stand-modal__close { top: 8px; right: 8px; background: #fff; color: var(--ink); border: 1px solid #c8d0de; border-radius: 50%; }
 @keyframes soft-in { from { opacity: 0; transform: translateY(12px); } }
 
 /* Animations réduites : la modale apparaît sans mouvement */
@@ -978,20 +978,20 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
 
 /* --- g) Version sobre : mêmes idées, en plus discret ----------------------- */
-[data-style="sobre"] .reveal,
-[data-style="sobre"] .title-manga.reveal,
-[data-style="sobre"] .title-section.reveal,
-[data-style="sobre"] .panel.reveal { animation-name: reveal-soft; animation-duration: .5s; animation-timing-function: var(--ease-out); }
+[data-style="volley"] .reveal,
+[data-style="volley"] .title-manga.reveal,
+[data-style="volley"] .title-section.reveal,
+[data-style="volley"] .panel.reveal { animation-name: reveal-soft; animation-duration: .5s; animation-timing-function: var(--ease-out); }
 @keyframes reveal-soft { from { opacity: 0; translate: 0 14px; } }
-[data-style="sobre"] .project { rotate: 0deg; transform: none; }
-[data-style="sobre"] .project:hover { scale: 1.015; }
-[data-style="sobre"] .project:hover .project__cover,
-[data-style="sobre"] .project:hover .project__cover-text { animation: none; }
+[data-style="volley"] .project { rotate: 0deg; transform: none; }
+[data-style="volley"] .project:hover { scale: 1.015; }
+[data-style="volley"] .project:hover .project__cover,
+[data-style="volley"] .project:hover .project__cover-text { animation: none; }
 @supports (animation-timeline: view()) {
-  [data-style="sobre"] .projects .project { animation-name: card-in-soft; }
+  [data-style="volley"] .projects .project { animation-name: card-in-soft; }
   @keyframes card-in-soft { from { opacity: 0; translate: 0 30px; } }
 }
-[data-style="sobre"] .stand-chart .stat-grade { animation-name: reveal-soft; }
+[data-style="volley"] .stand-chart .stat-grade { animation-name: reveal-soft; }
 
 /* --- h) Accessibilité : moins d'animations demandées ---------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -1078,15 +1078,15 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   .id-card__facts dd { margin-bottom: 6px; }
 }
 
-/* Thème sobre */
-[data-style="sobre"] .title-jp { color: var(--purple); text-shadow: none; font-weight: 500; font-family: var(--font-body); }
-[data-style="sobre"] .id-card__portrait { rotate: 0deg; border-radius: 12px; box-shadow: none; border: 0; background: var(--violet); }
-[data-style="sobre"] .id-card__portrait span { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-family: var(--font-body); font-weight: 700; }
-[data-style="sobre"] .id-card__name,
-[data-style="sobre"] .contact-card__title { font-family: var(--font-body); font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
-[data-style="sobre"] .id-card__stats li { transform: none; border-radius: 10px; background: var(--yellow); color: var(--ink); }
-[data-style="sobre"] .id-card__stats strong { font-family: var(--font-body); font-weight: 700; color: var(--pink); font-size: 1.5rem; }
-[data-style="sobre"] .town__caption { display: none; }
+/* Thème volley */
+[data-style="volley"] .title-jp { color: var(--purple); text-shadow: none; font-weight: 500; font-family: var(--font-body); }
+[data-style="volley"] .id-card__portrait { rotate: 0deg; border-radius: 12px; box-shadow: none; border: 0; background: var(--violet); }
+[data-style="volley"] .id-card__portrait span { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-family: var(--font-body); font-weight: 700; }
+[data-style="volley"] .id-card__name,
+[data-style="volley"] .contact-card__title { font-family: var(--font-body); font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+[data-style="volley"] .id-card__stats li { transform: none; border-radius: 10px; background: var(--yellow); color: var(--ink); }
+[data-style="volley"] .id-card__stats strong { font-family: var(--font-body); font-weight: 700; color: var(--pink); font-size: 1.5rem; }
+[data-style="volley"] .town__caption { display: none; }
 
 
 /* =========================================================================
@@ -1480,42 +1480,42 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   .site-footer { padding-bottom: 20px; }
 }
 
-/* --- h) Thème sobre : on revient à des blocs rectangulaires propres -------- */
-[data-style="sobre"] .panel,
-[data-style="sobre"] .gacha-btn,
-[data-style="sobre"] .group-title,
-[data-style="sobre"] .chapters a,
-[data-style="sobre"] .site-nav a,
-[data-style="sobre"] .hud__chip,
-[data-style="sobre"] .theme-toggle,
-[data-style="sobre"] .id-card__portrait,
-[data-style="sobre"] .id-card__stats li { clip-path: none; }
-[data-style="sobre"] .panel { background: var(--paper); border: var(--border); box-shadow: var(--shadow); }
-[data-style="sobre"] .panel::before,
-[data-style="sobre"] .gacha-btn::before,
-[data-style="sobre"] .gacha-btn::after,
-[data-style="sobre"] .gacha-btn__new,
-[data-style="sobre"] .id-card__rarity,
-[data-style="sobre"] .id-card__stars,
-[data-style="sobre"] .logo__badge + .logo__txt small { display: none; }
-[data-style="sobre"] .manga { gap: 20px; }
-[data-style="sobre"] .cut-hero .title-manga { color: var(--ink); }
-[data-style="sobre"] .cut-stand { color: var(--ink); }
-[data-style="sobre"] .cut-stand__name { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-family: var(--font-body); }
-[data-style="sobre"] .cut-stand__stats dt { font-family: var(--font-body); font-weight: 700; color: var(--purple); }
-[data-style="sobre"] .gacha-btn { background: #fff; border: 1px solid #d9dee8; border-radius: 12px; box-shadow: var(--shadow); color: var(--ink); }
-[data-style="sobre"] .gacha-btn__icon { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-size: 2rem; }
-[data-style="sobre"] .gacha-btn__txt strong { font-family: var(--font-body); font-weight: 700; font-size: 1.3rem; }
-[data-style="sobre"] .site-header { background: #fff; color: var(--ink); border-bottom: var(--border); }
-[data-style="sobre"] .logo { color: var(--ink); }
-[data-style="sobre"] .logo__badge { clip-path: none; border-radius: 10px; background: var(--pink); color: #fff; font-family: var(--font-body); font-weight: 700; }
-[data-style="sobre"] .site-nav a { background: transparent; color: var(--ink); border-radius: 8px; font-family: var(--font-body); font-weight: 500; font-size: 1rem; letter-spacing: 0; scale: 1; }
-[data-style="sobre"] .site-nav a small { display: none; }
-[data-style="sobre"] .site-nav a:hover { background: var(--yellow); }
-[data-style="sobre"] .site-nav a[aria-current="page"] { background: var(--pink); color: #fff; }
-[data-style="sobre"] .hud__chip { background: var(--yellow); color: var(--purple); border-radius: 8px; }
-[data-style="sobre"] .group-title { background: transparent; padding: 0; }
-@media (max-width: 700px) { [data-style="sobre"] .site-nav { background: #fff; border-top: var(--border); } }
+/* --- h) Thème volley : on revient à des blocs rectangulaires propres -------- */
+[data-style="volley"] .panel,
+[data-style="volley"] .gacha-btn,
+[data-style="volley"] .group-title,
+[data-style="volley"] .chapters a,
+[data-style="volley"] .site-nav a,
+[data-style="volley"] .hud__chip,
+[data-style="volley"] .theme-toggle,
+[data-style="volley"] .id-card__portrait,
+[data-style="volley"] .id-card__stats li { clip-path: none; }
+[data-style="volley"] .panel { background: var(--paper); border: var(--border); box-shadow: var(--shadow); }
+[data-style="volley"] .panel::before,
+[data-style="volley"] .gacha-btn::before,
+[data-style="volley"] .gacha-btn::after,
+[data-style="volley"] .gacha-btn__new,
+[data-style="volley"] .id-card__rarity,
+[data-style="volley"] .id-card__stars,
+[data-style="volley"] .logo__badge + .logo__txt small { display: none; }
+[data-style="volley"] .manga { gap: 20px; }
+[data-style="volley"] .cut-hero .title-manga { color: var(--ink); }
+[data-style="volley"] .cut-stand { color: var(--ink); }
+[data-style="volley"] .cut-stand__name { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-family: var(--font-body); }
+[data-style="volley"] .cut-stand__stats dt { font-family: var(--font-body); font-weight: 700; color: var(--purple); }
+[data-style="volley"] .gacha-btn { background: #fff; border: 1px solid #d9dee8; border-radius: 12px; box-shadow: var(--shadow); color: var(--ink); }
+[data-style="volley"] .gacha-btn__icon { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-size: 2rem; }
+[data-style="volley"] .gacha-btn__txt strong { font-family: var(--font-body); font-weight: 700; font-size: 1.3rem; }
+[data-style="volley"] .site-header { background: #fff; color: var(--ink); border-bottom: var(--border); }
+[data-style="volley"] .logo { color: var(--ink); }
+[data-style="volley"] .logo__badge { clip-path: none; border-radius: 10px; background: var(--pink); color: #fff; font-family: var(--font-body); font-weight: 700; }
+[data-style="volley"] .site-nav a { background: transparent; color: var(--ink); border-radius: 8px; font-family: var(--font-body); font-weight: 500; font-size: 1rem; letter-spacing: 0; scale: 1; }
+[data-style="volley"] .site-nav a small { display: none; }
+[data-style="volley"] .site-nav a:hover { background: var(--yellow); }
+[data-style="volley"] .site-nav a[aria-current="page"] { background: var(--pink); color: #fff; }
+[data-style="volley"] .hud__chip { background: var(--yellow); color: var(--purple); border-radius: 8px; }
+[data-style="volley"] .group-title { background: transparent; padding: 0; }
+@media (max-width: 700px) { [data-style="volley"] .site-nav { background: #fff; border-top: var(--border); } }
 
 /* --- i) Retouches ----------------------------------------------------------- */
 .logo .logo__txt, .logo .logo__badge { letter-spacing: normal; }
@@ -1541,8 +1541,8 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   .cut-hero .title-manga { font-size: clamp(2rem, 10vw, 2.6rem); }
   .profile > .panel { padding-right: 24px; }
 }
-[data-style="sobre"] .hero-stats li { clip-path: none; border-radius: 10px; background: var(--yellow); color: var(--ink); }
-[data-style="sobre"] .hero-stats strong { font-family: var(--font-body); font-weight: 700; color: var(--pink); font-size: 1.4rem; }
+[data-style="volley"] .hero-stats li { clip-path: none; border-radius: 10px; background: var(--yellow); color: var(--ink); }
+[data-style="volley"] .hero-stats strong { font-family: var(--font-body); font-weight: 700; color: var(--pink); font-size: 1.4rem; }
 
 
 /* =========================================================================
@@ -1971,14 +1971,14 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   .gs__front .tags { display: none; }
 }
 
-/* Thème sobre : bannière simple, révélation directe */
-[data-style="sobre"] .gacha-banner { color: var(--ink); }
-[data-style="sobre"] .gacha-banner__art { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; rotate: 0deg; }
-[data-style="sobre"] .gacha-banner__title { -webkit-text-stroke: 0; text-shadow: none; }
-[data-style="sobre"] .gacha-banner__tag { color: var(--purple); }
-[data-style="sobre"] .gacha-pull { clip-path: none; border-radius: 10px; background: var(--pink); color: #fff; font-family: var(--font-body); font-weight: 700; font-size: 1.2rem; animation: none; }
-[data-style="sobre"] .gacha-summon { background: rgba(20, 25, 40, .85); }
-[data-style="sobre"] .gs__rays, [data-style="sobre"] .gs__beam { display: none; }
+/* Thème volley : bannière simple, révélation directe */
+[data-style="volley"] .gacha-banner { color: var(--ink); }
+[data-style="volley"] .gacha-banner__art { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; rotate: 0deg; }
+[data-style="volley"] .gacha-banner__title { -webkit-text-stroke: 0; text-shadow: none; }
+[data-style="volley"] .gacha-banner__tag { color: var(--purple); }
+[data-style="volley"] .gacha-pull { clip-path: none; border-radius: 10px; background: var(--pink); color: #fff; font-family: var(--font-body); font-weight: 700; font-size: 1.2rem; animation: none; }
+[data-style="volley"] .gacha-summon { background: rgba(20, 25, 40, .85); }
+[data-style="volley"] .gs__rays, [data-style="volley"] .gs__beam { display: none; }
 
 /* --- Onomatopées flottantes de l'invocation --- */
 .gs__sfx { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
@@ -2094,3 +2094,172 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 .gacha-summon.is-frozen *:not(.gs__clock):not(.gs__world-text):not(.gs__world-text *) { animation-play-state: paused !important; }
 .gacha-summon.is-frozen .gs__clock { animation: clock-tick .3s steps(1) infinite; }
 @keyframes clock-tick { 50% { scale: 1.08; } }
+
+
+/* =========================================================================
+   16. UNIVERS VOLLEY — noir et orange, corbeaux, AUCUN FLASH
+   (activé par <html data-style="volley">, voir le bouton en haut à droite)
+   Règles d'accessibilité suivies pour l'épilepsie photosensible (WCAG 2.3.1) :
+   pas de flash, pas d'inversion de couleurs, pas de changement brusque de
+   luminosité, pas de tremblement d'écran ; seulement des mouvements fluides.
+   ========================================================================= */
+[data-style="volley"] {
+  --ink: #f3efe8;                 /* texte clair */
+  --paper: #17171b;               /* cartes sombres */
+  --pink: #ff7a1a;                /* accent orange */
+  --magenta: #ff7a1a;
+  --purple: #a7a3a0;              /* texte secondaire */
+  --violet: #26262b;
+  --teal: #26262b;
+  --yellow: #26262b;              /* fonds de pastilles */
+  --font-title: "Bebas Neue", Impact, sans-serif;
+  --border: 1px solid #2c2c31;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  --crow: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2040%22%3E%3Cpath%20d%3D%22M6%2023c6-3%2014-5%2022-4l10-2%208-6c2-1%205-1%206%201l6%202-5%202c-1%203-3%206-7%208l-8%204c-6%202-14%202-20%200l-8%203%203-5-7-3z%22/%3E%3Cpath%20d%3D%22M22%2021c2-9%209-17%2020-20-3%206-6%2012-8%2019z%22/%3E%3C/svg%3E");
+  --page-bg:
+    radial-gradient(ellipse at 50% -10%, rgba(255, 122, 26, .2), transparent 55%),
+    repeating-linear-gradient(90deg, transparent 0 159px, rgba(255, 122, 26, .05) 159px 160px),
+    #0c0c0e;
+}
+/* Titres en police sportive condensée */
+[data-style="volley"] :is(.title-manga, .title-section, .group-title, .id-card__name, .contact-card__title, .gacha-btn__txt strong, .project h3, .stand-modal__title, .gacha-banner__title, .site-nav a, .hero-stats strong, .id-card__stats strong) {
+  font-family: var(--font-title);
+  font-weight: 400;
+  letter-spacing: .03em;
+}
+[data-style="volley"] .title-manga { font-size: clamp(3rem, 9vw, 6.2rem); line-height: .9; color: var(--ink); }
+[data-style="volley"] .title-manga::first-line { color: var(--pink); }
+[data-style="volley"] .title-section { font-size: clamp(2.4rem, 6vw, 3.6rem); }
+
+/* Barre du haut, menu, pied de page */
+[data-style="volley"] .site-header { background: #0c0c0e; color: var(--ink); border-bottom: 2px solid var(--pink); }
+[data-style="volley"] .logo__badge { background: var(--pink); color: #0c0c0e; }
+[data-style="volley"] .site-nav a { color: var(--ink); font-size: 1.15rem; }
+[data-style="volley"] .site-nav a:hover { background: #1f1f24; }
+[data-style="volley"] .site-nav a[aria-current="page"] { background: var(--pink); color: #0c0c0e; }
+[data-style="volley"] .hud__chip { background: #1d1d22; color: var(--pink); }
+[data-style="volley"] .theme-toggle { background: #1d1d22; color: var(--ink); border: 1px solid #3a3a40; }
+[data-style="volley"] .site-footer { background: #0a0a0c; color: var(--purple); border-top: 2px solid var(--pink); }
+@media (max-width: 700px) { [data-style="volley"] .site-nav { background: #0c0c0e; border-top: 2px solid var(--pink); } }
+
+/* Boutons et pastilles */
+[data-style="volley"] .btn { color: #0c0c0e; }
+[data-style="volley"] .btn--alt { background: transparent; color: var(--pink); border: 1px solid var(--pink); }
+[data-style="volley"] .project__open,
+[data-style="volley"] .chapters a { background: transparent; color: var(--pink); border: 1px solid #3a3a40; }
+[data-style="volley"] .project__open:hover,
+[data-style="volley"] .chapters a:hover { border-color: var(--pink); }
+[data-style="volley"] .ticker { background: #111114; color: var(--pink); border-block: 1px solid #2c2c31; font-family: var(--font-title); font-size: 1.2rem; letter-spacing: .1em; }
+[data-style="volley"] .hero-stats strong,
+[data-style="volley"] .id-card__stats strong { color: var(--pink); }
+
+/* Cartes et vignettes */
+[data-style="volley"] .gacha-btn { background: #17171b; border: 1px solid #2c2c31; color: var(--ink); }
+[data-style="volley"] .gacha-btn:hover { border-color: var(--pink); }
+[data-style="volley"] .gacha-btn__icon { color: var(--pink); }
+[data-style="volley"] .project__cover { background: linear-gradient(100deg, rgba(255, 122, 26, .28), rgba(255, 122, 26, .04) 70%), #1d1d22; }
+[data-style="volley"] .project:hover { border-color: var(--pink); box-shadow: 0 14px 34px rgba(0, 0, 0, .5); }
+[data-style="volley"] .id-card__portrait { background: linear-gradient(160deg, #26262b, #111114); }
+[data-style="volley"] .stand-modal__close { background: #1d1d22; color: var(--ink); border-color: #3a3a40; }
+[data-style="volley"] .stand-modal::backdrop { background: rgba(0, 0, 0, .7); }
+[data-style="volley"] .gacha-summon { background: rgba(8, 8, 10, .94); }
+
+/* Corbeau en filigrane dans la grande case de l'accueil */
+[data-style="volley"] .cut-hero { overflow: hidden; }
+[data-style="volley"] .cut-hero::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -20px;
+  width: min(360px, 60%);
+  aspect-ratio: 64 / 40;
+  background: rgba(255, 122, 26, .1);
+  -webkit-mask: var(--crow) no-repeat center / contain;
+          mask: var(--crow) no-repeat center / contain;
+  pointer-events: none;
+}
+
+/* Écran d'attente entre deux pages : le même noir que le voile des corbeaux */
+[data-style="volley"].arriving body::after { background: #0c0c0e; }
+
+/* --- Transition des corbeaux (voir transition.js) ------------------------ */
+.crow-wipe { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: all; }
+.crow-wipe__veil {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 140%;
+  background: linear-gradient(90deg, transparent 0, #0c0c0e 22%, #0c0c0e 100%);   /* bord avant adouci */
+}
+.crow-wipe--in .crow-wipe__veil { translate: -100% 0; }
+.crow-wipe--out .crow-wipe__veil { translate: -22% 0; }               /* commence en couvrant tout l'écran */
+.crow-wipe--in.is-flying .crow-wipe__veil { animation: veil-in .85s cubic-bezier(.55, 0, .3, 1) .15s forwards; }
+.crow-wipe--out.is-flying .crow-wipe__veil { animation: veil-out .85s cubic-bezier(.55, 0, .3, 1) forwards; }
+@keyframes veil-in { to { translate: -22% 0; } }   /* le bord adouci sort de l écran : tout est couvert */
+@keyframes veil-out { from { translate: -22% 0; } to { translate: 100% 0; } }
+
+.crow {
+  position: absolute;
+  left: 0;
+  top: var(--y);
+  width: calc(84px * var(--s));
+  translate: -20vw 0;
+  z-index: 2;
+}
+.crow svg { display: block; width: 100%; overflow: visible; }
+.crow svg path { fill: #0b0b0d; stroke: #ff7a1a; stroke-width: 1.3; stroke-linejoin: round; }
+.crow__wing { transform-box: fill-box; transform-origin: 30% 100%; animation: wing-flap .3s ease-in-out infinite alternate; }
+@keyframes wing-flap { to { scale: 1 -.75; } }
+.crow-wipe.is-flying .crow { animation: crow-fly var(--t) cubic-bezier(.4, 0, .6, 1) var(--d) forwards; }
+@keyframes crow-fly {
+  0%   { translate: -20vw 0; }
+  50%  { translate: 50vw var(--wave); }
+  100% { translate: 120vw calc(var(--wave) * -1); }
+}
+
+/* --- Écran d'avertissement épilepsie (calme : ni rotation, ni clignotement) --- */
+.game-splash--safety { background: #101013; cursor: default; }
+.game-splash--safety .game-splash__content {
+  max-width: 600px;
+  gap: 12px;
+  color: #f3efe8;
+  animation: safety-in .4s ease-out both;
+}
+@keyframes safety-in { from { opacity: 0; translate: 0 12px; } }
+.safety__icon { margin: 0; font-size: 2.4rem; color: #ffd84a; }
+.safety__title { margin: 0; font: 700 clamp(1.3rem, 4vw, 1.8rem) var(--font-body); letter-spacing: 0; }
+.safety__text { margin: 0; line-height: 1.55; color: #d6d1cb; }
+.safety__question { margin: 6px 0 0; font-weight: 700; font-size: 1.1rem; }
+.safety__choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.safety__btn {
+  display: grid;
+  gap: 4px;
+  padding: 14px 12px;
+  font: 1rem var(--font-body);
+  color: #f3efe8;
+  background: #1d1d22;
+  border: 2px solid #3a3a40;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.safety__btn strong { font-size: 1.3rem; }
+.safety__btn span { font-size: .85rem; color: #bdb7b0; }
+.safety__btn--volley { border-color: #ff7a1a; }
+.safety__btn--volley strong { color: #ff7a1a; }
+.safety__btn--jojo strong { color: #ff8fcf; }
+.safety__btn:hover, .safety__btn:focus-visible { background: #26262b; outline: 2px solid #ffd84a; outline-offset: 2px; }
+.safety__btn.is-recommended::after { content: "Recommandé"; justify-self: center; margin-top: 4px; padding: 1px 8px; font-size: .72rem; color: #0c0c0e; background: #ff7a1a; border-radius: 99px; }
+.safety__note { margin: 4px 0 0; font-size: .8rem; color: #8f8a85; }
+@media (max-width: 480px) { .safety__choices { grid-template-columns: minmax(0, 1fr); } }
+
+/* Écran titre mobile en univers Volley : noir et orange, sans rotation */
+[data-style="volley"] .game-splash { background: #0c0c0e; }
+[data-style="volley"] .game-splash__rays { display: none; }
+[data-style="volley"] .game-splash__badge { background: #ff7a1a; }
+[data-style="volley"] .game-splash__name { font-family: "Bebas Neue", Impact, sans-serif; color: #f3efe8; -webkit-text-stroke: 0; text-shadow: none; }
+[data-style="volley"] .game-splash__role { color: #ff7a1a; }
+[data-style="volley"] .game-splash__start { background: #ff7a1a; color: #0c0c0e; animation: none; }
+[data-style="volley"] .game-splash__jp { color: #0c0c0e; }
+[data-style="volley"] .rotate-hint { background: #0c0c0e; }
+[data-style="volley"] .rotate-hint__phone { border-color: #ff7a1a; box-shadow: none; }

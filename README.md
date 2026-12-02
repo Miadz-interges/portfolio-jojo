@@ -131,25 +131,27 @@ anime vers leur place, comme un film rembobiné :
 - **Liens non interceptés** : `target="_blank"`, Ctrl/Cmd+clic, `mailto:`, sites externes, ancres `#`.
 - **Accessibilité / thème sobre** : avec « réduire les animations » ou le thème sobre, simple fondu.
 
-## 5. Les deux thèmes : JoJo et sobre
+## 5. Deux univers : JoJo et Volley (+ avertissement épilepsie)
 
-Le bouton **« Mode sobre / Mode JoJo »** en haut à droite change le thème. Le choix est mémorisé.
+**À la première visite**, un écran demande : « Êtes-vous sensible aux flashs lumineux ? »
+- **Oui** → univers **Volley** : noir et orange, **aucun flash**.
+- **Non** → univers **JoJo** : flashs, inversions de couleurs, tremblements.
 
-**Comment ça marche :** le thème est un simple attribut sur la balise `<html>` :
+Le choix est mémorisé dans `localStorage`. Si le système demande déjà moins d'animations
+(`prefers-reduced-motion`), « Volley » est mis en avant (« Recommandé »). Le bouton en haut à
+droite permet de changer d'univers à tout moment.
 
-```html
-<html lang="fr" data-style="jojo">   <!-- ou data-style="sobre" -->
-```
+**Pourquoi c'est important** : les flashs (plus de 3 par seconde, ou de grandes zones qui
+changent brusquement de luminosité) peuvent déclencher des crises d'épilepsie photosensible.
+C'est la règle WCAG 2.3.1. 📖 https://www.w3.org/WAI/WCAG21/Understanding/three-flashes-or-below-threshold
 
-- **Changer le thème par défaut** : remplace `jojo` par `sobre` dans les 4 fichiers HTML.
-- **Changer les couleurs du thème sobre** : section 9 de `css/style.css`, bloc `[data-style="sobre"] { … }`.
-- **Changer les couleurs du thème JoJo** : section 1 de `css/style.css` (`:root`).
+**Univers Volley** : `<html data-style="volley">` redéfinit les variables CSS (noir `#0c0c0e`,
+orange `#ff7a1a`, police **Bebas Neue**) dans la section 16 de `style.css`. Les transitions
+entre pages deviennent **une nuée de corbeaux** (dessinés en SVG) qui traverse l'écran en
+tirant un voile noir : il couvre la page au départ, puis découvre la nouvelle à l'arrivée.
+Le mouvement est fluide, sans flash ni changement brusque de luminosité.
 
-Le principe à retenir : **toutes les couleurs passent par des variables CSS**. Le thème sobre
-redéfinit ces variables, puis « éteint » les effets décoratifs (ゴゴゴ, contours, inclinaisons).
-Le JavaScript (`effects.js`, partie 3) ne fait que changer l'attribut et l'enregistrer dans
-`localStorage` ; le mini script du `<head>` le relit **avant** l'affichage pour éviter un flash.
-En thème sobre, la transition entre pages devient un simple fondu.
+**Pour changer l'univers par défaut** : `data-style="jojo"` ou `"volley"` sur `<html>`.
 
 ## 6. Les modales « apparition de Stand »
 

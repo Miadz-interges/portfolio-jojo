@@ -1,19 +1,19 @@
 /* =========================================================================
-   MODE « JEU MOBILE » (téléphones et tablettes uniquement)
+   ÉCRAN DE DÉMARRAGE + MODE « JEU MOBILE »
    -------------------------------------------------------------------------
-   1. Écran titre « タップしてスタート » au premier chargement.
+   A. PREMIÈRE VISITE (tous les appareils) : avertissement « épilepsie
+      photosensible ». L'univers JoJo contient des flashs, des inversions de
+      couleurs et des tremblements. Si la personne y est sensible, on l'envoie
+      dans l'univers Volley (aucun flash). Le choix est mémorisé (localStorage).
+      Si le système demande déjà moins d'animations (prefers-reduced-motion),
+      le bouton « Volley » est mis en avant.
+   B. TÉLÉPHONE, visites suivantes : écran titre « タップしてスタート ».
       Un navigateur n'autorise le plein écran QUE juste après un geste de
-      l'utilisateur (sécurité) : c'est pour ça que tous les jeux web ont un
-      écran « touchez pour commencer ».
-   2. Au toucher : plein écran (Fullscreen API) + blocage en paysage
-      (Screen Orientation API). Marche sur Android ; iPhone ne le permet pas.
-   3. Écran « tournez votre téléphone » si l'appareil est en portrait.
-   4. Bouton plein écran dans la barre du haut : changer de page fait toujours
-      sortir du plein écran dans un navigateur (limite des sites multi-pages).
-      Installé sur l'écran d'accueil (manifest.webmanifest), le site reste en
-      plein écran tout le temps, comme une vraie appli.
+      l'utilisateur : le toucher sur l'écran de démarrage sert de geste.
+   C. Plein écran + blocage en paysage (Android), écran « tournez votre
+      téléphone » en portrait, bouton plein écran dans la barre du haut.
    Docs : https://developer.mozilla.org/fr/docs/Web/API/Fullscreen_API
-          https://developer.mozilla.org/fr/docs/Web/API/ScreenOrientation/lock
+          https://www.w3.org/WAI/WCAG21/Understanding/three-flashes-or-below-threshold
    ========================================================================= */
 
 (() => {
@@ -21,59 +21,116 @@
 
   const root = document.documentElement;
   const touchDevice = window.matchMedia("(pointer: coarse)").matches;
-  if (!touchDevice) return;                         // ordinateur : rien à faire
-
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canFullscreen = Boolean(root.requestFullscreen || root.webkitRequestFullscreen);
   const inFullscreen = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  const store = (key, value) => { try { localStorage.setItem(key, value); } catch (e) { /* bloqué */ } };
+  let needsSafety = true;
+  try { needsSafety = !localStorage.getItem("morioh-safety"); } catch (e) { /* bloqué */ }
 
   async function goFullscreenLandscape() {
+    if (!touchDevice) return;
     try {
       if (!inFullscreen()) {
         if (root.requestFullscreen) await root.requestFullscreen({ navigationUI: "hide" });
         else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
       }
-    } catch (e) { /* refusé ou non supporté : on continue sans */ }
+    } catch (e) { /* refusé ou non supporté */ }
     try {
-      // Le blocage d'orientation ne marche qu'en plein écran (Android)
       if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape");
-    } catch (e) { /* iPhone ou navigateur qui refuse : l'écran « tournez » prendra le relais */ }
+    } catch (e) { /* iPhone : l'écran « tournez » prend le relais */ }
   }
 
-  /* 1) ÉCRAN TITRE ---------------------------------------------------------- */
+  /* Applique un univers et met à jour le bouton du haut */
+  function setUniverse(style) {
+    root.dataset.style = style;
+    store("morioh-style", style);
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      const volley = style === "volley";
+      btn.textContent = volley ? "Mode JoJo" : "Mode Volley";
+      btn.setAttribute("aria-pressed", String(volley));
+    });
+  }
+
+  /* Ferme l'écran de démarrage et lance la page */
+  async function start(splash) {
+    try { sessionStorage.setItem("morioh-started", "1"); } catch (e) { /* bloqué */ }
+    await goFullscreenLandscape();
+    splash.classList.add("is-leaving");
+    root.classList.remove("needs-start");
+    // effects.js attend ce signal pour lancer la cascade d'entrée de la page
+    document.dispatchEvent(new CustomEvent("morioh:reveal", { detail: { rebuilt: false } }));
+    splash.addEventListener("animationend", () => splash.remove(), { once: true });
+    setTimeout(() => splash.remove(), 800);          // sécurité si les animations sont coupées
+  }
+
+  /* A + B) ÉCRAN DE DÉMARRAGE ------------------------------------------------ */
   if (root.classList.contains("needs-start")) {
     const splash = document.createElement("div");
-    splash.className = "game-splash";
     splash.setAttribute("role", "dialog");
-    splash.setAttribute("aria-label", "Écran de démarrage");
-    splash.innerHTML = `
-      <div class="game-splash__rays" aria-hidden="true"></div>
-      <div class="game-splash__content">
-        <span class="game-splash__badge" aria-hidden="true">AR</span>
-        <p class="game-splash__name">Andriamihaja<br>Ranaivoson</p>
-        <p class="game-splash__role">Architecte Data · Portfolio</p>
-        <button class="game-splash__start" type="button">
-          <span class="game-splash__jp" aria-hidden="true">タップしてスタート</span>
-          Touchez pour commencer
-        </button>
-        <p class="game-splash__hint">Plein écran · mode paysage</p>
-      </div>`;
-    document.body.appendChild(splash);
+    splash.setAttribute("aria-modal", "true");
 
-    splash.addEventListener("click", async () => {
-      try {
-        sessionStorage.setItem("morioh-started", "1");
-      } catch (e) { /* stockage bloqué */ }
-      await goFullscreenLandscape();
-      splash.classList.add("is-leaving");
+    if (needsSafety) {
+      // A) Avertissement épilepsie : écran calme (pas de rotation, pas de clignotement)
+      splash.className = "game-splash game-splash--safety";
+      splash.setAttribute("aria-labelledby", "safety-title");
+      splash.innerHTML = `
+        <div class="game-splash__content">
+          <p class="safety__icon" aria-hidden="true">⚠</p>
+          <h1 class="safety__title" id="safety-title">Avertissement — photosensibilité</h1>
+          <p class="safety__text">
+            L'univers <strong>JoJo</strong> contient des <strong>flashs lumineux</strong>, des inversions de couleurs
+            et des effets rapides qui peuvent déclencher des crises chez les personnes atteintes
+            d'<strong>épilepsie photosensible</strong>.
+          </p>
+          <p class="safety__question">Êtes-vous sensible aux flashs lumineux ?</p>
+          <div class="safety__choices">
+            <button class="safety__btn safety__btn--volley" type="button" data-universe="volley">
+              <strong>Oui</strong><span>Univers Volley · sans aucun flash</span>
+            </button>
+            <button class="safety__btn safety__btn--jojo" type="button" data-universe="jojo">
+              <strong>Non</strong><span>Univers JoJo · effets intenses</span>
+            </button>
+          </div>
+          <p class="safety__note">Vous pourrez changer d'univers à tout moment avec le bouton en haut à droite.</p>
+        </div>`;
+      if (reduceMotion) splash.querySelector(".safety__btn--volley").classList.add("is-recommended");
+      document.body.appendChild(splash);
+      splash.querySelector(".safety__btn--volley").focus({ preventScroll: true });
+      splash.querySelectorAll("[data-universe]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const universe = btn.dataset.universe;
+          store("morioh-safety", universe === "volley" ? "sensible" : "ok");
+          setUniverse(universe);
+          start(splash);
+        }, { once: true })
+      );
+    } else if (touchDevice) {
+      // B) Écran titre de jeu mobile
+      splash.className = "game-splash";
+      splash.setAttribute("aria-label", "Écran de démarrage");
+      splash.innerHTML = `
+        <div class="game-splash__rays" aria-hidden="true"></div>
+        <div class="game-splash__content">
+          <span class="game-splash__badge" aria-hidden="true">AR</span>
+          <p class="game-splash__name">Andriamihaja<br>Ranaivoson</p>
+          <p class="game-splash__role">Architecte Data · Portfolio</p>
+          <button class="game-splash__start" type="button">
+            <span class="game-splash__jp" aria-hidden="true">タップしてスタート</span>
+            Touchez pour commencer
+          </button>
+          <p class="game-splash__hint">Plein écran · mode paysage</p>
+        </div>`;
+      document.body.appendChild(splash);
+      splash.addEventListener("click", () => start(splash), { once: true });
+    } else {
       root.classList.remove("needs-start");
-      // effects.js attend ce signal pour lancer la cascade d'entrée de la page
-      document.dispatchEvent(new CustomEvent("morioh:reveal", { detail: { rebuilt: false } }));
-      splash.addEventListener("animationend", () => splash.remove(), { once: true });
-    }, { once: true });
+    }
   }
 
-  /* 2) ÉCRAN « TOURNEZ VOTRE TÉLÉPHONE » ---------------------------------------
-     Affiché par le CSS seulement en portrait (media query orientation). */
+  if (!touchDevice) return;                         // la suite ne concerne que les écrans tactiles
+
+  /* C) « TOURNEZ VOTRE TÉLÉPHONE » (affiché par le CSS seulement en portrait) */
   const hint = document.createElement("div");
   hint.className = "rotate-hint";
   hint.innerHTML = `
@@ -87,7 +144,7 @@
     root.classList.add("portrait-ok");
   });
 
-  /* 3) BOUTON PLEIN ÉCRAN dans la barre du haut ------------------------------- */
+  /* Bouton plein écran dans la barre du haut */
   if (canFullscreen) {
     const hud = document.querySelector(".hud");
     const btn = document.createElement("button");

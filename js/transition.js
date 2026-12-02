@@ -23,8 +23,9 @@
 
   const STORAGE_KEY = "morioh-break";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Simple fondu si l'utilisateur réduit les animations OU si le thème sobre est actif
-  const softMode = () => reduceMotion || document.documentElement.dataset.style === "sobre";
+  // Univers Volley : transition des corbeaux (sans flash). Animations réduites : simple fondu.
+  const volleyMode = () => document.documentElement.dataset.style === "volley";
+  const softMode = () => reduceMotion;
 
   let busy = false;        // empêche de lancer 2 transitions en même temps
 
@@ -300,6 +301,8 @@
   }
   const done = (anims) => Promise.all(anims.filter(Boolean).map((a) => a.finished));
   const cssAnimsOf = (el) => (el ? el.getAnimations({ subtree: true }) : []);
+  // Seulement les animations qui ont une fin (pas les boucles infinies, comme un battement d'ailes)
+  const finiteAnimsOf = (el) => cssAnimsOf(el).filter((a) => a.effect.getTiming().iterations !== Infinity);
   // Prévient effects.js que la page devient visible (pour lancer sa cascade d'entrée)
   const announceReveal = (rebuilt) =>
     document.dispatchEvent(new CustomEvent("morioh:reveal", { detail: { rebuilt } }));
@@ -349,6 +352,12 @@
 
     if (softMode()) {               // version douce : simple fondu
       await play(document.body, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" }).finished;
+      location.href = url;
+      return;
+    }
+
+    if (volleyMode()) {             // univers Volley : la nuée de corbeaux
+      await crowsCover();
       location.href = url;
       return;
     }
@@ -472,6 +481,58 @@
     overlay.remove();
   }
 
+  /* -----------------------------------------------------------------------
+     7 bis) UNIVERS VOLLEY : LA NUÉE DE CORBEAUX (aucun flash)
+     Un voile noir traverse l'écran de gauche à droite, porté par une nuée de
+     corbeaux. Départ : le voile COUVRE la page. Arrivée : il continue sa course
+     et DÉCOUVRE la nouvelle page. Mouvement fluide, pas de clignotement ni
+     de changement brusque de luminosité : adapté à l'épilepsie photosensible.
+     --------------------------------------------------------------------- */
+  // Corbeau dessiné en SVG (silhouette originale) : corps + aile qui bat
+  const CROW_SVG = `<svg viewBox="0 0 64 40" aria-hidden="true">
+      <path class="crow__body" d="M6 23c6-3 14-5 22-4l10-2 8-6c2-1 5-1 6 1l6 2-5 2c-1 3-3 6-7 8l-8 4c-6 2-14 2-20 0l-8 3 3-5-7-3z"/>
+      <path class="crow__wing" d="M22 21c2-9 9-17 20-20-3 6-6 12-8 19z"/>
+    </svg>`;
+
+  function buildCrows(direction) {
+    const layer = document.createElement("div");
+    layer.className = `crow-wipe crow-wipe--${direction}`;
+    layer.setAttribute("aria-hidden", "true");
+    layer.innerHTML = '<div class="crow-wipe__veil"></div>';
+    const count = innerWidth < 700 ? 12 : 20;
+    for (let i = 0; i < count; i++) {
+      const crow = document.createElement("div");
+      crow.className = "crow";
+      crow.innerHTML = CROW_SVG;
+      crow.style.setProperty("--y", `${rand(4, 92)}%`);
+      crow.style.setProperty("--s", rand(0.6, 1.5).toFixed(2));
+      crow.style.setProperty("--d", `${Math.round(rand(0, 380))}ms`);
+      crow.style.setProperty("--t", `${Math.round(rand(850, 1250))}ms`);
+      crow.style.setProperty("--wave", `${rand(-30, 30).toFixed(0)}px`);
+      layer.appendChild(crow);
+    }
+    document.body.appendChild(layer);
+    return layer;
+  }
+
+  async function crowsCover() {
+    const layer = buildCrows("in");
+    await settle(2);
+    layer.classList.add("is-flying");
+    await done(finiteAnimsOf(layer));
+  }
+
+  async function crowsReveal() {
+    const root = document.documentElement;
+    const layer = buildCrows("out");
+    root.classList.remove("arriving", "heal");
+    await settle(3);
+    announceReveal(false);
+    layer.classList.add("is-flying");
+    await done(finiteAnimsOf(layer));
+    layer.remove();
+  }
+
   function sparkle(layer, x, y, delay) {
     const heart = document.createElement("span");
     heart.className = "heal-heart";
@@ -504,7 +565,8 @@
     }
 
     busy = true;
-    if (data.mode === "heal" && isHome(location)) await rebuildHome();
+    if (volleyMode()) await crowsReveal();
+    else if (data.mode === "heal" && isHome(location)) await rebuildHome();
     else await revealFromVoid(data);
     busy = false;
   }
@@ -541,7 +603,7 @@
      l'a quittée… éclats compris ! On nettoie. Doc : https://web.dev/articles/bfcache */
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {
-      document.querySelectorAll(".shatter, .heal-layer").forEach((el) => el.remove());
+      document.querySelectorAll(".shatter, .heal-layer, .crow-wipe").forEach((el) => el.remove());
       document.documentElement.classList.remove("arriving", "heal", "impact");
       document.body.getAnimations().forEach((a) => a.cancel());   // annule un fondu resté figé
       busy = false;

@@ -90,24 +90,24 @@
   });
 
   /* 3. BASCULE DE THÈME ---------------------------------------------------------
-     Le thème est un simple attribut sur <html> : data-style="jojo" ou "sobre".
+     Le thème est un simple attribut sur <html> : data-style="jojo" ou "volley".
      Tout le reste est fait en CSS (voir la section 9 de style.css).
      Le choix est mémorisé dans localStorage, relu par le mini script du <head>. */
   const root = document.documentElement;
   const toggles = document.querySelectorAll("[data-theme-toggle]");
 
   function refreshToggles() {
-    const sober = root.dataset.style === "sobre";
+    const volley = root.dataset.style === "volley";
     toggles.forEach((btn) => {
-      btn.textContent = sober ? "Mode JoJo" : "Mode sobre";
-      btn.setAttribute("aria-pressed", String(sober));
-      btn.title = sober ? "Revenir au thème JoJo" : "Passer au thème sobre";
+      btn.textContent = volley ? "Mode JoJo" : "Mode Volley";
+      btn.setAttribute("aria-pressed", String(volley));
+      btn.title = volley ? "Univers JoJo (contient des flashs)" : "Univers Volley (sans flash)";
     });
   }
   toggles.forEach((btn) =>
     btn.addEventListener("click", () => {
       const swap = () => {
-        root.dataset.style = root.dataset.style === "sobre" ? "jojo" : "sobre";
+        root.dataset.style = root.dataset.style === "volley" ? "jojo" : "volley";
         try { localStorage.setItem("morioh-style", root.dataset.style); } catch (e) { /* stockage bloqué */ }
         refreshToggles();
       };
@@ -177,7 +177,7 @@
 
   /* 6. MOTION DESIGN ------------------------------------------------------------
      a) cascade d'entrée  b) inclinaison 3D des cartes  c) onomatopée au clic */
-  const isJojo = () => root.dataset.style !== "sobre";
+  const isJojo = () => root.dataset.style !== "volley";
 
   // Le texte de chaque vignette est mis dans un <span> pour l'animer à part
   document.querySelectorAll(".projects .project__cover").forEach((cover) => {

@@ -212,7 +212,7 @@
   let pendingTransition = null;
   try { pendingTransition = JSON.parse(sessionStorage.getItem("morioh-break")); } catch (e) { /* rien */ }
   if (!reduceMotion) {
-    if (pendingTransition) {
+    if (pendingTransition || root.classList.contains("needs-start")) {
       document.addEventListener("morioh:reveal", (e) => { if (!e.detail.rebuilt) startCascade(); }, { once: true });
     } else {
       startCascade();

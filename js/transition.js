@@ -94,7 +94,7 @@
     const clone = document.createElement("div");
     clone.className = "page-clone";
     for (const el of document.body.children) {
-      if (el.matches("script, .shatter, .heal-layer, .burst, dialog")) continue;
+      if (el.matches("script, .shatter, .heal-layer, .burst, dialog, .game-splash, .rotate-hint")) continue;
       const copy = el.cloneNode(true);
       prune(el, copy);
       clone.appendChild(copy);

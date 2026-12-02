@@ -218,6 +218,26 @@ comme dans les jeux. Le thème sobre remet tout en rectangles (`clip-path: none`
 chaque pixel, puis la remappe sur 3 couleurs (`feComponentTransfer` + `tableValues`) :
 violet → magenta → jaune pour la casse, turquoise → rose pour Crazy Diamond.
 
+## 7 ter. Mode « jeu mobile » (`js/game-mode.js`)
+
+Sur téléphone et tablette (`pointer: coarse`) :
+- **Écran titre « タップしてスタート »** au premier chargement. Un navigateur n'autorise le plein
+  écran **que juste après un geste de l'utilisateur** : c'est pour ça que les jeux web commencent
+  par « touchez pour commencer ».
+- Au toucher : **plein écran** (`requestFullscreen`) et **blocage en paysage**
+  (`screen.orientation.lock("landscape")`). Ça marche sur Android ; sur iPhone, Apple ne l'autorise pas.
+- **« Tournez votre téléphone »** s'affiche en portrait (media query `orientation: portrait`),
+  avec un lien « continuer en portrait ».
+- **Mise en page paysage** (`orientation: landscape` et `max-height: 520px`) : l'accueil tient
+  sur un seul écran, comme un menu de jeu.
+- **PWA** (`manifest.webmanifest`) : une fois « ajouté à l'écran d'accueil », le site s'ouvre en
+  plein écran, sans barre du navigateur (et en paysage sur Android), et le reste d'une page à
+  l'autre. Dans un navigateur normal, changer de page fait sortir du plein écran : le bouton
+  plein écran de la barre du haut permet d'y revenir.
+
+📖 https://developer.mozilla.org/fr/docs/Web/API/Fullscreen_API ·
+https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps
+
 ## 8. Autres techniques CSS à étudier dans le projet
 
 | Technique | Où la voir | Doc |

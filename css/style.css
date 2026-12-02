@@ -1543,3 +1543,183 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 }
 [data-style="sobre"] .hero-stats li { clip-path: none; border-radius: 10px; background: var(--yellow); color: var(--ink); }
 [data-style="sobre"] .hero-stats strong { font-family: var(--font-body); font-weight: 700; color: var(--pink); font-size: 1.4rem; }
+
+
+/* =========================================================================
+   14. MODE « JEU MOBILE » (voir js/game-mode.js)
+   ========================================================================= */
+
+/* Avant que l'écran titre soit créé par le JS : un écran noir, sans clignotement */
+.needs-start body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: #160a28;
+}
+
+/* --- a) Écran titre « タップしてスタート » --------------------------------- */
+.game-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 50%, #3a1670, #0d0618 75%);
+  -webkit-tap-highlight-color: transparent;
+}
+.game-splash__rays {                          /* lignes de vitesse qui tournent */
+  position: absolute;
+  width: 220vmax;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .07) 0 4deg, transparent 4deg 12deg);
+  animation: rays-spin 18s linear infinite;
+}
+@keyframes rays-spin { to { rotate: 360deg; } }
+.game-splash__content {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  animation: splash-in .7s var(--ease-punch) both;
+}
+@keyframes splash-in { from { opacity: 0; scale: 1.6; } }
+.game-splash__badge {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 64px;
+  font: 2rem var(--font-title);
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--yellow), #ffb02e);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.game-splash__name {
+  margin: 4px 0 0;
+  font: clamp(2.2rem, 9vmin, 4.4rem) / .95 var(--font-title);
+  letter-spacing: .03em;
+  color: var(--yellow);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--pink), 8px 8px 0 var(--ink);
+}
+.game-splash__role { margin: 0 0 14px; color: var(--teal); font-weight: 700; letter-spacing: .08em; }
+.game-splash__start {
+  display: grid;
+  gap: 2px;
+  padding: 12px 38px;
+  font: 1.1rem var(--font-title);
+  letter-spacing: .1em;
+  color: #fff;
+  background: linear-gradient(180deg, #ff7cbb, var(--magenta));
+  border: 0;
+  clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+  animation: start-blink 1.4s ease-in-out infinite;
+}
+.game-splash__jp { font: 900 1.4rem var(--font-jp); letter-spacing: .12em; color: var(--yellow); }
+@keyframes start-blink { 50% { opacity: .55; scale: .97; } }
+.game-splash__hint { margin: 10px 0 0; font-size: .8rem; color: rgba(255, 255, 255, .6); }
+.game-splash.is-leaving { pointer-events: none; animation: splash-out .45s var(--ease-in) forwards; }
+@keyframes splash-out { to { opacity: 0; scale: 1.25; } }
+
+/* --- b) « Tournez votre téléphone » (seulement en portrait, sur écran tactile) --- */
+.rotate-hint {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: none;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(circle at 50% 40%, #3a1670, #0d0618 75%);
+}
+@media (orientation: portrait) and (pointer: coarse) {
+  html:not(.portrait-ok) .rotate-hint { display: grid; }
+}
+.rotate-hint__phone {                          /* un téléphone dessiné en CSS qui pivote */
+  width: 70px;
+  height: 120px;
+  margin-bottom: 18px;
+  border: 5px solid var(--yellow);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--pink);
+  animation: phone-turn 2s var(--ease-punch) infinite;
+}
+@keyframes phone-turn { 0%, 25% { rotate: 0deg; } 60%, 100% { rotate: -90deg; } }
+.rotate-hint__jp { margin: 0; font: 900 1.3rem var(--font-jp); color: var(--yellow); }
+.rotate-hint__txt { margin: 0; font-weight: 700; }
+.rotate-hint__skip {
+  margin-top: 14px;
+  padding: 8px 16px;
+  font: 700 .85rem var(--font-body);
+  color: var(--teal);
+  background: transparent;
+  border: 2px solid var(--teal);
+}
+
+/* --- c) Bouton plein écran dans la barre du haut -------------------------- */
+.fs-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
+  padding: 0;
+  color: var(--yellow);
+  background: rgba(0, 0, 0, .45);
+  border: 0;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.fs-toggle[hidden] { display: none; }
+
+/* --- d) MISE EN PAGE PAYSAGE SUR TÉLÉPHONE : un vrai écran de menu de jeu ---
+   (orientation paysage + écran peu haut = téléphone couché) */
+@media (orientation: landscape) and (max-height: 520px) {
+  .site-header { padding: 4px 12px; gap: 10px; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  .logo__badge { width: 36px; height: 32px; font-size: 1.05rem; }
+  .logo__txt small, .site-nav a small, .hud__chip { display: none; }
+  .site-nav a, .site-nav a:hover, .site-nav a:focus-visible { padding: 5px 16px; font-size: 1rem; }
+  .site-nav a[aria-current="page"] { scale: 1.04; }
+  main { width: min(1100px, 100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)); padding: 10px 0 14px; }
+  .site-footer { display: none; }                 /* un menu de jeu n'a pas de pied de page */
+  body { padding-bottom: 0; }
+  .title-section { font-size: 1.6rem; margin-bottom: .2em; }
+
+  /* Accueil : tout tient sur un écran, sans défilement */
+  .manga--home {
+    min-height: calc(100dvh - 84px);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "hero menu" "tick tick";
+    gap: 10px;
+  }
+  .cut-town, .cut-stand { display: none; }
+  .cut-hero { --c: 40px; --f: 0px; --b: 0px; padding: 14px 52px 14px 20px; }
+  .cut-hero .stand-badge { margin: 0; font-size: .72rem; padding: 3px 10px; }
+  .cut-hero .title-manga { margin-top: 6px; font-size: clamp(1.6rem, 10vh, 2.6rem); }
+  .cut-hero .hero__intro { margin-top: 8px; font-size: .82rem; line-height: 1.4; }
+  .hero-stats { padding-top: 8px; gap: 6px; }
+  .hero-stats li { padding: 4px 18px 4px 12px; }
+  .hero-stats strong { font-size: 1.15rem; }
+  .hero-stats span { font-size: .7rem; }
+  .gacha-menu { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 8px; }
+  .gacha-btn { min-height: 0; padding: 8px 30px; }
+  .gacha-btn__icon { font-size: 1.8rem; }
+  .gacha-btn__txt strong { font-size: 1.35rem; }
+  .gacha-btn__txt em { font-size: .72rem; }
+  .gacha-btn__new { top: 4px; right: 26px; font-size: .8rem; }
+  .manga--home .ticker { font-size: .95rem; margin: 0; }
+  .ticker__track { padding: 3px 0; }
+
+  /* Autres pages : deux colonnes, comme un écran de jeu en largeur */
+  .profile, .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .id-card { grid-template-columns: auto minmax(0, 1fr); }
+  .id-card__stats { display: none; }
+  .id-card__portrait { width: 110px; }
+}

@@ -48,7 +48,7 @@ jobs:
 
       - name: Fichiers attendus présents
         run: |
-          for f in index.html profil.html projets.html contact.html css/style.css js/transition.js js/effects.js; do
+          for f in index.html profil.html projets.html contact.html css/style.css js/transition.js js/effects.js js/game-mode.js manifest.webmanifest img/icon-192.png img/icon-512.png; do
             test -f "$f" || { echo "❌ manquant : $f"; exit 1; }
           done
           echo "✅ tous les fichiers sont là"

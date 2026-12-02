@@ -2,16 +2,24 @@
 <html lang="fr" data-style="jojo">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Appli installable (PWA) : plein écran + paysage une fois ajoutée à l'écran d'accueil -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#160a28">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
   <title>Profil — Andriamihaja Ranaivoson</title>
   <!-- Thème + transitions : à garder AVANT le CSS (voir README, partie Thèmes) -->
-  <script>(function(){var d=document.documentElement;try{d.dataset.style=localStorage.getItem("morioh-style")||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}}catch(e){}})()</script>
+  <script>(function(){var d=document.documentElement;try{d.dataset.style=localStorage.getItem("morioh-style")||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}if(!t&&matchMedia("(pointer: coarse)").matches&&!sessionStorage.getItem("morioh-started"))d.classList.add("needs-start");if(sessionStorage.getItem("morioh-portrait-ok"))d.classList.add("portrait-ok")}catch(e){}})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+JP:wght@900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/transition.js" defer></script>
   <script src="js/effects.js" defer></script>
+  <script src="js/game-mode.js" defer></script>
 </head>
 <body>
   <header class="site-header">

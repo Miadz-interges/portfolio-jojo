@@ -251,6 +251,12 @@ Sur la page Projets, la bannière **召喚 « Invocation de projet »** tire un 
   anime `rotate: y 180deg`.
 - **« Passer »** (ou Échap) : toutes les attentes se terminent d'un coup, et on saute à la révélation.
 - **« Ouvrir le dossier »** ouvre la modale « Stand » du projet tiré.
+- **Onomatopées flottantes** (ゴゴゴ, ドドドド, ドン!, バァーン!!) : des `<span>` créés en JS, avec
+  leur position, taille, angle et délai passés en variables CSS (`--x`, `--y`, `--s`, `--r`, `--d`).
+- **Effet « THE WORLD » pour une SSR** : un grand disque blanc avec `mix-blend-mode: difference`
+  **inverse les couleurs** de tout ce qui est dessous. On l'agrandit avec `scale`, puis
+  `animation-play-state: paused` **fige toutes les animations** (le temps s'arrête). Un compteur
+  « 1秒… 2秒… 3秒経過 » défile, puis le disque rétrécit et le temps repart.
 
 ## 8. Autres techniques CSS à étudier dans le projet
 

@@ -508,7 +508,7 @@ a { color: inherit; }
      (invisible), puis on anime le décalage vers 0 → le trait "se dessine". */
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: crack-draw .23s ease-out forwards;   /* durées de transition ×0,75 (voir TIME dans transition.js) */
+  animation: crack-draw .18s ease-out forwards;   /* durées de transition ×0,6 (voir TIME dans transition.js) */
 }
 .cracks__under path { stroke: var(--ink); stroke-width: 6; }
 @keyframes crack-draw { to { stroke-dashoffset: 0; } }
@@ -529,7 +529,7 @@ a { color: inherit; }
   -webkit-text-stroke: 4px var(--ink);
   paint-order: stroke fill;
   text-shadow: 6px 6px 0 var(--ink);
-  animation: sfx-pop .34s cubic-bezier(.2, 1.8, .4, 1) both;
+  animation: sfx-pop .27s cubic-bezier(.2, 1.8, .4, 1) both;
   pointer-events: none;
 }
 .is-healing .shatter__text { color: #6fe9dc; }
@@ -952,7 +952,7 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   z-index: 4;
   background: #fff;
   pointer-events: none;
-  animation: flash .24s ease-out forwards;
+  animation: flash .19s ease-out forwards;
 }
 @keyframes flash { from { opacity: .85; } to { opacity: 0; } }
 
@@ -1105,7 +1105,7 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   -webkit-text-stroke: 3px var(--ink);
   paint-order: stroke fill;
   text-shadow: 4px 4px 0 var(--ink);
-  animation: rush-hit .27s var(--ease-punch) both;
+  animation: rush-hit .22s var(--ease-punch) both;
 }
 .rush--final { font-size: clamp(3rem, 10vw, 6.5rem); color: #6fe9dc; z-index: 2; }
 @keyframes rush-hit {
@@ -1123,7 +1123,7 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   font: 2.4rem / 1 var(--font-body);
   color: #ff5fa8;
   text-shadow: 0 0 12px #fff, 0 0 2px var(--ink);
-  animation: heart-pop .53s var(--ease-punch) forwards;
+  animation: heart-pop .42s var(--ease-punch) forwards;
 }
 @keyframes heart-pop {
   0%   { opacity: 0; scale: .2; rotate: var(--r); }
@@ -1142,7 +1142,7 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   border-radius: 50%;
   border: 10px solid #6fe9dc;
   box-shadow: 0 0 40px #ff8fcf, inset 0 0 40px #ff8fcf;
-  animation: ring-out .5s var(--ease-out) forwards;
+  animation: ring-out .4s var(--ease-out) forwards;
 }
 @keyframes ring-out {
   from { opacity: .9; scale: .1; }

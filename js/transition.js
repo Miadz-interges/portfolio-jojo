@@ -29,8 +29,9 @@
   let busy = false;        // empêche de lancer 2 transitions en même temps
 
   /* VITESSE GLOBALE des transitions : 1 = vitesse d'origine, 0.75 = 25 % plus rapide.
-     Toutes les durées et tous les délais de ce fichier sont multipliés par TIME. */
-  const TIME = 0.75;
+     Toutes les durées et tous les délais de ce fichier sont multipliés par TIME.
+     ⚠ Quelques durées sont aussi dans le CSS (repère : « ×0,6 » dans style.css). */
+  const TIME = 0.6;
 
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms * TIME));
   /* play(element, ) avec durée et délai ajustés par TIME (null si l'élément n'existe pas) */

@@ -28,7 +28,14 @@
 
   let busy = false;        // empêche de lancer 2 transitions en même temps
 
-  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  /* VITESSE GLOBALE des transitions : 1 = vitesse d'origine, 0.75 = 25 % plus rapide.
+     Toutes les durées et tous les délais de ce fichier sont multipliés par TIME. */
+  const TIME = 0.75;
+
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms * TIME));
+  /* play(element, ) avec durée et délai ajustés par TIME (null si l'élément n'existe pas) */
+  const play = (el, keyframes, options) =>
+    el ? el.animate(keyframes, { ...options, duration: options.duration * TIME, delay: (options.delay || 0) * TIME }) : null;
   const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve()));
   const rand = (min, max) => min + Math.random() * (max - min);
   const isHome = (loc) => /(^|\/)(index\.html)?$/.test(loc.pathname);
@@ -209,10 +216,10 @@
     const f = ([x, y]) => `${x.toFixed(0)} ${y.toFixed(0)}`;
     let paths = "";
     pts.forEach((ray, i) => {
-      paths += `<path pathLength="1" data-ring="0" style="animation-delay:${i * 12}ms" d="M${ray.map(f).join(" L")}"/>`;
+      paths += `<path pathLength="1" data-ring="0" style="animation-delay:${i * 12 * TIME}ms" d="M${ray.map(f).join(" L")}"/>`;
     });
     for (let j = 1; j < rings; j++) {
-      paths += `<path pathLength="1" data-ring="${j}" style="animation-delay:${60 + j * 55}ms" d="M${pts.map((ray) => f(ray[j])).join(" L")} Z"/>`;
+      paths += `<path pathLength="1" data-ring="${j}" style="animation-delay:${(60 + j * 55) * TIME}ms" d="M${pts.map((ray) => f(ray[j])).join(" L")} Z"/>`;
     }
     // Deux couches : un trait sombre large dessous, le trait blanc dessus.
     // (Beaucoup moins coûteux qu'un filtre drop-shadow recalculé à chaque image.)
@@ -237,7 +244,7 @@
 
   /* Secoue UN élément (le calque d'éclats) avec la Web Animations API */
   function shakeEl(el) {
-    el.animate([
+    play(el, [
       { transform: "translate(0, 0)" }, { transform: "translate(-10px, 6px)" }, { transform: "translate(9px, -7px)" },
       { transform: "translate(-6px, -4px)" }, { transform: "translate(5px, 5px)" }, { transform: "translate(0, 0)" },
     ], { duration: 380 });
@@ -286,7 +293,7 @@
 
     // a) Fissure : chaque morceau bouge de quelques pixels, les fissures se dessinent
     const crackAnims = shards.map((s) =>
-      s.el.animate([{ transform: "none" }, { transform: crackedTransform(s) }],
+      play(s.el, [{ transform: "none" }, { transform: crackedTransform(s) }],
         { duration: 160, delay: s.ring * 35, easing: "ease-out", fill: "forwards" })
     );
     const cracks = overlay.querySelector(".cracks");
@@ -296,12 +303,12 @@
     // b) Chute : les morceaux proches de l'impact tombent en premier
     const falls = shards.map((s) => {
       const opts = { duration: rand(950, 1250), delay: s.ring * 80 + rand(0, 90), easing: "cubic-bezier(.45,0,.85,.55)", fill: "forwards" };
-      return s.el.animate([{ transform: crackedTransform(s), opacity: 1 }, { opacity: 1, offset: 0.6 }, { transform: brokenTransform(s), opacity: 0 }], opts);
+      return play(s.el, [{ transform: crackedTransform(s), opacity: 1 }, { opacity: 1, offset: 0.6 }, { transform: brokenTransform(s), opacity: 0 }], opts);
     });
     await done([
       ...falls,
-      cracks.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "forwards" }),
-      overlay.querySelector(".shatter__text")?.animate([{ opacity: 1 }, { opacity: 0, scale: 1.4 }], { duration: 500, delay: 200, fill: "forwards" }),
+      play(cracks, [{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "forwards" }),
+      play(overlay.querySelector(".shatter__text"), [{ opacity: 1 }, { opacity: 0, scale: 1.4 }], { duration: 500, delay: 200, fill: "forwards" }),
     ]);
   }
 
@@ -317,7 +324,7 @@
     } catch (e) { /* stockage bloqué (navigation privée stricte) : tant pis */ }
 
     if (softMode()) {               // version douce : simple fondu
-      await document.body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" }).finished;
+      await play(document.body, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" }).finished;
       location.href = url;
       return;
     }
@@ -356,7 +363,7 @@
     await done(cssAnimsOf(last));                      // le dernier coup a fini de claquer
     await wait(200);
     // La rafale s'efface pendant que la page casse
-    layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 250, fill: "forwards" })
+    play(layer, [{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 250, fill: "forwards" })
       .finished.then(() => layer.remove());
   }
 
@@ -374,7 +381,7 @@
     root.classList.remove("arriving", "heal");
     await settle(4);                                  // la nouvelle page est entièrement dessinée
     announceReveal(false);
-    await document.body.animate(
+    await play(document.body, 
       [{ clipPath: `circle(0% at ${at})` }, { clipPath: `circle(150% at ${at})` }],
       { duration: 750, easing: "cubic-bezier(.6,0,.9,.4)", fill: "forwards" }
     ).finished;
@@ -401,7 +408,7 @@
     // Tous les morceaux démarrent "tombés" (invisibles) avant d'enlever l'écran d'attente
     const maxRing = glass.rings - 1;
     const anims = shards.map((s) =>
-      s.el.animate([{ transform: brokenTransform(s, 1.2), opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: "none", opacity: 1 }], {
+      play(s.el, [{ transform: brokenTransform(s, 1.2), opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: "none", opacity: 1 }], {
         duration: rand(750, 950),
         delay: (maxRing - s.ring) * 110 + rand(0, 80),
         easing: "cubic-bezier(.2,1.25,.4,1)",
@@ -419,7 +426,7 @@
     cracks.style.opacity = "1";
     await wait(180);
     const closing = [...overlay.querySelectorAll(".cracks path")].map((p) =>
-      p.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -1 }],
+      play(p, [{ strokeDashoffset: 0 }, { strokeDashoffset: -1 }],
         { duration: 420, delay: (maxRing - Number(p.dataset.ring)) * 80, easing: "ease-in", fill: "forwards" })
     );
     // Cœurs sur les premiers anneaux
@@ -432,12 +439,12 @@
     overlay.appendChild(ring);
     await done([
       ...closing,
-      overlay.querySelector(".shatter__text")?.animate([{ opacity: 1 }, { opacity: 0, scale: 1.3 }], { duration: 400, delay: 250, fill: "forwards" }),
+      play(overlay.querySelector(".shatter__text"), [{ opacity: 1 }, { opacity: 0, scale: 1.3 }], { duration: 400, delay: 250, fill: "forwards" }),
       ...cssAnimsOf(ring),
       ...[...overlay.querySelectorAll(".heal-heart")].flatMap(cssAnimsOf),
     ]);
     announceReveal(true);
-    await overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }).finished;
+    await play(overlay, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }).finished;
     overlay.remove();
   }
 
@@ -447,7 +454,7 @@
     heart.textContent = "♥";
     heart.style.left = `${x}px`;
     heart.style.top = `${y}px`;
-    heart.style.animationDelay = `${delay}ms`;
+    heart.style.animationDelay = `${delay * TIME}ms`;
     heart.style.setProperty("--r", `${rand(-20, 20)}deg`);
     layer.appendChild(heart);
   }
@@ -468,7 +475,7 @@
     if (softMode()) {
       root.classList.remove("arriving", "heal");
       announceReveal(false);
-      document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
+      play(document.body, [{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
       return;
     }
 

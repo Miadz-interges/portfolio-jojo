@@ -196,6 +196,28 @@ l'entrée et `scale` au survol : deux propriétés séparées, aucun conflit.
 📖 Pour aller plus loin : https://developer.mozilla.org/fr/docs/Web/CSS/CSS_animations ·
 https://web.dev/articles/animations-guide
 
+## 7 bis. Mise en page « planche de manga » et menu « gacha »
+
+**Cases en trapèze.** Chaque `.panel` est découpé par `clip-path: polygon()` à partir de
+8 variables CSS (`--a` à `--h`) qui décalent ses 4 coins. Exemple pour un bord droit en diagonale :
+```css
+.cut-hero { --c: 70px; }   /* le coin haut-droit rentre de 70 px */
+```
+**Contour noir.** La case entière est noire (`background: var(--ink)`), et un `::before` de
+même forme, rentré de 4 px (`--bw`), peint le papier par-dessus. Le trait noir est simplement
+ce qui dépasse.
+
+**Gouttières en diagonale.** Deux cases voisines ont des bords **parallèles** (même pente),
+donc l'espace entre elles (le `gap` de la grille) forme une bande inclinée, comme dans un manga.
+
+**Menu gacha.** Ce sont des tuiles en parallélogramme, avec un reflet qui balaie en boucle
+(`::after` + `translate` animé). Sur mobile, le menu devient une barre fixée en bas de l'écran,
+comme dans les jeux. Le thème sobre remet tout en rectangles (`clip-path: none`).
+
+**Palette « sortie de Stand ».** Le filtre SVG des morceaux cassés calcule la luminosité de
+chaque pixel, puis la remappe sur 3 couleurs (`feComponentTransfer` + `tableValues`) :
+violet → magenta → jaune pour la casse, turquoise → rose pour Crazy Diamond.
+
 ## 8. Autres techniques CSS à étudier dans le projet
 
 | Technique | Où la voir | Doc |

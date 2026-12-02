@@ -15,17 +15,24 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="index.html">ナンシー <span>NANCY</span></a>
+    <!-- Plaque de "joueur" façon menu de jeu gacha -->
+    <a class="logo" href="index.html" aria-label="Accueil — Andriamihaja Ranaivoson">
+      <span class="logo__badge" aria-hidden="true">AR</span>
+      <span class="logo__txt"><b>A. Ranaivoson</b><small>ナンシー · Nancy</small></span>
+    </a>
     <nav class="site-nav" aria-label="Navigation principale">
-      <a href="index.html">Accueil</a>
-      <a href="profil.html">Profil</a>
-      <a href="projets.html" aria-current="page">Projets</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html"><small aria-hidden="true">ホーム</small>Accueil</a>
+      <a href="profil.html"><small aria-hidden="true">プロフィール</small>Profil</a>
+      <a href="projets.html" aria-current="page"><small aria-hidden="true">プロジェクト</small>Projets</a>
+      <a href="contact.html"><small aria-hidden="true">コンタクト</small>Contact</a>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle>Mode sobre</button>
+    <div class="hud">
+      <span class="hud__chip" title="Projets présentés"><span aria-hidden="true">★</span> 20 projets</span>
+      <button class="theme-toggle" type="button" data-theme-toggle>Mode sobre</button>
+    </div>
   </header>
 
-  <main>
+  <main class="manga">
     <h1 class="title-section">Projets <span class="title-jp" aria-hidden="true">プロジェクト</span></h1>
 
     <!-- Ancres (#...) sur la même page : transition.js les laisse passer sans animation -->

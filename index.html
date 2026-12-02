@@ -22,38 +22,72 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="index.html">ナンシー <span>NANCY</span></a>
+    <!-- Plaque de "joueur" façon menu de jeu gacha -->
+    <a class="logo" href="index.html" aria-label="Accueil — Andriamihaja Ranaivoson">
+      <span class="logo__badge" aria-hidden="true">AR</span>
+      <span class="logo__txt"><b>A. Ranaivoson</b><small>ナンシー · Nancy</small></span>
+    </a>
     <nav class="site-nav" aria-label="Navigation principale">
-      <a href="index.html" aria-current="page">Accueil</a>
-      <a href="profil.html">Profil</a>
-      <a href="projets.html">Projets</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html" aria-current="page"><small aria-hidden="true">ホーム</small>Accueil</a>
+      <a href="profil.html"><small aria-hidden="true">プロフィール</small>Profil</a>
+      <a href="projets.html"><small aria-hidden="true">プロジェクト</small>Projets</a>
+      <a href="contact.html"><small aria-hidden="true">コンタクト</small>Contact</a>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle>Mode sobre</button>
+    <div class="hud">
+      <span class="hud__chip" title="Projets présentés"><span aria-hidden="true">★</span> 20 projets</span>
+      <button class="theme-toggle" type="button" data-theme-toggle>Mode sobre</button>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div data-menacing="5">
-        <p class="stand-badge">スタンド使い · Architecte Data</p>
-        <h1 class="title-manga">Andriamihaja<br>Ranaivoson</h1>
-        <p class="hero__intro">
-          <strong>Architecte Data en alternance</strong> chez Interges et développeur fullstack, basé à Nancy.
-          J'automatise les tâches chronophages et je conçois des outils, des workflows et des pipelines
-          de données qui fiabilisent le travail des équipes.
-        </p>
-        <p class="stand-badge">Stand : 「DRAGOSTEA DIN TEI」 ♪</p>
-        <div class="hero__actions">
-          <a class="btn" href="projets.html">Voir les projets</a>
-          <a class="btn btn--alt" href="contact.html">Me contacter</a>
-        </div>
-      </div>
-
-      <div class="panel panel--tilt-r town" aria-hidden="true">
-        <span class="town__kanji">ナンシー</span>
-        <span class="town__caption">NANCY · LORRAINE</span>
-      </div>
+  <main class="manga manga--home">
+    <!-- PLANCHE DE MANGA : chaque case (.panel) est découpée en trapèze avec
+         clip-path. Les bords voisins sont parallèles → gouttières en diagonale. -->
+    <section class="panel cut-hero" data-menacing="5">
+      <p class="stand-badge">スタンド使い · Architecte Data</p>
+      <h1 class="title-manga">Andriamihaja<br>Ranaivoson</h1>
+      <p class="hero__intro">
+        <strong>Architecte Data en alternance</strong> chez Interges et développeur fullstack, basé à Nancy.
+        J'automatise les tâches chronophages et je conçois des outils, des workflows et des pipelines
+        de données qui fiabilisent le travail des équipes.
+      </p>
+      <!-- Chiffres clés façon "statistiques de personnage" -->
+      <ul class="hero-stats">
+        <li><strong>2 ans</strong><span>d'alternance data</span></li>
+        <li><strong>20</strong><span>projets</span></li>
+        <li><strong>4</strong><span>expériences pro</span></li>
+      </ul>
     </section>
+
+    <section class="panel cut-town town" aria-hidden="true">
+      <span class="town__kanji">ナンシー</span>
+      <span class="town__caption">NANCY · LORRAINE</span>
+    </section>
+
+    <section class="panel cut-stand" aria-labelledby="stand-name">
+      <p class="cut-stand__label">スタンド · Stand</p>
+      <p class="cut-stand__name" id="stand-name">「DRAGOSTEA DIN TEI」 ♪</p>
+      <dl class="cut-stand__stats">
+        <dt>Pouvoir</dt><dd>Transforme les tâches répétitives en pipelines automatiques</dd>
+        <dt>Portée</dt><dd>Toute la chaîne de données de l'entreprise</dd>
+      </dl>
+    </section>
+
+    <!-- MENU FAÇON JEU GACHA : grosses tuiles inclinées -->
+    <nav class="gacha-menu" aria-label="Sections du portfolio">
+      <a class="gacha-btn gacha-btn--pink" href="projets.html">
+        <span class="gacha-btn__icon" aria-hidden="true">巻</span>
+        <span class="gacha-btn__txt"><small aria-hidden="true">プロジェクト</small><strong>Projets</strong><em>12 perso · 8 en entreprise</em></span>
+        <span class="gacha-btn__new" aria-hidden="true">NEW!</span>
+      </a>
+      <a class="gacha-btn gacha-btn--teal" href="profil.html">
+        <span class="gacha-btn__icon" aria-hidden="true">人</span>
+        <span class="gacha-btn__txt"><small aria-hidden="true">プロフィール</small><strong>Profil</strong><em>Parcours, compétences, Stand</em></span>
+      </a>
+      <a class="gacha-btn gacha-btn--yellow" href="contact.html">
+        <span class="gacha-btn__icon" aria-hidden="true">信</span>
+        <span class="gacha-btn__txt"><small aria-hidden="true">コンタクト</small><strong>Contact</strong><em>Discutons d'une mission</em></span>
+      </a>
+    </nav>
 
     <div class="ticker" aria-hidden="true">
       <!-- Le texte est doublé pour que la boucle (translateX -50%) soit invisible -->

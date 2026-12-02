@@ -472,7 +472,7 @@ a { color: inherit; }
   position: absolute;
   inset: 0;
   overflow: hidden;
-  filter: url(#shard-shader) saturate(1.3) contrast(1.08);
+  filter: url(#shard-shader) contrast(1.12);
 }
 /* Reflet holographique rose / turquoise / jaune + trame manga, figés sur le morceau */
 .shard__holo {
@@ -481,11 +481,12 @@ a { color: inherit; }
   pointer-events: none;
   background:
     radial-gradient(circle, rgba(27, 15, 46, .22) 1px, transparent 1.6px) 0 0 / 6px 6px,
-    linear-gradient(115deg, rgba(255, 95, 168, .28), rgba(111, 233, 220, .22) 45%, rgba(255, 216, 74, .22));
+    linear-gradient(115deg, rgba(255, 255, 255, .18), transparent 45%, rgba(255, 255, 255, .12));
   mix-blend-mode: overlay;
 }
 .shader-defs { position: absolute; }
-/* Réparation : le reflet est plus rose (couleurs de Crazy Diamond) */
+/* Réparation : palette turquoise / rose de Crazy Diamond */
+.is-healing .shard__fx { filter: url(#shard-heal) contrast(1.1); }
 .is-healing .shard__holo {
   background:
     radial-gradient(circle, rgba(27, 15, 46, .18) 1px, transparent 1.6px) 0 0 / 6px 6px,
@@ -952,9 +953,13 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   z-index: 4;
   background: #fff;
   pointer-events: none;
-  animation: flash .19s ease-out forwards;
+  animation: flash .3s ease-out forwards;   /* ×0,6 */
 }
-@keyframes flash { from { opacity: .85; } to { opacity: 0; } }
+@keyframes flash {
+  0%   { opacity: .9; background: #fff; }
+  35%  { opacity: .7; background: #ff2f8e; }   /* éclair magenta : la palette "bascule" */
+  100% { opacity: 0; background: #ff2f8e; }
+}
 
 /* --- e) Notes du graphique de Stand qui apparaissent une par une -------- */
 .stand-chart .stat-grade {
@@ -1163,3 +1168,378 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   .site-nav a { font-size: 1rem; padding: 3px 9px; box-shadow: 2px 2px 0 var(--ink); }
   .theme-toggle { font-size: .8rem; padding: 4px 8px; }
 }
+
+
+/* =========================================================================
+   13. PLANCHES DE MANGA + INTERFACE DE JEU GACHA
+   -------------------------------------------------------------------------
+   a) LES CASES EN TRAPÈZE
+   Chaque .panel est découpé par clip-path: polygon() à partir de 8 variables :
+       (--a, --b) ●───────────● (100% - --c, --d)
+                  │           │
+       (--g, 100% - --h) ●──● (100% - --e, 100% - --f)
+   --a/--c/--e/--g décalent les coins horizontalement, --b/--d/--f/--h verticalement.
+   Le contour noir : la case entière est noire (fond --ink), et un ::before
+   un peu plus petit (même forme, rentrée de --bw) peint le papier par-dessus.
+   Astuce des gouttières diagonales : deux cases voisines ont des bords
+   PARALLÈLES (même pente), donc l'espace blanc entre elles est une bande inclinée.
+   ========================================================================= */
+.panel {
+  --a: 0px; --b: 0px; --c: 0px; --d: 0px; --e: 0px; --f: 0px; --g: 0px; --h: 0px;
+  --bw: 4px;                                   /* épaisseur du trait de la case */
+  position: relative;
+  isolation: isolate;                          /* le ::before reste DERRIÈRE le contenu de la case */
+  background: var(--ink);
+  border: 0;
+  box-shadow: none;
+  clip-path: polygon(
+    var(--a) var(--b),
+    calc(100% - var(--c)) var(--d),
+    calc(100% - var(--e)) calc(100% - var(--f)),
+    var(--g) calc(100% - var(--h))
+  );
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--panel-bg, var(--paper));
+  clip-path: polygon(
+    calc(var(--a) + var(--bw)) calc(var(--b) + var(--bw)),
+    calc(100% - var(--c) - var(--bw)) calc(var(--d) + var(--bw)),
+    calc(100% - var(--e) - var(--bw)) calc(100% - var(--f) - var(--bw)),
+    calc(var(--g) + var(--bw)) calc(100% - var(--h) - var(--bw))
+  );
+}
+.panel--tilt-l, .panel--tilt-r { transform: none; }   /* une planche de manga est droite */
+.manga { display: grid; gap: 14px; }                  /* gap = largeur des gouttières */
+
+/* --- b) En-tête : plaque de joueur + menu en onglets + compteurs ------------ */
+.site-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  background: linear-gradient(90deg, #160a28, #2d1355 60%, #160a28);
+  border-bottom: 3px solid var(--yellow);
+  color: #fff;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+.logo__badge {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 40px;
+  font: 1.3rem var(--font-title);
+  letter-spacing: .04em;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--yellow), #ffb02e);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);   /* hexagone */
+}
+.logo__txt { display: grid; line-height: 1.1; }
+.logo__txt b { font: 700 1rem var(--font-body); }
+.logo__txt small { font: 900 .72rem var(--font-jp); color: var(--teal); letter-spacing: .08em; }
+
+.site-nav { justify-content: center; gap: 6px; }
+.site-nav a,
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  display: grid;
+  justify-items: center;
+  line-height: 1.05;
+  padding: 6px 24px 5px;
+  font: 1.15rem var(--font-title);
+  letter-spacing: .06em;
+  color: #fff;
+  background: #3b1d6e;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);   /* parallélogramme */
+  transition: background .2s, scale .2s var(--ease-punch);
+}
+.site-nav a small { font: 900 .6rem var(--font-jp); color: var(--teal); letter-spacing: .05em; }
+.site-nav a:hover, .site-nav a:focus-visible { background: #5a2ea3; scale: 1.05; }
+.site-nav a[aria-current="page"] {
+  position: relative;
+  background: linear-gradient(180deg, #ff7cbb, var(--magenta));
+  scale: 1.08;
+}
+.site-nav a[aria-current="page"] small { color: var(--yellow); }
+
+.hud { display: flex; align-items: center; gap: 8px; }
+.hud__chip,
+.theme-toggle {
+  font: 700 .8rem var(--font-body);
+  padding: 6px 14px;
+  border: 0;
+  color: var(--yellow);
+  background: rgba(0, 0, 0, .45);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  white-space: nowrap;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible { background: var(--purple); }
+
+/* --- c) Accueil : planche à 3 cases + menu gacha ---------------------------- */
+.manga--home {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-areas:
+    "hero town"
+    "hero stand"
+    "menu menu"
+    "tick tick";
+}
+.cut-hero {
+  grid-area: hero;
+  --c: 70px;                                   /* bord droit en diagonale */
+  padding: 40px 100px 40px 40px;
+  --panel-bg:
+    repeating-conic-gradient(from 0deg at 15% 20%, rgba(27, 15, 46, .05) 0 3deg, transparent 3deg 10deg),
+    var(--paper);
+}
+.cut-hero .title-manga { margin-top: 10px; }
+.cut-hero .hero__intro { color: var(--ink); margin: 18px 0 0; }
+.cut-town {
+  grid-area: town;
+  --g: 35px; --f: 30px;                         /* parallèle à .cut-hero + bas en diagonale */
+  min-height: 260px;
+  aspect-ratio: auto;
+  --panel-bg:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(27, 15, 46, .08) 46px 48px),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(27, 15, 46, .08) 46px 48px),
+    var(--paper);
+  padding: 24px 24px 44px 50px;
+}
+.cut-stand {
+  grid-area: stand;
+  --a: 35px; --g: 70px; --b: 30px;              /* suit les deux gouttières */
+  padding: 52px 26px 26px 86px;
+  color: #fff;
+  --panel-bg:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .05) 0 10px, transparent 10px 20px),
+    linear-gradient(160deg, #4b1f8f, #1b0f2e);
+}
+.cut-stand__label { margin: 0; font: 900 .8rem var(--font-jp); color: var(--teal); letter-spacing: .15em; }
+.cut-stand__name {
+  margin: 4px 0 12px;
+  font: 900 clamp(1.2rem, 2.4vw, 1.7rem) / 1.1 var(--font-jp);
+  color: var(--yellow);
+  -webkit-text-stroke: 1px var(--ink);
+  text-shadow: 3px 3px 0 var(--ink);
+}
+.cut-stand__stats { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: .9rem; }
+.cut-stand__stats dt { font: 1rem var(--font-title); letter-spacing: .06em; color: var(--pink); }
+.cut-stand__stats dd { margin: 0; }
+.manga--home .ticker { grid-area: tick; margin-top: 4px; }
+
+/* Menu gacha : tuiles en parallélogramme (gouttières diagonales entre elles) */
+.gacha-menu { grid-area: menu; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gacha-btn {
+  --tile: var(--pink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 104px;
+  padding: 14px 40px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--ink);                               /* contour */
+  clip-path: polygon(22px 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+  transition: scale .25s var(--ease-punch), filter .2s;
+}
+.gacha-btn::before {                                     /* remplissage coloré, rentré de 4px */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .25) 1.4px, transparent 2px) 0 0 / 12px 12px,
+    linear-gradient(160deg, color-mix(in srgb, var(--tile) 75%, #fff), var(--tile) 60%, color-mix(in srgb, var(--tile) 70%, #000));
+  clip-path: polygon(26px 4px, calc(100% - 4px) 4px, calc(100% - 26px) calc(100% - 4px), 4px calc(100% - 4px));
+}
+.gacha-btn::after {                                      /* reflet qui balaie la tuile en boucle */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .55) 50%, transparent 60%);
+  translate: -120% 0;
+  animation: tile-shine 3.2s ease-in-out infinite;
+}
+.gacha-btn--teal { --tile: var(--teal); }
+.gacha-btn--teal::after { animation-delay: .5s; }
+.gacha-btn--yellow { --tile: var(--yellow); }
+.gacha-btn--yellow::after { animation-delay: 1s; }
+@keyframes tile-shine { 0%, 55% { translate: -120% 0; } 100% { translate: 120% 0; } }
+.gacha-btn:hover, .gacha-btn:focus-visible { scale: 1.04; filter: brightness(1.08); }
+.gacha-btn:active { scale: .97; }
+.gacha-btn__icon {
+  font: 900 3rem / 1 var(--font-jp);
+  color: #fff;
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+.gacha-btn__txt { display: grid; line-height: 1.1; }
+.gacha-btn__txt small { font: 900 .68rem var(--font-jp); letter-spacing: .1em; }
+.gacha-btn__txt strong { font: 2rem var(--font-title); letter-spacing: .05em; }
+.gacha-btn__txt em { font-style: normal; font-size: .85rem; font-weight: 700; }
+.gacha-btn__new {
+  position: absolute;
+  top: 10px;
+  right: 34px;
+  padding: 2px 8px;
+  font: 1rem var(--font-title);
+  letter-spacing: .06em;
+  color: #fff;
+  background: #e0222f;
+  rotate: 8deg;
+  animation: new-blink 1.2s ease-in-out infinite;
+}
+@keyframes new-blink { 50% { scale: 1.15; } }
+
+/* --- d) Profil : carte de personnage gacha + planche ----------------------- */
+.manga > .id-card { --f: 28px; padding-bottom: 46px; }          /* bas en diagonale */
+.profile { gap: 14px; margin-top: 0; }
+.profile > .panel { --b: 28px; --d: 14px; --c: 40px; padding-top: 48px; }
+.profile__side { gap: 14px; }
+.profile__side > .panel:first-child { --b: 14px; --g: 20px; --f: 20px; padding: 40px 24px 40px 36px; }
+.profile__side > .skills { --b: 20px; --a: 20px; --g: 40px; padding: 40px 24px 24px 54px; }
+.id-card__portrait { position: relative; clip-path: polygon(0 0, 100% 0, 100% 88%, 82% 100%, 0 100%); }
+.id-card__rarity {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 0 8px;
+  font: 1.4rem var(--font-title);
+  letter-spacing: .05em;
+  color: #fff;
+  background: linear-gradient(135deg, #ff5fa8, #ffb02e, #2fd3c1);
+  -webkit-text-stroke: 1px var(--ink);
+}
+.id-card__stars { position: absolute; bottom: 6px; left: 8px; font-size: 1rem; color: var(--yellow); text-shadow: 1px 1px 0 var(--ink); letter-spacing: .05em; }
+.id-card__stats li { clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transform: none; padding-inline: 20px; }
+
+/* --- e) Projets : bannières d'événement + cartes en trapèze ----------------- */
+.group-title {
+  justify-self: start;
+  padding: 6px 40px 6px 18px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+}
+.chapters a { clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); padding-inline: 18px; border: 0; }
+.projects { gap: 14px; }
+.project:nth-child(odd)  { --f: 22px; rotate: 0deg; }   /* bas incliné d'un côté… */
+.project:nth-child(even) { --h: 22px; rotate: 0deg; }   /* …puis de l'autre */
+.project { padding-bottom: 40px; }
+.project:hover { box-shadow: none; }
+.project__cover { margin: calc(-24px + var(--bw)) calc(-24px + var(--bw)) 6px; border-bottom: var(--bw) solid var(--ink); }
+
+/* --- f) Contact : deux cases séparées par une gouttière diagonale ---------- */
+.contact { gap: 14px; align-items: stretch; margin-top: 0; }
+.contact > .contact-card { --c: 50px; padding-right: 74px; }
+.contact > aside.panel { --g: 50px; padding-left: 74px; }
+
+/* --- g) Responsive : sur mobile, le menu devient une barre fixe en bas ----- */
+@media (max-width: 900px) {
+  .manga--home { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "town" "stand" "menu" "tick"; }
+  .cut-hero { --c: 0px; --f: 26px; padding: 32px 24px 52px; }
+  .cut-town { --g: 0px; --b: 26px; --f: 26px; min-height: 200px; padding: 40px 24px; }
+  .cut-stand { --a: 0px; --g: 0px; padding: 46px 24px 28px; }
+  .gacha-menu { grid-template-columns: minmax(0, 1fr); }
+  .profile > .panel { --c: 0px; --d: 0px; --b: 0px; --f: 20px; padding-top: 28px; padding-bottom: 44px; }
+  .profile__side > .panel:first-child { --b: 20px; --g: 0px; }
+  .profile__side > .skills { --a: 0px; --g: 0px; padding-left: 24px; }
+  .contact > .contact-card { --c: 0px; --f: 24px; padding-right: 24px; padding-bottom: 44px; }
+  .contact > aside.panel { --g: 0px; --b: 24px; padding-left: 24px; padding-top: 44px; }
+}
+@media (max-width: 700px) {
+  .site-header { grid-template-columns: auto auto; justify-content: space-between; }
+  .site-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px 8px max(8px, env(safe-area-inset-bottom));
+    background: #160a28;
+    border-top: 3px solid var(--yellow);
+  }
+  .site-nav a, .site-nav a:hover, .site-nav a:focus-visible { padding: 6px 4px; font-size: 1rem; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+  .site-nav a[aria-current="page"] { scale: 1; }
+  .hud__chip { display: none; }
+  body { padding-bottom: 76px; }
+  .site-footer { padding-bottom: 20px; }
+}
+
+/* --- h) Thème sobre : on revient à des blocs rectangulaires propres -------- */
+[data-style="sobre"] .panel,
+[data-style="sobre"] .gacha-btn,
+[data-style="sobre"] .group-title,
+[data-style="sobre"] .chapters a,
+[data-style="sobre"] .site-nav a,
+[data-style="sobre"] .hud__chip,
+[data-style="sobre"] .theme-toggle,
+[data-style="sobre"] .id-card__portrait,
+[data-style="sobre"] .id-card__stats li { clip-path: none; }
+[data-style="sobre"] .panel { background: var(--paper); border: var(--border); box-shadow: var(--shadow); }
+[data-style="sobre"] .panel::before,
+[data-style="sobre"] .gacha-btn::before,
+[data-style="sobre"] .gacha-btn::after,
+[data-style="sobre"] .gacha-btn__new,
+[data-style="sobre"] .id-card__rarity,
+[data-style="sobre"] .id-card__stars,
+[data-style="sobre"] .logo__badge + .logo__txt small { display: none; }
+[data-style="sobre"] .manga { gap: 20px; }
+[data-style="sobre"] .cut-hero .title-manga { color: var(--ink); }
+[data-style="sobre"] .cut-stand { color: var(--ink); }
+[data-style="sobre"] .cut-stand__name { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-family: var(--font-body); }
+[data-style="sobre"] .cut-stand__stats dt { font-family: var(--font-body); font-weight: 700; color: var(--purple); }
+[data-style="sobre"] .gacha-btn { background: #fff; border: 1px solid #d9dee8; border-radius: 12px; box-shadow: var(--shadow); color: var(--ink); }
+[data-style="sobre"] .gacha-btn__icon { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-size: 2rem; }
+[data-style="sobre"] .gacha-btn__txt strong { font-family: var(--font-body); font-weight: 700; font-size: 1.3rem; }
+[data-style="sobre"] .site-header { background: #fff; color: var(--ink); border-bottom: var(--border); }
+[data-style="sobre"] .logo { color: var(--ink); }
+[data-style="sobre"] .logo__badge { clip-path: none; border-radius: 10px; background: var(--pink); color: #fff; font-family: var(--font-body); font-weight: 700; }
+[data-style="sobre"] .site-nav a { background: transparent; color: var(--ink); border-radius: 8px; font-family: var(--font-body); font-weight: 500; font-size: 1rem; letter-spacing: 0; scale: 1; }
+[data-style="sobre"] .site-nav a small { display: none; }
+[data-style="sobre"] .site-nav a:hover { background: var(--yellow); }
+[data-style="sobre"] .site-nav a[aria-current="page"] { background: var(--pink); color: #fff; }
+[data-style="sobre"] .hud__chip { background: var(--yellow); color: var(--purple); border-radius: 8px; }
+[data-style="sobre"] .group-title { background: transparent; padding: 0; }
+@media (max-width: 700px) { [data-style="sobre"] .site-nav { background: #fff; border-top: var(--border); } }
+
+/* --- i) Retouches ----------------------------------------------------------- */
+.logo .logo__txt, .logo .logo__badge { letter-spacing: normal; }
+.logo .logo__txt { font: inherit; color: #fff; }
+.logo .logo__badge { font: 1.3rem var(--font-title); color: var(--ink); }
+.cut-stand { padding-left: 64px; }
+.cut-stand__name { font-size: clamp(1.05rem, 1.9vw, 1.35rem); }
+.profile > .panel { padding-right: 64px; }
+.id-card__portrait .id-card__rarity { font: 1.3rem var(--font-title); text-shadow: none; -webkit-text-stroke: 1px var(--ink); color: #fff; }
+.id-card__portrait .id-card__stars { font: .95rem var(--font-body); -webkit-text-stroke: 0; text-shadow: 1px 1px 0 var(--ink); color: var(--yellow); }
+.cut-hero { display: flex; flex-direction: column; }
+.hero-stats { list-style: none; margin: auto 0 0; padding: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-stats li {
+  display: grid;
+  padding: 8px 26px 8px 18px;
+  background: var(--ink);
+  color: var(--paper);
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.hero-stats strong { font: 1.8rem / 1 var(--font-title); color: var(--yellow); letter-spacing: .04em; }
+.hero-stats span { font-size: .8rem; }
+@media (max-width: 700px) {
+  .cut-hero .title-manga { font-size: clamp(2rem, 10vw, 2.6rem); }
+  .profile > .panel { padding-right: 24px; }
+}
+[data-style="sobre"] .hero-stats li { clip-path: none; border-radius: 10px; background: var(--yellow); color: var(--ink); }
+[data-style="sobre"] .hero-stats strong { font-family: var(--font-body); font-weight: 700; color: var(--pink); font-size: 1.4rem; }

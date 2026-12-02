@@ -103,6 +103,15 @@
     clone.querySelectorAll("dialog, template").forEach((el) => el.remove());
     const header = clone.querySelector(".site-header");
     if (header) { header.style.position = "relative"; header.style.top = `${scrollY}px`; }
+    // Sur mobile, le menu est fixé en bas de l'écran (position: fixed). Dans une
+    // copie, "fixed" ne marche plus : on le place à la main au même endroit.
+    const realNav = document.querySelector(".site-nav");
+    const copyNav = clone.querySelector(".site-nav");
+    if (realNav && copyNav && getComputedStyle(realNav).position === "fixed") {
+      const r = realNav.getBoundingClientRect();
+      const h = document.querySelector(".site-header").getBoundingClientRect();
+      Object.assign(copyNav.style, { position: "absolute", top: `${r.top - h.top}px`, left: `${r.left}px`, width: `${r.width}px`, bottom: "auto" });
+    }
     clone.style.width = `${document.documentElement.clientWidth}px`;
     return clone;
   }
@@ -136,18 +145,32 @@
        2. on décale le Rouge à droite et le Bleu à gauche (feOffset) ;
        3. on les recombine (feBlend "screen") → aberration chromatique,
           l'effet "image qui se dédouble" des chocs dans les animes.
+     Avant ça, la palette de l'image est entièrement remplacée (voir palette()).
      Doc : https://developer.mozilla.org/fr/docs/Web/SVG/Element/filter
      --------------------------------------------------------------------- */
-  const SHADER_SVG = `<svg class="shader-defs" width="0" height="0" aria-hidden="true">
-    <filter id="shard-shader" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
-      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
-      <feOffset in="red" dx="4" dy="1" result="redShift"/>
-      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
-      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
-      <feOffset in="blue" dx="-4" dy="-1" result="blueShift"/>
+  /* Changement de palette : on calcule la luminosité de chaque pixel (feColorMatrix
+     avec les coefficients 0.299 R + 0.587 G + 0.114 B), puis feComponentTransfer
+     remappe cette luminosité sur 3 couleurs (sombre → moyen → clair).
+     C'est l'effet des animes quand un Stand apparaît : tout le décor change de couleurs. */
+  const palette = (id, dark, mid, light) => `
+    <filter id="${id}" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0" result="luma"/>
+      <feComponentTransfer in="luma" result="tone">
+        <feFuncR type="table" tableValues="${dark[0]} ${mid[0]} ${light[0]}"/>
+        <feFuncG type="table" tableValues="${dark[1]} ${mid[1]} ${light[1]}"/>
+        <feFuncB type="table" tableValues="${dark[2]} ${mid[2]} ${light[2]}"/>
+      </feComponentTransfer>
+      <feColorMatrix in="tone" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+      <feOffset in="red" dx="5" dy="1" result="redShift"/>
+      <feColorMatrix in="tone" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+      <feColorMatrix in="tone" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+      <feOffset in="blue" dx="-5" dy="-1" result="blueShift"/>
       <feBlend in="redShift" in2="green" mode="screen" result="rg"/>
       <feBlend in="rg" in2="blueShift" mode="screen"/>
-    </filter>
+    </filter>`;
+  const SHADER_SVG = `<svg class="shader-defs" width="0" height="0" aria-hidden="true">
+    ${palette("shard-shader", [0.16, 0.04, 0.29], [1, 0.18, 0.56], [1, 0.89, 0.36])}
+    ${palette("shard-heal", [0.04, 0.2, 0.27], [0.43, 0.91, 0.86], [1, 0.62, 0.84])}
   </svg>`;
 
   /* -----------------------------------------------------------------------

@@ -195,7 +195,7 @@
   function startCascade() {
     root.style.setProperty("--reveal-base", "60ms");
     const targets = document.querySelectorAll(
-      "main > h1, .hero > div > :not(.go), .hero .town, .ticker, .chapters, #perso > .group-title, .profile > .panel, .profile__side > .panel, .contact > .panel, .id-card"
+      "main > h1, .cut-hero > :not(.go), .cut-town, .cut-stand, .gacha-btn, .ticker, .chapters, #perso > .group-title, .profile > .panel, .profile__side > .panel, .contact > .panel, .id-card"
     );
     targets.forEach((el, i) => {
       el.style.setProperty("--i", i);
@@ -244,7 +244,7 @@
   const SFX = ["ドン!", "バン!", "ドドン!", "ゴッ!", "バーン!"];
   document.addEventListener("pointerdown", (event) => {
     if (reduceMotion || !isJojo()) return;
-    if (!event.target.closest(".btn, .project__open, .site-nav a, .theme-toggle, .chapters a")) return;
+    if (!event.target.closest(".btn, .gacha-btn, .project__open, .site-nav a, .theme-toggle, .chapters a")) return;
     const burst = document.createElement("span");
     burst.className = "burst";
     burst.setAttribute("aria-hidden", "true");

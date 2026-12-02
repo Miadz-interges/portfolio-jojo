@@ -187,20 +187,36 @@
     cover.replaceChildren(span);
   });
 
-  // a) Cascade d'entrée : on numérote les éléments du premier écran (--i)
-  // (sauf si la page vient d'être "réparée" : les blocs ont déjà leur propre animation)
-  if (!reduceMotion && root.dataset.arrived !== "heal") {
-    const arrivedByShatter = root.dataset.arrived === "shatter" && isJojo();
-    root.style.setProperty("--reveal-base", arrivedByShatter ? "650ms" : "60ms");
+  // a) Cascade d'entrée : on numérote les éléments du premier écran (--i).
+  //    Si on arrive par une transition, on attend que transition.js annonce que la
+  //    page devient visible (événement "morioh:reveal") : la cascade ne se joue
+  //    pas en cachette derrière l'animation. Après une reconstruction Crazy Diamond,
+  //    pas de cascade : les blocs ont déjà eu leur propre animation.
+  function startCascade() {
+    root.style.setProperty("--reveal-base", "60ms");
     const targets = document.querySelectorAll(
-      "main > h1, .hero > div > :not(.go), .hero .town, .ticker, .chapters, #perso > .group-title, .profile > .panel, .profile__side > .panel, .contact > .panel"
+      "main > h1, .hero > div > :not(.go), .hero .town, .ticker, .chapters, #perso > .group-title, .profile > .panel, .profile__side > .panel, .contact > .panel, .id-card"
     );
     targets.forEach((el, i) => {
       el.style.setProperty("--i", i);
       el.classList.add("reveal");
-      // une fois jouée, on retire la classe pour ne pas gêner les autres animations
-      el.addEventListener("animationend", () => el.classList.remove("reveal"), { once: true });
+      // une fois jouée, on retire la classe (seulement pour SA propre animation,
+      // pas celle d'un enfant qui "remonte" jusqu'à lui)
+      el.addEventListener("animationend", function end(e) {
+        if (e.target !== el) return;
+        el.classList.remove("reveal");
+        el.removeEventListener("animationend", end);
+      });
     });
+  }
+  let pendingTransition = null;
+  try { pendingTransition = JSON.parse(sessionStorage.getItem("morioh-break")); } catch (e) { /* rien */ }
+  if (!reduceMotion) {
+    if (pendingTransition) {
+      document.addEventListener("morioh:reveal", (e) => { if (!e.detail.rebuilt) startCascade(); }, { once: true });
+    } else {
+      startCascade();
+    }
   }
 
   // b) Inclinaison 3D qui suit la souris (souris uniquement, pas au doigt)

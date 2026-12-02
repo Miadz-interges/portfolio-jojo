@@ -86,7 +86,7 @@
     const clone = document.createElement("div");
     clone.className = "page-clone";
     for (const el of document.body.children) {
-      if (el.matches("script, .shatter, .burst, dialog")) continue;
+      if (el.matches("script, .shatter, .heal-layer, .burst, dialog")) continue;
       const copy = el.cloneNode(true);
       prune(el, copy);
       clone.appendChild(copy);
@@ -256,35 +256,58 @@
     `translate(${s.ux * rand(2, 6)}px, ${s.uy * rand(2, 6)}px) rotate(${rand(-0.8, 0.8)}deg)`;
 
   /* -----------------------------------------------------------------------
+     RÈGLE D'OR DE CE FICHIER : on préfère ATTENDRE plutôt que saccader.
+       - settle() : avant tout mouvement, on attend que les polices soient
+         chargées puis quelques images, le temps que le navigateur dessine tout ;
+       - done()   : chaque étape attend la FIN RÉELLE de ses animations
+         (animation.finished) avant de lancer la suivante, au lieu de deviner
+         une durée avec setTimeout.
+     --------------------------------------------------------------------- */
+  async function settle(frames = 4) {
+    try { await document.fonts.ready; } catch (e) { /* ancien navigateur */ }
+    for (let i = 0; i < frames; i++) await nextFrame();
+  }
+  const done = (anims) => Promise.all(anims.filter(Boolean).map((a) => a.finished));
+  const cssAnimsOf = (el) => (el ? el.getAnimations({ subtree: true }) : []);
+  // Prévient effects.js que la page devient visible (pour lancer sa cascade d'entrée)
+  const announceReveal = (rebuilt) =>
+    document.dispatchEvent(new CustomEvent("morioh:reveal", { detail: { rebuilt } }));
+
+  /* -----------------------------------------------------------------------
      4) LA PAGE SE BRISE (départ)
      --------------------------------------------------------------------- */
   async function breakPage(cx, cy, text) {
     const { overlay, shards } = buildShards(cx, cy, { text });
-    // On laisse 2 images au navigateur pour dessiner les morceaux AVANT de les
-    // animer : sinon la première image de l'animation arrive en retard (saccade).
-    await nextFrame(); await nextFrame();
+    // Le calque est identique à la page : on peut prendre le temps de le
+    // dessiner entièrement avant le premier mouvement.
+    await settle(4);
     flash(overlay);
     shakeEl(overlay);
 
     // a) Fissure : chaque morceau bouge de quelques pixels, les fissures se dessinent
-    shards.forEach((s) =>
+    const crackAnims = shards.map((s) =>
       s.el.animate([{ transform: "none" }, { transform: crackedTransform(s) }],
-        { duration: 140, delay: s.ring * 35, easing: "ease-out", fill: "forwards" })
+        { duration: 160, delay: s.ring * 35, easing: "ease-out", fill: "forwards" })
     );
-    await wait(420);
+    const cracks = overlay.querySelector(".cracks");
+    await done([...crackAnims, ...cssAnimsOf(cracks), ...cssAnimsOf(overlay.querySelector(".shatter__text"))]);
+    await wait(250);                                   // petite pause : on "lit" l'impact
 
     // b) Chute : les morceaux proches de l'impact tombent en premier
-    overlay.querySelector(".cracks").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" });
-    overlay.querySelector(".shatter__text")?.animate([{ opacity: 1 }, { opacity: 0, scale: 1.4 }], { duration: 500, delay: 200, fill: "forwards" });
-    shards.forEach((s) => {
-      const opts = { duration: rand(800, 1150), delay: s.ring * 70 + rand(0, 90), easing: "cubic-bezier(.45,0,.85,.55)", fill: "forwards" };
-      s.el.animate([{ transform: crackedTransform(s), opacity: 1 }, { opacity: 1, offset: 0.6 }, { transform: brokenTransform(s), opacity: 0 }], opts);
+    const falls = shards.map((s) => {
+      const opts = { duration: rand(950, 1250), delay: s.ring * 80 + rand(0, 90), easing: "cubic-bezier(.45,0,.85,.55)", fill: "forwards" };
+      return s.el.animate([{ transform: crackedTransform(s), opacity: 1 }, { opacity: 1, offset: 0.6 }, { transform: brokenTransform(s), opacity: 0 }], opts);
     });
-    await wait(820);
+    await done([
+      ...falls,
+      cracks.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "forwards" }),
+      overlay.querySelector(".shatter__text")?.animate([{ opacity: 1 }, { opacity: 0, scale: 1.4 }], { duration: 500, delay: 200, fill: "forwards" }),
+    ]);
   }
 
   /* -----------------------------------------------------------------------
      5) DÉPART : on casse la page puis on change d'adresse
+     (on ne change de page QU'APRÈS la fin complète de l'animation)
      --------------------------------------------------------------------- */
   async function leave(url, ox, oy, mode) {
     if (busy) return;
@@ -294,7 +317,7 @@
     } catch (e) { /* stockage bloqué (navigation privée stricte) : tant pis */ }
 
     if (softMode()) {               // version douce : simple fondu
-      await document.body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }).finished;
+      await document.body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" }).finished;
       location.href = url;
       return;
     }
@@ -315,20 +338,25 @@
     layer.className = "heal-layer";
     layer.setAttribute("aria-hidden", "true");
     document.body.appendChild(layer);
+    await settle(2);
+    let last = null;
     for (let i = 0; i < 7; i++) {
       const rush = document.createElement("span");
-      const last = i === 6;
-      rush.className = last ? "rush rush--final" : "rush";
-      rush.textContent = last ? "ドラァ!!" : "ドラ";
-      rush.style.left = last ? "50%" : `${Math.min(88, Math.max(12, (cx / innerWidth) * 100 + rand(-25, 25)))}%`;
-      rush.style.top = last ? "50%" : `${Math.min(85, Math.max(18, (cy / innerHeight) * 100 + rand(-10, 40)))}%`;
+      const final = i === 6;
+      rush.className = final ? "rush rush--final" : "rush";
+      rush.textContent = final ? "ドラァ!!" : "ドラ";
+      rush.style.left = final ? "50%" : `${Math.min(88, Math.max(12, (cx / innerWidth) * 100 + rand(-25, 25)))}%`;
+      rush.style.top = final ? "50%" : `${Math.min(85, Math.max(18, (cy / innerHeight) * 100 + rand(-10, 40)))}%`;
       rush.style.setProperty("--r", `${rand(-25, 25)}deg`);
       layer.appendChild(rush);
       shake();
-      await wait(70);
+      last = rush;
+      await wait(85);
     }
-    await wait(120);
-    layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 300, fill: "forwards" })
+    await done(cssAnimsOf(last));                      // le dernier coup a fini de claquer
+    await wait(200);
+    // La rafale s'efface pendant que la page casse
+    layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 250, fill: "forwards" })
       .finished.then(() => layer.remove());
   }
 
@@ -336,17 +364,22 @@
      6) ARRIVÉE APRÈS UNE CASSE : le vide s'ouvre en cercle sur la nouvelle page
      --------------------------------------------------------------------- */
   async function revealFromVoid(data) {
-    // Le fond de <html> devient le "vide" ; on découpe le <body> en cercle
+    // Le fond de <html> devient le "vide" ; le <body> est découpé en cercle
     // (clip-path: circle) qui grandit depuis le point du clic.
     // clip-path s'anime sur la carte graphique : bien plus fluide qu'un masque.
     const root = document.documentElement;
-    root.classList.add("void-bg");
-    root.classList.remove("arriving", "heal");
     const at = `${data.x}% ${data.y}%`;
+    root.classList.add("void-bg");
+    document.body.style.clipPath = `circle(0% at ${at})`;  // page cachée, sans clignotement
+    root.classList.remove("arriving", "heal");
+    await settle(4);                                  // la nouvelle page est entièrement dessinée
+    announceReveal(false);
     await document.body.animate(
       [{ clipPath: `circle(0% at ${at})` }, { clipPath: `circle(150% at ${at})` }],
-      { duration: 650, easing: "cubic-bezier(.6,0,.9,.4)" }
+      { duration: 750, easing: "cubic-bezier(.6,0,.9,.4)", fill: "forwards" }
     ).finished;
+    document.body.style.clipPath = "";
+    document.body.getAnimations().forEach((a) => a.cancel());
     root.classList.remove("void-bg");
   }
 
@@ -359,41 +392,53 @@
      --------------------------------------------------------------------- */
   async function rebuildHome() {
     const root = document.documentElement;
+    try { await document.fonts.ready; } catch (e) { /* rien */ }   // textes à leur vraie taille avant la copie
     const cx = innerWidth / 2, cy = innerHeight * 0.45;
     const { overlay, shards, glass } = buildShards(cx, cy, { text: "ドララララ!!" });
     overlay.classList.add("is-healing");
     const cracks = overlay.querySelector(".cracks");
     cracks.style.opacity = "0";                       // visibles seulement une fois la page recollée
-    root.classList.remove("arriving", "heal");
-
-    await nextFrame(); await nextFrame();      // dessin des morceaux avant le mouvement
+    // Tous les morceaux démarrent "tombés" (invisibles) avant d'enlever l'écran d'attente
     const maxRing = glass.rings - 1;
-    const anims = shards.map((s) => {
-      const opts = { duration: rand(650, 850), delay: 150 + (maxRing - s.ring) * 90 + rand(0, 80), easing: "cubic-bezier(.2,1.25,.4,1)", fill: "backwards" };
-      return s.el.animate([{ transform: brokenTransform(s, 1.2), opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: "none", opacity: 1 }], opts);
-    });
-    await Promise.all(anims.map((a) => a.finished));
+    const anims = shards.map((s) =>
+      s.el.animate([{ transform: brokenTransform(s, 1.2), opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: "none", opacity: 1 }], {
+        duration: rand(750, 950),
+        delay: (maxRing - s.ring) * 110 + rand(0, 80),
+        easing: "cubic-bezier(.2,1.25,.4,1)",
+        fill: "backwards",
+      })
+    );
+    anims.forEach((a) => a.pause());                  // en pause pendant la préparation
+    root.classList.remove("arriving", "heal");
+    await settle(4);                                  // morceaux dessinés avant le mouvement
+    anims.forEach((a) => a.play());
+    await done(anims);
 
-    cracks.style.opacity = "1";
     // Les fissures apparaissent une fois les morceaux en place, puis se referment
     // de l'extérieur vers le centre (le trait se "dé-dessine")
-    const paths = [...overlay.querySelectorAll(".cracks path")];
-    paths.forEach((p) => {
-      const ring = Number(p.dataset.ring);
+    cracks.style.opacity = "1";
+    await wait(180);
+    const closing = [...overlay.querySelectorAll(".cracks path")].map((p) =>
       p.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -1 }],
-        { duration: 380, delay: (maxRing - ring) * 70, easing: "ease-in", fill: "forwards" });
-    });
+        { duration: 420, delay: (maxRing - Number(p.dataset.ring)) * 80, easing: "ease-in", fill: "forwards" })
+    );
     // Cœurs sur les premiers anneaux
     glass.pts.forEach((ray) => {
       const [x, y] = ray[Math.min(2, ray.length - 1)];
       if (x > 0 && x < innerWidth && y > 0 && y < innerHeight) sparkle(overlay, x, y, rand(0, 300));
     });
-    overlay.querySelector(".shatter__text")?.animate([{ opacity: 1 }, { opacity: 0, scale: 1.3 }], { duration: 350, delay: 250, fill: "forwards" });
     const ring = document.createElement("div");
     ring.className = "heal-ring";
     overlay.appendChild(ring);
-    await wait(750);
-    overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: "forwards" }).finished.then(() => overlay.remove());
+    await done([
+      ...closing,
+      overlay.querySelector(".shatter__text")?.animate([{ opacity: 1 }, { opacity: 0, scale: 1.3 }], { duration: 400, delay: 250, fill: "forwards" }),
+      ...cssAnimsOf(ring),
+      ...[...overlay.querySelectorAll(".heal-heart")].flatMap(cssAnimsOf),
+    ]);
+    announceReveal(true);
+    await overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }).finished;
+    overlay.remove();
   }
 
   function sparkle(layer, x, y, delay) {
@@ -422,6 +467,7 @@
 
     if (softMode()) {
       root.classList.remove("arriving", "heal");
+      announceReveal(false);
       document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
       return;
     }

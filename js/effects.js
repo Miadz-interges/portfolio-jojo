@@ -1,0 +1,260 @@
+/* =========================================================================
+   EFFETS DÉCORATIFS
+     1. "ゴゴゴゴ" (menacing) autour des éléments [data-menacing]
+     2. Graphique de statistiques de Stand (radar hexagonal en SVG)
+     3. Formulaire de contact (démo, sans serveur)
+   ========================================================================= */
+
+(() => {
+  "use strict";
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 1. ゴゴゴゴ ---------------------------------------------------------------
+     <div data-menacing="8"> → crée 8 caractères ゴ placés au hasard.
+     Les valeurs aléatoires sont passées au CSS via des variables (--x, --y…). */
+  document.querySelectorAll("[data-menacing]").forEach((el) => {
+    const count = Number(el.dataset.menacing) || 6;
+    for (let i = 0; i < count; i++) {
+      const go = document.createElement("span");
+      go.className = "go";
+      go.textContent = "ゴ";
+      go.setAttribute("aria-hidden", "true");   // purement décoratif
+      // On place les ゴ sur les bords (à gauche ou à droite).
+      // Avec data-menacing-out, ils sont placés EN DEHORS de l'élément (utile pour la modale).
+      const out = el.hasAttribute("data-menacing-out");
+      const side = i % 2 === 0 ? (out ? rand(-16, -7) : rand(-6, 12)) : (out ? rand(99, 106) : rand(80, 98));
+      go.style.setProperty("--x", `${side}%`);
+      go.style.setProperty("--y", `${rand(-5, 90)}%`);
+      go.style.setProperty("--s", `${rand(1.6, 3.2)}rem`);
+      go.style.setProperty("--r", `${rand(-18, 18)}deg`);
+      go.style.setProperty("--d", `${rand(0, 1.4)}s`);
+      el.appendChild(go);
+    }
+  });
+
+  /* 2. GRAPHIQUE DE STAND -----------------------------------------------------
+     <div class="stand-chart" data-stats='{"HTML/CSS":"A", ...}'>
+     Les notes vont de E (min) à A, plus S pour "hors norme" : S touche le bord
+     extérieur (anneau en pointillés), au-delà de l'anneau A.
+     On calcule les sommets d'un hexagone avec un peu de trigonométrie :
+       x = centreX + cos(angle) × rayon
+       y = centreY + sin(angle) × rayon                                  */
+  const GRADES = { S: 6, A: 5, B: 4, C: 3, D: 2, E: 1 };
+  const MAX = 6; // nombre de niveaux (E → S)
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  document.querySelectorAll(".stand-chart[data-stats]").forEach((el) => {
+    const stats = JSON.parse(el.dataset.stats);
+    const names = Object.keys(stats);
+    const n = names.length;
+    const cx = 150, cy = 150, R = 95;
+
+    // Angle du i-ème axe ; -90° pour que le premier pointe vers le haut
+    const point = (i, r) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+    };
+    const polygon = (radiusOf) =>
+      names.map((_, i) => point(i, radiusOf(i)).map((v) => v.toFixed(1)).join(",")).join(" ");
+
+    let svg = "";
+    // Anneaux de E à A, puis l'anneau S en pointillés
+    for (let g = 1; g <= MAX; g++) {
+      svg += `<polygon class="ring${g === MAX ? " ring--s" : ""}" points="${polygon(() => (R * g) / MAX)}"/>`;
+    }
+    // Axes
+    names.forEach((_, i) => {
+      const [x, y] = point(i, R);
+      svg += `<line class="axis" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;
+    });
+    // Valeurs
+    svg += `<polygon class="value" points="${polygon((i) => (R * GRADES[stats[names[i]]]) / MAX)}"/>`;
+    // Étiquettes
+    names.forEach((name, i) => {
+      const [x, y] = point(i, R + 32);
+      const anchor = Math.abs(x - cx) < 5 ? "middle" : x > cx ? "start" : "end";
+      svg += `<text class="stat-name" x="${x}" y="${y - 4}" text-anchor="${anchor}">${name}</text>`;
+      svg += `<text class="stat-grade${stats[name] === "S" ? " stat-grade--s" : ""}" style="--k:${i}" x="${x}" y="${y + 22}" text-anchor="${anchor}">${stats[name]}</text>`;
+    });
+
+    const root = document.createElementNS(SVG_NS, "svg");
+    root.setAttribute("viewBox", "-50 -20 400 350");
+    root.setAttribute("role", "img");
+    root.setAttribute(
+      "aria-label",
+      "Statistiques : " + names.map((k) => `${k} ${stats[k]}`).join(", ")
+    );
+    root.innerHTML = svg;
+    el.appendChild(root);
+  });
+
+  /* 3. BASCULE DE THÈME ---------------------------------------------------------
+     Le thème est un simple attribut sur <html> : data-style="jojo" ou "sobre".
+     Tout le reste est fait en CSS (voir la section 9 de style.css).
+     Le choix est mémorisé dans localStorage, relu par le mini script du <head>. */
+  const root = document.documentElement;
+  const toggles = document.querySelectorAll("[data-theme-toggle]");
+
+  function refreshToggles() {
+    const sober = root.dataset.style === "sobre";
+    toggles.forEach((btn) => {
+      btn.textContent = sober ? "Mode JoJo" : "Mode sobre";
+      btn.setAttribute("aria-pressed", String(sober));
+      btn.title = sober ? "Revenir au thème JoJo" : "Passer au thème sobre";
+    });
+  }
+  toggles.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const swap = () => {
+        root.dataset.style = root.dataset.style === "sobre" ? "jojo" : "sobre";
+        try { localStorage.setItem("morioh-style", root.dataset.style); } catch (e) { /* stockage bloqué */ }
+        refreshToggles();
+      };
+      // View Transitions API : le navigateur photographie la page, applique le
+      // changement, puis fait un fondu entre les deux états. Sinon : changement direct.
+      // Doc : https://developer.mozilla.org/fr/docs/Web/API/View_Transition_API
+      if (document.startViewTransition && !reduceMotion) document.startViewTransition(swap);
+      else swap();
+    })
+  );
+  refreshToggles();
+
+  /* 4. MODALES "APPARITION DE STAND" --------------------------------------------
+     Une seule <dialog> par page. Au clic sur "Ouvrir le dossier", on recopie
+     dans la modale : la vignette, le statut, le titre et le contenu du <template>
+     de la carte. Le contenu d'un <template> n'est pas affiché ni exécuté :
+     on le duplique avec template.content.cloneNode(true).
+     Doc : https://developer.mozilla.org/fr/docs/Web/HTML/Element/template */
+  const modal = document.querySelector("#stand-modal");
+  if (modal) {
+    const cover = modal.querySelector(".stand-modal__cover");
+    const status = modal.querySelector(".stand-modal__status");
+    const title = modal.querySelector(".stand-modal__title");
+    const body = modal.querySelector(".stand-modal__body");
+    let lastButton = null;   // pour rendre le focus au bon bouton à la fermeture
+
+    document.querySelectorAll(".project__open").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".project");
+        const cardCover = card.querySelector(".project__cover");
+        cover.textContent = cardCover.textContent;
+        cover.style.cssText = cardCover.style.cssText;   // reprend --cover (la couleur)
+        status.textContent = card.querySelector(".status")?.textContent ?? "";
+        title.textContent = card.querySelector("h3").textContent;
+        body.replaceChildren(card.querySelector("template.project__details").content.cloneNode(true));
+        lastButton = btn;
+        modal.classList.remove("is-closing");
+        modal.showModal();
+        modal.querySelector(".stand-modal__panel").scrollTop = 0;
+      });
+    });
+
+    // Fermeture animée : on joue l'animation de sortie, PUIS on ferme vraiment.
+    function closeModal() {
+      if (!modal.open || modal.classList.contains("is-closing")) return;
+      modal.classList.add("is-closing");
+      const finish = () => {
+        modal.classList.remove("is-closing");
+        modal.close();
+        lastButton?.focus();
+      };
+      // animationend peut ne jamais arriver (animations désactivées) : sécurité avec un délai
+      const timer = setTimeout(finish, 300);
+      modal.querySelector(".stand-modal__frame").addEventListener(
+        "animationend",
+        () => { clearTimeout(timer); finish(); },
+        { once: true }
+      );
+    }
+
+    modal.querySelector(".stand-modal__close").addEventListener("click", closeModal);
+    // Échap déclenche l'événement "cancel" : on l'annule pour jouer notre animation
+    modal.addEventListener("cancel", (event) => { event.preventDefault(); closeModal(); });
+    // Clic sur le voile (en dehors du panneau) : la cible est la <dialog> elle-même
+    modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+  }
+
+  /* 6. MOTION DESIGN ------------------------------------------------------------
+     a) cascade d'entrée  b) inclinaison 3D des cartes  c) onomatopée au clic */
+  const isJojo = () => root.dataset.style !== "sobre";
+
+  // Le texte de chaque vignette est mis dans un <span> pour l'animer à part
+  document.querySelectorAll(".projects .project__cover").forEach((cover) => {
+    const span = document.createElement("span");
+    span.className = "project__cover-text";
+    span.textContent = cover.textContent;
+    cover.replaceChildren(span);
+  });
+
+  // a) Cascade d'entrée : on numérote les éléments du premier écran (--i)
+  // (sauf si la page vient d'être "réparée" : les blocs ont déjà leur propre animation)
+  if (!reduceMotion && root.dataset.arrived !== "heal") {
+    const arrivedByShatter = root.dataset.arrived === "shatter" && isJojo();
+    root.style.setProperty("--reveal-base", arrivedByShatter ? "650ms" : "60ms");
+    const targets = document.querySelectorAll(
+      "main > h1, .hero > div > :not(.go), .hero .town, .ticker, .chapters, #perso > .group-title, .profile > .panel, .profile__side > .panel, .contact > .panel"
+    );
+    targets.forEach((el, i) => {
+      el.style.setProperty("--i", i);
+      el.classList.add("reveal");
+      // une fois jouée, on retire la classe pour ne pas gêner les autres animations
+      el.addEventListener("animationend", () => el.classList.remove("reveal"), { once: true });
+    });
+  }
+
+  // b) Inclinaison 3D qui suit la souris (souris uniquement, pas au doigt)
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll(".projects .project").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        if (!isJojo()) return;
+        const box = card.getBoundingClientRect();
+        const x = (event.clientX - box.left) / box.width;   // 0 à gauche → 1 à droite
+        const y = (event.clientY - box.top) / box.height;   // 0 en haut  → 1 en bas
+        card.classList.add("is-tilting");
+        card.style.setProperty("--rx", `${(0.5 - y) * 10}deg`);
+        card.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("is-tilting");
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  // c) Onomatopée au clic sur les boutons et liens principaux
+  const SFX = ["ドン!", "バン!", "ドドン!", "ゴッ!", "バーン!"];
+  document.addEventListener("pointerdown", (event) => {
+    if (reduceMotion || !isJojo()) return;
+    if (!event.target.closest(".btn, .project__open, .site-nav a, .theme-toggle, .chapters a")) return;
+    const burst = document.createElement("span");
+    burst.className = "burst";
+    burst.setAttribute("aria-hidden", "true");
+    burst.textContent = SFX[Math.floor(Math.random() * SFX.length)];
+    burst.style.setProperty("--x", `${event.clientX}px`);
+    burst.style.setProperty("--y", `${event.clientY}px`);
+    burst.style.setProperty("--r", `${rand(-16, 10)}deg`);
+    document.body.appendChild(burst);
+    burst.addEventListener("animationend", () => burst.remove(), { once: true });
+  });
+
+  /* 5. FORMULAIRE (démo) ------------------------------------------------------
+     Un site statique n'a pas de serveur pour recevoir les messages.
+     Pour un vrai envoi : Formspree, Netlify Forms, EmailJS… (voir README). */
+  const form = document.querySelector("#contact-form");
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const status = form.querySelector(".form__status");
+      if (!form.checkValidity()) {        // validation HTML native (required, type=email)
+        form.reportValidity();
+        return;
+      }
+      const name = form.elements.name.value.trim();
+      status.textContent = `ゴゴゴ… Message reçu, ${name} ! (démo : aucun envoi réel)`;
+      form.reset();
+    });
+  }
+})();

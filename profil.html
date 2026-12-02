@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr" data-style="jojo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil — Andriamihaja Ranaivoson</title>
+  <!-- Thème + transitions : à garder AVANT le CSS (voir README, partie Thèmes) -->
+  <script>(function(){var d=document.documentElement;try{d.dataset.style=localStorage.getItem("morioh-style")||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}}catch(e){}})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+JP:wght@900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/transition.js" defer></script>
+  <script src="js/effects.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">ナンシー <span>NANCY</span></a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="profil.html" aria-current="page">Profil</a>
+      <a href="projets.html">Projets</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle>Mode sobre</button>
+  </header>
+
+  <main>
+    <h1 class="title-section">Profil <span class="title-jp" aria-hidden="true">プロフィール</span></h1>
+
+    <!-- Carte d'identité : l'essentiel en un coup d'œil -->
+    <section class="panel id-card" aria-labelledby="id-name">
+      <!-- Pour mettre ta photo : remplace le <span> par <img src="img/photo.jpg" alt=""> -->
+      <div class="id-card__portrait" aria-hidden="true"><span>AR</span></div>
+      <div class="id-card__info">
+        <p class="label">スタンド使い · Stand user</p>
+        <h2 class="id-card__name" id="id-name">Andriamihaja Ranaivoson</h2>
+        <p class="id-card__role">Architecte Data en alternance · Développeur fullstack</p>
+        <dl class="id-card__facts">
+          <dt>Basé à</dt><dd>Nancy (54)</dd>
+          <dt>Entreprise</dt><dd>Interges, alternance 2026 – 2028</dd>
+          <dt>Diplômes</dt><dd>RNCP 6 Concepteur Développeur d'Applications · Bachelor Game Design</dd>
+          <dt>Stand</dt><dd>「DRAGOSTEA DIN TEI」 ♪</dd>
+        </dl>
+        <div class="id-card__actions">
+          <a class="btn" href="contact.html">Me contacter</a>
+          <a class="btn btn--alt" href="https://www.linkedin.com/in/andriamihaja-ranaivoson" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn--alt" href="https://github.com/andriamihaja-dev" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <ul class="id-card__stats">
+        <li><strong>2 ans</strong><span>d'alternance en data</span></li>
+        <li><strong>8 mois</strong><span>d'immersion fullstack</span></li>
+        <li><strong>6 mois</strong><span>de R&amp;D en XR</span></li>
+        <li><strong>12</strong><span>projets personnels</span></li>
+      </ul>
+    </section>
+
+    <div class="profile">
+      <article class="panel panel--tilt-l stand-card">
+        <h3 class="label">À propos</h3>
+        <p>
+          Profil hybride entre data, développement fullstack et 3D temps réel. Mon fil conducteur :
+          comprendre un système, le rendre fiable, puis le transformer en outil que les équipes
+          utilisent vraiment.
+        </p>
+        <p>
+          En alternance chez Interges, je conçois des workflows de gouvernance des données,
+          des pipelines d'intégration et des automatisations qui suppriment les tâches répétitives,
+          en travaillant directement avec les services métier.
+        </p>
+
+        <h3 class="label">Parcours</h3>
+        <ul class="timeline">
+          <li><strong>Depuis sept. 2026 — Interges, Ludres</strong><br>Architecte Data en alternance : gouvernance des données de référence, pipelines vers le PIM, automatisation de processus, reporting.</li>
+          <li><strong>2025 — ALT Inc. Tech, Rennes</strong><br>Titre RNCP 6 Concepteur Développeur d'Applications et immersion fullstack de 8 mois (application de réservation de parkings).</li>
+          <li><strong>2024 — Continental Automotive France</strong><br>Stage de 6 mois en R&amp;D : outils de tests véhicule en réalité mixte, application 3D embarquée.</li>
+          <li><strong>2020 – 2023 — ICAN, Paris</strong><br>Bachelor Game Design.</li>
+          <li><strong>2018 – 2020 — IT University, Antananarivo</strong><br>Formation en développement d'applications web.</li>
+        </ul>
+      </article>
+
+      <div class="profile__side">
+        <section class="panel panel--tilt-r" aria-labelledby="stats-title">
+          <p class="label" id="stats-title">Stand : 「DRAGOSTEA DIN TEI」 ♪</p>
+          <!-- Auto-évaluation façon fiche de Stand : S (hors norme), puis A (max) à E (min) -->
+          <div class="stand-chart"
+               data-stats='{"Back-end":"A","Data":"A","Front-end":"B","3D / XR":"A","IA":"B","Potentiel":"S"}'></div>
+          <p class="sfx" style="font-size:2.4rem;text-align:right;margin:0" aria-hidden="true">ドドドド</p>
+        </section>
+
+        <!-- Liste sobre des compétences : plus lisible pour un recruteur que le graphique -->
+        <section class="panel skills" aria-labelledby="skills-title">
+          <h3 class="skills__title" id="skills-title">Compétences</h3>
+          <dl class="skills__list">
+            <dt>Data et automatisation</dt>
+            <dd>SQL, SQL Server, Reporting Services, Power Automate, pipelines de données, PIM Akeneo, ERP Divalto</dd>
+            <dt>Back-end</dt>
+            <dd>Node.js, Express, NestJS, Prisma, API REST, JWT, MySQL, MongoDB</dd>
+            <dt>Front-end</dt>
+            <dd>Vue 3, React, Angular, TypeScript, Tailwind CSS</dd>
+            <dt>IA et vision</dt>
+            <dd>Python, PyTorch, OpenCV, YOLO, Whisper</dd>
+            <dt>3D / XR</dt>
+            <dd>Unity, C#, réalité mixte</dd>
+            <dt>Outils</dt>
+            <dd>Git, Docker, méthodes Agile</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré de JoJo's Bizarre Adventure (hommage non officiel).</span>
+    <span class="tbc">To Be Continued</span>
+  </footer>
+</body>
+</html>

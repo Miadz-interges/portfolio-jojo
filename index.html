@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr" data-style="jojo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andriamihaja Ranaivoson — Architecte Data</title>
+  <meta name="description" content="Portfolio d'Andriamihaja Ranaivoson, Architecte Data en alternance et développeur fullstack à Nancy.">
+
+  <!-- Thème + transitions : ce mini script DOIT rester dans le <head>, avant le CSS.
+       Il s'exécute avant l'affichage : il applique le thème mémorisé et cache la page
+       si l'on arrive par une transition ("arriving", + "heal" pour l'effet de réparation). -->
+  <script>(function(){var d=document.documentElement;try{d.dataset.style=localStorage.getItem("morioh-style")||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}}catch(e){}})()</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+JP:wght@900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- defer : le script est téléchargé en parallèle et exécuté une fois le HTML lu -->
+  <script src="js/transition.js" defer></script>
+  <script src="js/effects.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">ナンシー <span>NANCY</span></a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="index.html" aria-current="page">Accueil</a>
+      <a href="profil.html">Profil</a>
+      <a href="projets.html">Projets</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle>Mode sobre</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div data-menacing="5">
+        <p class="stand-badge">スタンド使い · Architecte Data</p>
+        <h1 class="title-manga">Andriamihaja<br>Ranaivoson</h1>
+        <p class="hero__intro">
+          <strong>Architecte Data en alternance</strong> chez Interges et développeur fullstack, basé à Nancy.
+          J'automatise les tâches chronophages et je conçois des outils, des workflows et des pipelines
+          de données qui fiabilisent le travail des équipes.
+        </p>
+        <p class="stand-badge">Stand : 「DRAGOSTEA DIN TEI」 ♪</p>
+        <div class="hero__actions">
+          <a class="btn" href="projets.html">Voir les projets</a>
+          <a class="btn btn--alt" href="contact.html">Me contacter</a>
+        </div>
+      </div>
+
+      <div class="panel panel--tilt-r town" aria-hidden="true">
+        <span class="town__kanji">ナンシー</span>
+        <span class="town__caption">NANCY · LORRAINE</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <!-- Le texte est doublé pour que la boucle (translateX -50%) soit invisible -->
+      <span class="ticker__track">
+        ★ DATA ★ SQL ★ AUTOMATISATION ★ POWER AUTOMATE ★ PIM ★ TYPESCRIPT ★ VUE ★ REACT ★ NESTJS ★ PYTHON ★ UNITY ★&nbsp;
+        ★ DATA ★ SQL ★ AUTOMATISATION ★ POWER AUTOMATE ★ PIM ★ TYPESCRIPT ★ VUE ★ REACT ★ NESTJS ★ PYTHON ★ UNITY ★&nbsp;
+      </span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré de JoJo's Bizarre Adventure (hommage non officiel).</span>
+    <span class="tbc">To Be Continued</span>
+  </footer>
+</body>
+</html>

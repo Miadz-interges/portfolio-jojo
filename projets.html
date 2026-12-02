@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="fr" data-style="jojo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projets — Andriamihaja Ranaivoson</title>
+  <!-- Thème + transition : à garder AVANT le CSS (voir README, partie Thèmes) -->
+  <script>(function(){var d=document.documentElement;try{d.dataset.style=localStorage.getItem("morioh-style")||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}}catch(e){}})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+JP:wght@900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/transition.js" defer></script>
+  <script src="js/effects.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">ナンシー <span>NANCY</span></a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="profil.html">Profil</a>
+      <a href="projets.html" aria-current="page">Projets</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle>Mode sobre</button>
+  </header>
+
+  <main>
+    <h1 class="title-section">Projets <span class="title-jp" aria-hidden="true">プロジェクト</span></h1>
+
+    <!-- Ancres (#...) sur la même page : transition.js les laisse passer sans animation -->
+    <nav class="chapters" aria-label="Catégories de projets">
+      <a href="#perso">Mes projets</a>
+      <a href="#pro">En entreprise</a>
+    </nav>
+
+    <!--
+      COMMENT AJOUTER UN PROJET
+      Copie un <article class="project"> entier :
+        - --cover        : couleur de la vignette
+        - .status        : état du projet
+        - <template>     : contenu de la modale (invisible sur la page, recopié par effects.js
+                           dans la fenêtre <dialog> quand on clique sur « Ouvrir le dossier »)
+    -->
+
+    <!-- ========== 1. MES PROJETS (mis en avant en premier) ========== -->
+    <section class="project-group" id="perso">
+      <h2 class="group-title"><span class="group-num">其の一</span> Mes projets</h2>
+      <div class="projects">
+
+        <article class="panel project project--wide">
+          <div class="project__cover" style="--cover: var(--teal)" aria-hidden="true">ポートフォリオ</div>
+          <p class="status">En ligne · Vercel</p>
+          <h3>Portfolio 2026</h3>
+          <p>Mon portfolio principal, bilingue français / anglais.</p>
+          <ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Vercel</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Mon portfolio principal : parcours, formations, expériences et projets, avec un profil hybride entre fullstack, architecture logicielle, 3D/XR et IA appliquée.</p>
+            <h4>Points clés</h4>
+            <ul>
+              <li>Site entièrement bilingue français / anglais.</li>
+              <li>Parcours raconté en étapes : code, game design et XR, web fullstack, IA.</li>
+              <li>Déployé sur Vercel.</li>
+            </ul>
+            <ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Vercel</li></ul>
+            <p><a class="btn" href="https://andriamihaja-ranaivoson-portfolio.vercel.app/" target="_blank" rel="noopener">Voir le site ↗</a></p>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--violet)" aria-hidden="true">ハブ</div>
+          <p class="status">En développement</p>
+          <h3>HubSpace</h3>
+          <p>Plateforme sociale modulaire : profils, messagerie, espace de fichiers.</p>
+          <ul class="tags"><li>React</li><li>NestJS</li><li>Prisma</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Projet produit orienté architecture : concevoir une base solide pour une plateforme sociale avec profils, contenus, interactions, messagerie et gestion de fichiers.</p>
+            <h4>Points clés</h4>
+            <ul>
+              <li>Séparation claire entre interface, logique métier, API et couches applicatives.</li>
+              <li>Espace de fichiers intelligent avec métadonnées.</li>
+              <li>MySQL pour les données structurées, MongoDB pour les contenus plus souples.</li>
+              <li>Modules pensés pour évoluer sans casser le reste.</li>
+            </ul>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>ShadCN UI</li><li>Zustand</li><li>TanStack Query</li><li>NestJS</li><li>Prisma</li><li>MySQL</li><li>MongoDB</li></ul>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--pink)" aria-hidden="true">ジェスチャー</div>
+          <p class="status">Prototype expérimental</p>
+          <h3>GestureFlow AI</h3>
+          <p>Reconnaissance de séquences de gestes de la main.</p>
+          <ul class="tags"><li>Python</li><li>PyTorch</li><li>OpenCV</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Reconnaissance de séquences de gestes de mains, pensée comme base expérimentale pour la traduction gestuelle.</p>
+            <h4>Points clés</h4>
+            <ul>
+              <li>Détection des mains en vision par ordinateur (YOLO, OpenCV).</li>
+              <li>Modèle d'apprentissage profond pour reconnaître des séquences, pas seulement des poses.</li>
+              <li>Entraînement accéléré sur GPU (CUDA).</li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>PyTorch</li><li>OpenCV</li><li>YOLO</li><li>CUDA</li><li>Deep Learning</li></ul>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--yellow)" aria-hidden="true">♪ドン!</div>
+          <p class="status">Construit en 48 h</p>
+          <h3>WhoDisTrack</h3>
+          <p>Blind test musical connecté à Spotify.</p>
+          <ul class="tags"><li>Angular</li><li>TypeScript</li><li>Spotify</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Application web de blind test musical connectée à Spotify, réalisée en 48 heures.</p>
+            <h4>Points clés</h4>
+            <ul>
+              <li>Lecture des morceaux avec le Spotify Web Playback SDK.</li>
+              <li>Données des titres et playlists via la Spotify Web API.</li>
+              <li>Conçu, développé et mis en ligne en 48 h.</li>
+            </ul>
+            <ul class="tags"><li>Angular</li><li>TypeScript</li><li>Spotify Web API</li><li>Vercel</li></ul>
+            <p><a class="btn" href="https://github.com/andriamihaja-dev/whodistrack" target="_blank" rel="noopener">Code sur GitHub ↗</a></p>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--teal)" aria-hidden="true">字幕</div>
+          <p class="status">En conception</p>
+          <h3>ContextSub Overlay</h3>
+          <p>Sous-titres traduits en surimpression sous Linux.</p>
+          <ul class="tags"><li>Linux</li><li>Whisper</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Application Linux qui affiche des sous-titres traduits par-dessus n'importe quelle fenêtre.</p>
+            <h4>Points clés</h4>
+            <ul>
+              <li>Capture de fenêtre et tampon audio/vidéo.</li>
+              <li>Transcription de la parole avec Whisper, puis traduction automatique.</li>
+              <li>Interface en surimpression (overlay).</li>
+            </ul>
+            <ul class="tags"><li>Linux</li><li>Whisper</li><li>Speech-to-text</li><li>Traduction</li><li>Overlay</li></ul>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--violet)" aria-hidden="true">ボレー</div>
+          <p class="status">Version 1.0.42</p>
+          <h3>Volley Arcade</h3>
+          <p>Jeu de volley arcade contre une IA.</p>
+          <ul class="tags"><li>Jeu vidéo</li><li>IA de jeu</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Jeu de volley arcade avec un adversaire contrôlé par une IA, développé par versions successives jusqu'à la 1.0.42.</p>
+            <ul class="tags"><li>Jeu vidéo</li><li>IA de jeu</li><li>Game design</li></ul>
+            <p class="note">Pas encore publié sur Git.</p>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--yellow)" aria-hidden="true">バーン!</div>
+          <p class="status">Ce site</p>
+          <h3>Portfolio JoJo</h3>
+          <p>Ce site, avec deux thèmes et des transitions en éclats.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Ce portfolio, développé sans framework, dans un univers graphique inspiré de JoJo's Bizarre Adventure.</p>
+            <h4>Points clés</h4>
+            <ul>
+              <li>Transitions entre pages : l'écran se brise en éclats, puis se « répare » au retour à l'accueil (clip-path, Web Animations API).</li>
+              <li>Modales « apparition de Stand » avec l'élément natif &lt;dialog&gt;.</li>
+              <li>Deux thèmes, JoJo et sobre, avec des variables CSS.</li>
+              <li>Respect de prefers-reduced-motion et navigation au clavier.</li>
+            </ul>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li></ul>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--pink)" aria-hidden="true">影</div>
+          <p class="status">Prototype technique</p>
+          <h3>Shadow Pop</h3>
+          <p>Puzzle 3D : un volume créé à partir de trois ombres.</p>
+          <ul class="tags"><li>Unity</li><li>C#</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Puzzle 3D qui génère un volume en voxels à partir de trois silhouettes 2D.</p>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Voxels</li><li>Puzzle 3D</li></ul>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--teal)" aria-hidden="true">ベチャ</div>
+          <p class="status">Prototype jouable</p>
+          <h3>Batalia Plantus</h3>
+          <p>Multijoueur : conquérir le terrain en le peignant.</p>
+          <ul class="tags"><li>Unity</li><li>C#</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Prototype multijoueur en vue à la troisième personne, centré sur le contrôle de territoire par la peinture.</p>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>RenderTextures</li><li>Particules</li></ul>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--violet)" aria-hidden="true">ゴロゴロ</div>
+          <p class="status">Prototype gameplay</p>
+          <h3>Rolling in the Deep Canyon</h3>
+          <p>Un chariot lancé à pleine vitesse dans un canyon.</p>
+          <ul class="tags"><li>Unity</li><li>C#</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Jeu de simulation arcade où un chariot lancé à grande vitesse combine physique réaliste et contrôle aérien.</p>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Wheel Collider</li><li>Particle System</li></ul>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--yellow)" aria-hidden="true">メモリ</div>
+          <p class="status">Outil perso</p>
+          <h3>Veille prix RAM DDR5</h3>
+          <p>Surveille les prix et écarte les annonces suspectes.</p>
+          <ul class="tags"><li>Script</li><li>Automatisation</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Script qui suit l'évolution des prix de la RAM DDR5 et écarte les annonces trop belles pour être vraies grâce à un seuil anti-arnaque réglable dans un fichier de configuration.</p>
+            <ul class="tags"><li>Script</li><li>Automatisation</li><li>YAML</li></ul>
+            <p class="note">Pas encore publié sur Git.</p>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--pink)" aria-hidden="true">時計</div>
+          <p class="status">Étude technique</p>
+          <h3>Mini OS pour montre</h3>
+          <p>Étude d'un système embarqué pour montre connectée.</p>
+          <ul class="tags"><li>ESP32</li><li>FreeRTOS</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Étude pour créer son propre système de montre connectée : choix d'un matériel ouvert et documenté plutôt que de flasher une montre fermée (risque de la bloquer).</p>
+            <h4>Pistes retenues</h4>
+            <ul>
+              <li>Matériel : LilyGO T-Watch S3 (ESP32-S3).</li>
+              <li>Système temps réel FreeRTOS, interface graphique LVGL, Wi-Fi.</li>
+            </ul>
+            <ul class="tags"><li>Embarqué</li><li>ESP32</li><li>FreeRTOS</li><li>LVGL</li></ul>
+          </template>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== 2. EN ENTREPRISE (alternance Architecte Data + expériences) ========== -->
+    <section class="project-group" id="pro">
+      <h2 class="group-title"><span class="group-num">其の二</span> En entreprise</h2>
+      <p class="group-intro">Alternance d'Architecte Data chez Interges : automatisation des tâches chronophages, outils et pipelines de suivi. Code privé, détails volontairement limités.</p>
+      <div class="projects">
+
+        <article class="panel project project--wide">
+          <div class="project__cover" style="--cover: var(--violet)" aria-hidden="true">ワークフロー</div>
+          <p class="status">Interges · Alternance · Conception et développement · POC déployé</p>
+          <h3>Workflow de gouvernance des données de référence</h3>
+          <p>Création des fiches clients, fournisseurs et articles avec validation automatique avant intégration dans l'ERP.</p>
+          <ul class="tags"><li>Master Data Management</li><li>Qualité des données</li><li>ERP Divalto</li><li>PIM Akeneo</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Application qui remplace la saisie manuelle des données de référence par un circuit de demande, de contrôle et de validation, du formulaire jusqu'à l'ERP.</p>
+            <h4>Points clés</h4>
+            <ul>
+              <li>Formulaires générés depuis le dictionnaire de données de l'ERP (près de 290 champs sur trois référentiels).</li>
+              <li>Droits par rôle et par champ, avec administration des utilisateurs et des rôles.</li>
+              <li>Moteur de règles : validation ou refus automatique avec motif et historique (SIRET, TVA, IBAN/BIC, EAN, doublons).</li>
+              <li>Enrichissement automatique via des API publiques (entreprises, adresses).</li>
+              <li>Contrôle des doublons dans l'ERP et dans le PIM, import en masse Excel/CSV, tableau de bord de suivi des demandes.</li>
+            </ul>
+            <ul class="tags"><li>MDM</li><li>Moteur de règles</li><li>API REST</li><li>Divalto</li><li>Akeneo</li><li>Ateliers utilisateurs</li></ul>
+            <p class="note">Code privé (entreprise).</p>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--teal)" aria-hidden="true">パイプライン</div>
+          <p class="status">Interges · Alternance · Automatisation</p>
+          <h3>Pipeline d'intégration des médias produits</h3>
+          <p>Import automatique et quotidien des photos produits dans le PIM (référentiel des données produits).</p>
+          <ul class="tags"><li>Pipeline</li><li>API Akeneo</li><li>Planification</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Pipeline qui remplace l'import manuel des visuels produits, une tâche longue et répétitive.</p>
+            <ul>
+              <li>Détection des nouveaux fichiers déposés et rapprochement automatique avec la bonne référence produit.</li>
+              <li>Envoi dans la fiche produit du PIM, puis archivage sans jamais écraser un média existant.</li>
+              <li>Rapport d'anomalies envoyé par e-mail (fichier mal nommé, référence introuvable).</li>
+              <li>Exécution planifiée chaque jour.</li>
+            </ul>
+            <ul class="tags"><li>Automatisation</li><li>API REST</li><li>Akeneo (PIM)</li><li>Tâche planifiée</li></ul>
+            <p class="note">Code privé (entreprise).</p>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--yellow)" aria-hidden="true">オート</div>
+          <p class="status">Interges · Alternance · Automatisation</p>
+          <h3>Automatisation de processus métier</h3>
+          <p>Flux automatisés pour des tâches administratives répétitives.</p>
+          <ul class="tags"><li>Power Automate</li><li>Microsoft 365</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Conception et mise au point de flux d'automatisation, par exemple pour l'impression des factures, testés avec les utilisateurs concernés.</p>
+            <ul class="tags"><li>Power Automate</li><li>Microsoft 365</li><li>Automatisation de processus</li></ul>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--pink)" aria-hidden="true">データ</div>
+          <p class="status">Interges · Alternance · Data</p>
+          <h3>Reporting et analyse de données</h3>
+          <p>Requêtes, rapports et analyses d'écarts pour les services métier.</p>
+          <ul class="tags"><li>SQL</li><li>SSRS</li><li>Excel</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <ul>
+              <li>Requêtes SQL et rapports Reporting Services pour les services métier.</li>
+              <li>Analyse d'écarts sur des extractions CRM : explication des chiffres manquants et de leurs causes.</li>
+              <li>Préparation de jeux de données : correspondances entre articles, codes EAN et visuels.</li>
+            </ul>
+            <ul class="tags"><li>SQL Server</li><li>SSRS</li><li>CRM</li><li>Excel</li></ul>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--violet)" aria-hidden="true">カタログ</div>
+          <p class="status">Interges · Alternance · Conception et développement</p>
+          <h3>Plateforme catalogue connectée au PIM</h3>
+          <p>Diffusion des données produits vers le web depuis le PIM (Product Information Management).</p>
+          <ul class="tags"><li>Akeneo (PIM)</li><li>Node.js</li><li>Vue 3</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Plateforme qui synchronise les données produits du PIM et les diffuse sur le web.</p>
+            <ul>
+              <li>Synchronisation des produits et des médias depuis le PIM (près de 4 800 références).</li>
+              <li>Serveur intermédiaire : conversion des données, mise en cache, sécurisation des accès au PIM.</li>
+              <li>Catalogue multilingue et espace d'édition des contenus.</li>
+            </ul>
+            <ul class="tags"><li>Akeneo (PIM)</li><li>Node.js</li><li>Vue 3</li><li>Vite</li></ul>
+            <p class="note">Code privé (entreprise).</p>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--teal)" aria-hidden="true">生産</div>
+          <p class="status">Interges · Alternance · Maintenance évolutive</p>
+          <h3>Outils de suivi de la production</h3>
+          <p>Évolution et fiabilisation des applications de suivi de l'activité.</p>
+          <ul class="tags"><li>Vue 3</li><li>Node.js</li><li>SQL Server</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Maintenance évolutive des applications internes de suivi (préparation, stock, expédition, pointage) et de leur API.</p>
+            <ul>
+              <li>Fiabilisation des indicateurs d'avancement : correction du rattachement des heures pointées.</li>
+              <li>Nouvelles fonctionnalités à la demande des équipes : export et picking du stock, ajout de nouvelles zones de suivi.</li>
+              <li>Corrections de modules et mises à jour techniques.</li>
+            </ul>
+            <ul class="tags"><li>Maintenance évolutive</li><li>Vue 3</li><li>Node.js</li><li>SQL Server</li></ul>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--yellow)" aria-hidden="true">パーキング</div>
+          <p class="status">ALT Incubator Tech · 2025</p>
+          <h3>Réservation de parkings</h3>
+          <p>Trouver, localiser et réserver une place.</p>
+          <ul class="tags"><li>React</li><li>NestJS</li><li>Open Data</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Immersion professionnelle de 8 mois : application métier de recherche, localisation et réservation de parkings, avec disponibilités en quasi temps réel.</p>
+            <ul>
+              <li>Intégration et nettoyage d'une source Open Data.</li>
+              <li>Modèle de données, API et authentification.</li>
+            </ul>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>NestJS</li><li>Prisma</li><li>MySQL</li><li>JWT</li><li>WebSocket</li></ul>
+          </template>
+        </article>
+
+        <article class="panel project">
+          <div class="project__cover" style="--cover: var(--pink)" aria-hidden="true">エックスアール</div>
+          <p class="status">Continental Automotive · Stage 2024</p>
+          <h3>Outils XR pour tests véhicule</h3>
+          <p>Réalité mixte et 3D embarquée en équipe R&amp;D.</p>
+          <ul class="tags"><li>XR</li><li>3D temps réel</li></ul>
+          <button class="project__open" type="button">Ouvrir le dossier ▸</button>
+          <template class="project__details">
+            <p>Stage de 6 mois en équipe R&amp;D pluridisciplinaire.</p>
+            <ul>
+              <li>Outil interne en réalité mixte pour automatiser des tests techniques sur véhicules.</li>
+              <li>Export structuré des mesures pour l'analyse.</li>
+              <li>Application de démonstration 3D embarquée.</li>
+            </ul>
+            <ul class="tags"><li>Réalité mixte</li><li>3D temps réel</li><li>Agile</li></ul>
+          </template>
+        </article>
+      </div>
+    </section>
+
+    <!-- Fenêtre modale unique, remplie par effects.js.
+         <dialog> + showModal() : le navigateur gère le focus, la touche Échap et l'arrière-plan. -->
+    <dialog class="stand-modal" id="stand-modal" aria-labelledby="stand-modal-title">
+      <div class="stand-modal__frame" data-menacing="6" data-menacing-out>
+        <p class="stand-modal__cry" aria-hidden="true">スタンド!!</p>
+        <button class="stand-modal__close" type="button" aria-label="Fermer">✕</button>
+        <div class="stand-modal__panel">
+          <div class="project__cover stand-modal__cover" aria-hidden="true"></div>
+          <p class="status stand-modal__status"></p>
+          <h2 class="stand-modal__title" id="stand-modal-title"></h2>
+          <div class="stand-modal__body"></div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré de JoJo's Bizarre Adventure (hommage non officiel).</span>
+    <span class="tbc">To Be Continued</span>
+  </footer>
+</body>
+</html>

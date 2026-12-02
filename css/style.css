@@ -1,0 +1,1165 @@
+/* =========================================================================
+   PORTFOLIO "MORIOH-CHŌ" — Feuille de style principale
+   -------------------------------------------------------------------------
+   Organisation du fichier :
+     1. Variables (custom properties)  → toutes les couleurs / polices
+     2. Base (body, liens, titres)
+     3. En-tête + navigation
+     4. Composants (panneaux manga, boutons, cartes, "ゴゴゴ")
+     5. Pages spécifiques (accueil, profil, projets, contact)
+     6. Transition "BREAK DOWN" (éclats de verre)
+     7. Accessibilité : prefers-reduced-motion + responsive
+   ========================================================================= */
+
+/* 1. VARIABLES -------------------------------------------------------------
+   Les "custom properties" (--nom) se déclarent sur :root et se lisent avec
+   var(--nom). Changer une couleur ici la change partout sur le site.
+   Doc : https://developer.mozilla.org/fr/docs/Web/CSS/Using_CSS_custom_properties */
+:root {
+  /* Palette inspirée de l'ambiance pastel/néon de la Partie 4 */
+  --ink: #1b0f2e;       /* "encre" : contours, texte */
+  --paper: #fff6ea;     /* papier de manga */
+  --pink: #ff5fa8;
+  --magenta: #d12c7f;
+  --purple: #5b2a9c;
+  --violet: #9b6bdf;
+  --teal: #2fd3c1;
+  --yellow: #ffd84a;
+
+  --font-title: "Bangers", Impact, sans-serif;
+  --font-jp: "Noto Sans JP", sans-serif;
+  --font-body: "Rubik", system-ui, sans-serif;
+
+  /* Courbes d'accélération (easing) réutilisées partout : c'est elles qui
+     donnent le "caractère" du mouvement. Testez-les sur https://cubic-bezier.com */
+  --ease-out: cubic-bezier(.2, .8, .3, 1);       /* démarre vite, freine en douceur */
+  --ease-punch: cubic-bezier(.2, 1.6, .4, 1);    /* dépasse puis revient : effet "coup de poing" */
+  --ease-in: cubic-bezier(.6, 0, .9, .4);        /* démarre lentement, part d'un coup */
+
+  /* Fond de page (réutilisé par les copies de page dans les éclats) */
+  --page-bg:
+    radial-gradient(circle, rgba(255, 255, 255, .10) 1.5px, transparent 2px) 0 0 / 18px 18px,
+    linear-gradient(160deg, var(--purple), #2a1050 75%);
+
+  --border: 4px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);   /* ombre "dure" façon BD, sans flou */
+
+  /* Motif des éclats : trame de points (halftone) + rayures diagonales.
+     Plusieurs fonds sont empilés, séparés par des virgules ; le premier est
+     au-dessus. "0 0 / 14px 14px" = position / taille de la répétition. */
+  --shard-bg:
+    radial-gradient(circle, rgba(255, 255, 255, .35) 1.6px, transparent 2.2px) 0 0 / 14px 14px,
+    repeating-linear-gradient(135deg, var(--pink) 0 34px, var(--magenta) 34px 68px);
+}
+
+/* 2. BASE ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  color: var(--ink);
+  overflow-x: hidden;
+  /* Fond violet + trame de points blanche discrète */
+  background: var(--page-bg);
+  /* pas de background-attachment: fixed : certains navigateurs (mobiles, captures) ne peignent alors que le 1er écran */
+}
+
+main {
+  flex: 1;
+  width: min(1100px, 100% - 32px); /* 16px de marge de chaque côté sur mobile */
+  margin: 0 auto;
+  padding: 48px 0 72px;
+  overflow-x: clip;               /* coupe les ゴ qui dépasseraient sur mobile */
+}
+
+h1, h2, h3 { font-family: var(--font-title); letter-spacing: .04em; font-weight: 400; margin: 0 0 .4em; }
+
+a { color: inherit; }
+
+/* Titre "manga" : contour + ombres empilées pour un effet relief */
+.title-manga {
+  font-size: clamp(2.6rem, 8vw, 6rem);   /* clamp(min, idéal, max) = taille fluide */
+  line-height: .95;
+  color: var(--yellow);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;               /* le contour passe sous le remplissage */
+  text-shadow: 4px 4px 0 var(--pink), 8px 8px 0 var(--ink);
+  transform: rotate(-3deg);
+}
+
+.title-section {
+  display: inline-block;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  color: var(--paper);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--ink);
+}
+
+/* 3. EN-TÊTE + NAVIGATION ------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--yellow);
+  border-bottom: var(--border);
+}
+
+.logo {
+  font-family: var(--font-jp);
+  font-weight: 900;
+  font-size: 1.5rem;
+  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.logo span { font-family: var(--font-title); font-size: 1.1rem; color: var(--magenta); letter-spacing: .1em; }
+
+.site-nav { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.site-nav a {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  letter-spacing: .06em;
+  text-decoration: none;
+  padding: 4px 14px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: skewX(-10deg);                 /* étiquettes penchées = dynamisme */
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+.site-nav a:hover,
+.site-nav a:focus-visible { transform: skewX(-10deg) translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); background: var(--teal); }
+.site-nav a[aria-current="page"] { background: var(--pink); color: var(--paper); }
+
+/* 4. COMPOSANTS ------------------------------------------------------------ */
+
+/* Panneau de manga : fond papier, bordure épaisse, ombre dure */
+.panel {
+  position: relative;
+  background: var(--paper);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+.panel--tilt-l { transform: rotate(-1.2deg); }
+.panel--tilt-r { transform: rotate(1deg); }
+
+/* Bouton */
+.btn {
+  display: inline-block;
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  letter-spacing: .06em;
+  text-decoration: none;
+  padding: 10px 22px;
+  border: var(--border);
+  background: var(--pink);
+  color: var(--paper);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s;
+}
+.btn:hover, .btn:focus-visible { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.btn--alt { background: var(--teal); color: var(--ink); }
+
+/* Effet "ゴゴゴゴ" (menacing) : les <span class="go"> sont créés par effects.js.
+   Chaque span reçoit ses propres variables (--x, --y, --s, --r, --d) en inline,
+   ce qui permet de n'écrire qu'UNE règle CSS pour des dizaines d'éléments différents. */
+[data-menacing] { position: relative; }
+.go {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font: 900 var(--s) / 1 var(--font-jp);
+  color: var(--violet);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  pointer-events: none;
+  user-select: none;
+  animation: menace 1.4s ease-in-out var(--d) infinite;
+}
+@keyframes menace {
+  0%, 100% { transform: rotate(var(--r)) translate(0, 0) scale(1); opacity: .75; }
+  50%      { transform: rotate(var(--r)) translate(5px, -10px) scale(1.1); opacity: 1; }
+}
+
+/* Onomatopée décorative (ドドド, バーン...) */
+.sfx {
+  font-family: var(--font-jp);
+  font-weight: 900;
+  color: var(--teal);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  user-select: none;
+}
+
+/* Pied de page avec la flèche "To Be Continued" */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .9rem;
+}
+.tbc {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  letter-spacing: .08em;
+  color: var(--ink);
+  background: #e9dcbf;
+  padding: 4px 22px 4px 30px;
+  /* clip-path découpe l'élément en forme de flèche pointant à gauche */
+  clip-path: polygon(0 50%, 18px 0, 100% 0, 100% 100%, 18px 100%);
+}
+
+/* 5. PAGES ----------------------------------------------------------------- */
+
+/* --- Accueil --- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+  min-height: 62vh;
+}
+.hero__intro { color: var(--paper); font-size: 1.15rem; line-height: 1.6; max-width: 52ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; }
+
+.stand-badge {
+  display: inline-block;
+  margin: 18px 0 8px;
+  padding: 6px 14px;
+  font-family: var(--font-jp);
+  font-weight: 900;
+  background: var(--ink);
+  color: var(--yellow);
+  transform: skewX(-12deg);
+}
+
+/* Illustration CSS : une "carte de ville" faite de blocs, sans image */
+.town {
+  aspect-ratio: 1;
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(27, 15, 46, .08) 46px 48px),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(27, 15, 46, .08) 46px 48px),
+    var(--paper);
+}
+.town__kanji {
+  font: 900 clamp(3rem, 8.5vw, 5.6rem) / 1 var(--font-jp);
+  color: var(--pink);
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+  writing-mode: vertical-rl;               /* écriture verticale japonaise */
+  text-shadow: 6px 6px 0 var(--ink);
+}
+
+.ticker {
+  margin-top: 56px;
+  overflow: hidden;
+  background: var(--ink);
+  border-block: 4px solid var(--yellow);
+  color: var(--yellow);
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+.ticker__track { display: inline-block; padding: 8px 0; animation: ticker 22s linear infinite; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* --- Profil --- */
+.profile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  margin-top: 28px;
+  align-items: start;
+}
+.profile p { line-height: 1.65; }
+.stand-card h2 { font-size: 2rem; color: var(--magenta); }
+.stand-card .label { font-family: var(--font-title); letter-spacing: .1em; color: var(--purple); }
+
+.stand-chart svg { width: 100%; height: auto; display: block; }
+.stand-chart .ring   { fill: none; stroke: var(--ink); stroke-opacity: .25; }
+.stand-chart .ring--s { stroke-dasharray: 4 4; stroke-opacity: .5; }
+.stand-chart .stat-grade--s { fill: var(--yellow); stroke: var(--ink); stroke-width: 1.5; font-size: 32px; }
+.stand-chart .axis   { stroke: var(--ink); stroke-opacity: .35; }
+.stand-chart .value  {
+  fill: var(--pink); fill-opacity: .7; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round;
+  transform-origin: 150px 150px;
+  animation: grow .9s cubic-bezier(.2, 1.6, .4, 1) .3s both;  /* effet "rebond" */
+}
+@keyframes grow { from { transform: scale(0); } }
+.stand-chart .stat-name  { font: 700 13px var(--font-body); fill: var(--ink); }
+.stand-chart .stat-grade { font: 26px var(--font-title); fill: var(--magenta); stroke: var(--ink); stroke-width: 1; }
+
+.timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.timeline li { border-left: 6px solid var(--teal); padding-left: 12px; }
+.timeline strong { font-family: var(--font-title); font-size: 1.2rem; letter-spacing: .05em; }
+
+/* --- Projets --- */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* grille responsive sans media query */
+  gap: 28px;
+  margin-top: 28px;
+}
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Inclinaison 3D qui suit la souris : effects.js écrit --rx et --ry.
+     On utilise les propriétés séparées rotate / scale / translate (CSS moderne)
+     pour que chaque effet garde la sienne sans écraser les autres. */
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .25s var(--ease-out), rotate .3s var(--ease-out), scale .3s var(--ease-punch), box-shadow .3s;
+}
+.project:nth-child(odd)  { rotate: -1deg; }
+.project:nth-child(even) { rotate: 1deg; }
+.project:hover { rotate: 0deg; scale: 1.03; box-shadow: 10px 10px 0 var(--ink); }
+.project.is-tilting { transition: rotate .3s, scale .3s var(--ease-punch), box-shadow .3s; } /* suivi instantané de la souris */
+
+/* @property déclare le TYPE d'une variable CSS (ici un angle) : le navigateur
+   sait alors l'animer en douceur, même à l'intérieur d'un dégradé.
+   Doc : https://developer.mozilla.org/fr/docs/Web/CSS/@property */
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.project:hover .project__cover { animation: speed-spin 5s linear infinite; }
+.project:hover .project__cover-text { animation: sfx-throb .5s var(--ease-punch); }
+@keyframes speed-spin { to { --spin: 360deg; } }
+@keyframes sfx-throb { 40% { scale: 1.25; rotate: -6deg; } }
+
+.project__cover {
+  height: 150px;
+  margin: -24px -24px 6px;
+  border-bottom: var(--border);
+  display: grid;
+  place-items: center;
+  font: 900 clamp(1.8rem, 7vw, 2.8rem) / 1 var(--font-jp);
+  color: var(--paper);
+  -webkit-text-stroke: 2px var(--ink);
+  overflow: hidden;
+  paint-order: stroke fill;
+  /* Lignes de vitesse (speed lines) en dégradé conique */
+  background:
+    repeating-conic-gradient(from var(--spin) at 50% 50%, rgba(255, 255, 255, .25) 0 4deg, transparent 4deg 12deg),
+    var(--cover, var(--teal));
+}
+.project h3 { font-size: 1.7rem; }
+.project p { margin: 0; line-height: 1.55; flex: 1; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.tags li { font-size: .8rem; font-weight: 700; padding: 2px 8px; border: 2px solid var(--ink); background: var(--yellow); }
+.project__link { font-family: var(--font-title); font-size: 1.2rem; letter-spacing: .05em; }
+
+/* Sections de la page Projets (sommaire + groupes) */
+.chapters { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 8px; }
+.chapters a {
+  font-family: var(--font-title); font-size: 1.1rem; letter-spacing: .05em; text-decoration: none;
+  padding: 4px 12px; background: var(--ink); color: var(--yellow); border: 2px solid var(--yellow);
+}
+.chapters a:hover, .chapters a:focus-visible { background: var(--yellow); color: var(--ink); }
+.project-group { margin-top: 56px; scroll-margin-top: 90px; } /* scroll-margin : l'ancre ne passe pas sous le header collant */
+.group-title {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px;
+  font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--paper);
+  -webkit-text-stroke: 1.5px var(--ink); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--ink);
+}
+.group-num { font: 900 1rem / 1 var(--font-jp); color: var(--ink); background: var(--teal); padding: 4px 8px; -webkit-text-stroke: 0; text-shadow: none; }
+.group-intro { color: var(--paper); margin: 0 0 8px; }
+.status { margin: 0; font-size: .85rem; font-weight: 700; color: var(--magenta); }
+.project__private { font-size: .9rem; font-weight: 700; color: var(--purple); }
+.project--wide { grid-column: 1 / -1; }
+.project--wide .project__cover { height: 180px; }
+
+/* --- Contact --- */
+.contact {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 36px;
+  margin-top: 28px;
+  align-items: start;
+}
+.form { display: grid; gap: 16px; }
+.form label { font-family: var(--font-title); font-size: 1.2rem; letter-spacing: .06em; display: grid; gap: 6px; }
+.form input, .form textarea {
+  font: 1rem var(--font-body);
+  padding: 10px 12px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.form input:focus, .form textarea:focus { outline: 3px solid var(--pink); outline-offset: 2px; }
+.form textarea { min-height: 140px; resize: vertical; }
+.form__status { font-weight: 700; color: var(--magenta); min-height: 1.4em; margin: 0; }
+
+.socials { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.socials a { font-family: var(--font-title); font-size: 1.4rem; letter-spacing: .05em; }
+
+/* 6. TRANSITIONS : LA PAGE SE BRISE / SE RECONSTRUIT ------------------------
+   Le calque .shatter recouvre tout l'écran. Il contient :
+     - .shatter__void : le "vide" sombre qui apparaît derrière les morceaux ;
+     - des .shard : chacun contient une COPIE de la page (.page-clone), décalée
+       et découpée en polygone par clip-path → tous ensemble = la vraie page ;
+     - un <svg class="cracks"> qui dessine les fissures sur les bords des éclats ;
+     - le texte "ブレイクダウン!!" ou "ドララララ!!".
+   Tout le mouvement est piloté en JavaScript (js/transition.js). */
+.shatter {
+  position: fixed;
+  inset: 0;              /* = top:0; right:0; bottom:0; left:0 */
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: all;   /* bloque les clics pendant l'animation */
+}
+
+/* Le vide : noir violacé avec des lignes de vitesse */
+.shatter__void {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .05) 0 2deg, transparent 2deg 9deg),
+    radial-gradient(circle at 50% 50%, #3a1670, #0d0618 75%);
+}
+
+/* Un éclat : boîte positionnée en JS (left/top/width/height) et découpée par clip-path */
+.shard {
+  position: absolute;
+  overflow: hidden;
+  will-change: transform, opacity;   /* indique au navigateur d'optimiser */
+  backface-visibility: hidden;
+  contain: layout paint;             /* le contenu ne déborde jamais : calculs isolés */
+}
+/* La copie de la page à l'intérieur de l'éclat : même fond que le <body> */
+.page-clone {
+  position: absolute;
+  background: var(--page-bg);
+  pointer-events: none;
+}
+/* Dans les copies, on coupe toutes les animations : c'est une "photo" */
+.page-clone *, .page-clone *::before, .page-clone *::after { animation: none !important; transition: none !important; }
+
+/* "Shader" des morceaux cassés (voir SHADER_SVG dans transition.js) :
+   aberration chromatique + couleurs un peu plus vives et contrastées. */
+.shard__fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  filter: url(#shard-shader) saturate(1.3) contrast(1.08);
+}
+/* Reflet holographique rose / turquoise / jaune + trame manga, figés sur le morceau */
+.shard__holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(27, 15, 46, .22) 1px, transparent 1.6px) 0 0 / 6px 6px,
+    linear-gradient(115deg, rgba(255, 95, 168, .28), rgba(111, 233, 220, .22) 45%, rgba(255, 216, 74, .22));
+  mix-blend-mode: overlay;
+}
+.shader-defs { position: absolute; }
+/* Réparation : le reflet est plus rose (couleurs de Crazy Diamond) */
+.is-healing .shard__holo {
+  background:
+    radial-gradient(circle, rgba(27, 15, 46, .18) 1px, transparent 1.6px) 0 0 / 6px 6px,
+    linear-gradient(115deg, rgba(255, 143, 207, .4), rgba(111, 233, 220, .3));
+}
+
+/* Arête blanche du morceau (le bord coupant du verre) */
+.shard__edge { position: absolute; inset: 0; overflow: visible; }
+.shard__edge polygon { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 2; }
+
+.cracks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.cracks path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* Technique du "dessin de trait" : pathLength="1" (dans le HTML) normalise la
+     longueur du chemin à 1. On crée un pointillé de longueur 1 décalé de 1
+     (invisible), puis on anime le décalage vers 0 → le trait "se dessine". */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: crack-draw .3s ease-out forwards;
+}
+.cracks__under path { stroke: var(--ink); stroke-width: 6; }
+@keyframes crack-draw { to { stroke-dashoffset: 0; } }
+/* Réparation : fissures déjà tracées, roses et turquoise (couleurs de Crazy Diamond) */
+.is-healing .cracks path { animation: none; stroke-dashoffset: 0; }
+.is-healing .cracks__over path { stroke: #ff8fcf; }
+.is-healing .cracks__under path { stroke: #6fe9dc; stroke-width: 7; opacity: .6; }
+
+.shatter__text {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  font: 900 clamp(2.2rem, 9vw, 6rem) / 1 var(--font-jp);
+  color: var(--yellow);
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--ink);
+  animation: sfx-pop .45s cubic-bezier(.2, 1.8, .4, 1) both;
+  pointer-events: none;
+}
+.is-healing .shatter__text { color: #6fe9dc; }
+@keyframes sfx-pop {
+  from { transform: scale(2.4) rotate(-14deg); opacity: 0; }
+  to   { transform: scale(1) rotate(-6deg);   opacity: 1; }
+}
+
+/* Arrivée sur une nouvelle page : le fond de <html> devient le "vide" pendant
+   que le <body> s'ouvre en cercle (clip-path animé en JS). */
+.void-bg {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .05) 0 2deg, transparent 2deg 9deg),
+    radial-gradient(circle at 50% 50%, #3a1670, #0d0618 75%);
+}
+
+/* Tremblement de l'écran à l'impact.
+   ⚠ On secoue header/main/footer et le calque, PAS le <body> : un transform sur
+   body casserait le position:fixed du calque d'éclats. */
+.impact .site-header, .impact main, .impact .site-footer { animation: shake .38s linear; }
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-10px, 6px) rotate(-.6deg); }
+  40% { transform: translate(9px, -7px) rotate(.5deg); }
+  60% { transform: translate(-6px, -4px); }
+  80% { transform: translate(5px, 5px); }
+}
+
+/* Écran d'attente à l'arrivée : la classe .arriving est posée sur <html> par le
+   mini script du <head>, AVANT l'affichage. On montre le même "vide" que celui
+   sur lequel la page précédente s'est terminée : le raccord est invisible. */
+.arriving body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .05) 0 2deg, transparent 2deg 9deg),
+    radial-gradient(circle at 50% 50%, #3a1670, #0d0618 75%);
+}
+
+/* 7. ACCESSIBILITÉ + RESPONSIVE ------------------------------------------- */
+
+/* Si l'utilisateur a demandé moins d'animations dans son système,
+   on coupe les animations décoratives (la transition JS devient un fondu). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 800px) {
+  .hero, .profile, .contact { grid-template-columns: 1fr; }
+  .hero { min-height: auto; }
+  .town { max-width: 340px; width: 100%; justify-self: center; }
+}
+
+/* Classe utilitaire : texte lu par les lecteurs d'écran mais invisible */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+
+/* =========================================================================
+   8. BOUTON DE THÈME, CARTES CLIQUABLES ET MODALES "APPARITION DE STAND"
+   ========================================================================= */
+
+.theme-toggle {
+  font: 700 .9rem var(--font-body);
+  padding: 6px 12px;
+  border: 3px solid var(--ink);
+  background: var(--ink);
+  color: var(--yellow);
+  cursor: pointer;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible { background: var(--purple); }
+
+.stand-music { margin: 4px 0 0; font-style: normal; color: var(--purple); }
+
+/* Colonne de droite du profil : graphique + compétences empilés */
+.profile__side { display: grid; gap: 28px; }
+/* Liste des compétences : volontairement sobre, même en thème JoJo */
+.skills { transform: none; box-shadow: 4px 4px 0 var(--ink); }
+.skills__title { font: 700 1.2rem var(--font-body); letter-spacing: 0; margin: 0 0 12px; }
+.skills__list { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; }
+.skills__list dt { font-weight: 700; }
+.skills__list dd { margin: 0; color: #3a3350; line-height: 1.5; }
+@media (max-width: 560px) {
+  .skills__list { grid-template-columns: 1fr; gap: 2px; }
+  .skills__list dd { margin-bottom: 10px; }
+}
+
+/* Bouton "Ouvrir le dossier" en bas de chaque carte */
+.project__open {
+  align-self: flex-start;
+  margin-top: 4px;
+  font: 1.15rem var(--font-title);
+  letter-spacing: .05em;
+  padding: 4px 12px;
+  border: 3px solid var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s;
+}
+.project__open:hover, .project__open:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.project template { display: none; }
+.note { font-size: .9rem; font-weight: 700; color: var(--purple); }
+
+/* --- La modale ---------------------------------------------------------
+   <dialog> s'ouvre avec dialog.showModal() :
+     - le reste de la page devient inerte (impossible de cliquer derrière) ;
+     - Échap ferme la fenêtre ;
+     - ::backdrop est le voile derrière la fenêtre.
+   Doc : https://developer.mozilla.org/fr/docs/Web/HTML/Element/dialog */
+.stand-modal {
+  width: min(680px, 100% - 32px);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  color: var(--ink);
+}
+.stand-modal__frame { position: relative; }
+.stand-modal__panel {
+  position: relative;
+  max-height: min(84vh, 780px);
+  overflow-y: auto;                     /* seul le panneau défile si le texte est long */
+  padding: 24px;
+  background: var(--paper);
+  border: var(--border);
+  box-shadow: 0 0 0 4px var(--yellow), 10px 10px 0 4px var(--ink);
+}
+.stand-modal__cover { margin: -24px -24px 14px; height: 130px; }
+.stand-modal__title { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 4px 0 10px; }
+.stand-modal__body { line-height: 1.6; }
+.stand-modal__body h4 { font: 1.3rem var(--font-title); letter-spacing: .05em; margin: 16px 0 6px; color: var(--purple); }
+.stand-modal__body ul:not(.tags) { padding-left: 20px; margin: 0 0 14px; }
+.stand-modal__body .tags { margin-top: 12px; }
+.stand-modal__body .btn { font-size: 1.15rem; padding: 6px 16px; margin-top: 6px; }
+.stand-modal__close {
+  /* Placé HORS du panneau qui défile : il reste donc toujours visible dans le coin */
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  z-index: 4;
+  width: 44px; height: 44px;            /* 44px = taille minimale confortable au doigt */
+  font: 700 1.3rem var(--font-body);
+  border: 3px solid var(--ink);
+  background: var(--pink);
+  color: var(--paper);
+  cursor: pointer;
+}
+.stand-modal__cry {
+  position: absolute;
+  z-index: 3;
+  top: -34px;
+  left: -10px;
+  margin: 0;
+  font: 900 clamp(1.8rem, 6vw, 3rem) / 1 var(--font-jp);
+  color: var(--yellow);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--ink);
+  pointer-events: none;
+}
+body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la page derrière */
+
+/* Animation JoJo : le Stand "se manifeste" derrière son manieur.
+   1) le voile arrive avec des lignes de vitesse ;
+   2) le panneau surgit, flou et surexposé, puis se stabilise avec un petit rebond ;
+   3) une aura rose / turquoise pulse autour ;
+   4) le cri "スタンド!!" claque. */
+.stand-modal::backdrop {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 95, 168, .22) 0 3deg, transparent 3deg 10deg),
+    rgba(27, 15, 46, .88);
+}
+.stand-modal[open]::backdrop { animation: backdrop-in .35s ease-out; }
+.stand-modal[open] .stand-modal__frame { animation: stand-appear .65s cubic-bezier(.2, 1.4, .4, 1) both; }
+.stand-modal[open] .stand-modal__panel { animation: aura 1.6s ease-in-out .65s infinite alternate; }
+.stand-modal[open] .stand-modal__cry { animation: sfx-pop .45s cubic-bezier(.2, 1.8, .4, 1) .25s both; }
+.stand-modal.is-closing .stand-modal__frame { animation: stand-vanish .22s ease-in forwards; }
+.stand-modal.is-closing::backdrop { animation: backdrop-in .22s ease-in reverse forwards; }
+
+@keyframes backdrop-in { from { opacity: 0; } }
+@keyframes stand-appear {
+  0%   { opacity: 0; transform: translateY(60px) scale(.35) skewX(-8deg); filter: blur(14px) brightness(3); }
+  55%  { opacity: 1; filter: blur(0) brightness(1.4); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes stand-vanish { to { opacity: 0; transform: translateY(30px) scale(.8); filter: blur(8px); } }
+@keyframes aura {
+  from { box-shadow: 0 0 0 4px var(--yellow), 10px 10px 0 4px var(--ink), 0 0 30px 6px rgba(255, 95, 168, .7); }
+  to   { box-shadow: 0 0 0 4px var(--yellow), 10px 10px 0 4px var(--ink), 0 0 46px 12px rgba(47, 211, 193, .7); }
+}
+
+
+/* =========================================================================
+   9. THÈME SOBRE
+   -------------------------------------------------------------------------
+   Activé quand <html data-style="sobre">. On redéfinit d'abord les variables
+   (couleurs, polices, bordures), puis on "éteint" les effets JoJo un par un.
+   👉 Pour changer les couleurs du thème sobre : modifie les variables ci-dessous.
+   👉 Pour changer le thème par défaut : data-style="jojo" ou "sobre" sur <html>.
+   ========================================================================= */
+[data-style="sobre"] {
+  --ink: #1d2330;          /* texte */
+  --paper: #ffffff;        /* cartes */
+  --pink: #2b59c3;         /* couleur d'accent (boutons, lien actif) */
+  --magenta: #2b59c3;
+  --purple: #4a5568;
+  --violet: #e3e9f6;
+  --teal: #e6f2ef;
+  --yellow: #f1f3f8;
+  --font-title: "Rubik", system-ui, sans-serif;
+  --font-jp: "Rubik", system-ui, sans-serif;
+  --border: 1px solid #d9dee8;
+  --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 8px 24px rgba(20, 30, 60, .06);
+  --shard-bg: #f4f6fa;     /* écran d'attente pendant le fondu entre pages */
+}
+[data-style="sobre"] { --page-bg: #f4f6fa; }
+[data-style="sobre"] h1, [data-style="sobre"] h2, [data-style="sobre"] h3 { font-weight: 700; letter-spacing: -.01em; }
+
+/* Effets décoratifs masqués */
+[data-style="sobre"] .go,
+[data-style="sobre"] .sfx,
+[data-style="sobre"] .stand-modal__cry,
+[data-style="sobre"] .tbc,
+[data-style="sobre"] .town { display: none; }
+[data-style="sobre"] .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 40px; }
+
+/* Titres : plus de contour, d'ombre ni d'inclinaison */
+[data-style="sobre"] .title-manga,
+[data-style="sobre"] .title-section,
+[data-style="sobre"] .group-title,
+[data-style="sobre"] .town__kanji {
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  transform: none;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+[data-style="sobre"] .title-manga { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; }
+[data-style="sobre"] .group-num { display: none; }
+[data-style="sobre"] .hero__intro,
+[data-style="sobre"] .group-intro { color: var(--purple); }
+
+/* Formes : plus d'inclinaison, coins arrondis, ombres douces */
+[data-style="sobre"] .panel,
+[data-style="sobre"] .project,
+[data-style="sobre"] .project:hover { transform: none; border-radius: 12px; }
+[data-style="sobre"] .project:hover { box-shadow: 0 2px 4px rgba(20, 30, 60, .08), 0 14px 34px rgba(20, 30, 60, .1); }
+[data-style="sobre"] .project__cover {
+  height: 72px;
+  border-radius: 12px 12px 0 0;
+  border-bottom: var(--border);
+  /* color-mix : la couleur de la vignette mélangée à 20 % avec du blanc = teinte pâle */
+  background: color-mix(in srgb, var(--cover, var(--teal)) 20%, #fff);
+  color: transparent;                    /* on masque les onomatopées */
+  -webkit-text-stroke: 0;
+}
+[data-style="sobre"] .site-header { background: #fff; border-bottom: var(--border); }
+[data-style="sobre"] .logo span { color: var(--pink); }
+[data-style="sobre"] .site-nav a,
+[data-style="sobre"] .chapters a,
+[data-style="sobre"] .btn,
+[data-style="sobre"] .project__open,
+[data-style="sobre"] .theme-toggle,
+[data-style="sobre"] .stand-badge,
+[data-style="sobre"] .tags li {
+  transform: none;
+  border-radius: 8px;
+  box-shadow: none;
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+[data-style="sobre"] .site-nav a { font-size: 1rem; font-weight: 500; border: 1px solid transparent; background: transparent; }
+[data-style="sobre"] .site-nav a:hover { background: var(--yellow); }
+[data-style="sobre"] .site-nav a[aria-current="page"] { background: var(--pink); color: #fff; }
+[data-style="sobre"] .btn { font-size: 1rem; font-weight: 700; border: 1px solid var(--pink); }
+[data-style="sobre"] .btn--alt { background: #fff; color: var(--pink); }
+[data-style="sobre"] .btn:hover { transform: none; box-shadow: none; filter: brightness(1.08); }
+[data-style="sobre"] .project__open { font-size: .95rem; font-weight: 700; background: #fff; border: 1px solid #c8d0de; color: var(--pink); }
+[data-style="sobre"] .theme-toggle { border: 1px solid #c8d0de; background: #fff; color: var(--ink); }
+[data-style="sobre"] .stand-badge { background: var(--yellow); color: var(--purple); font-weight: 500; }
+[data-style="sobre"] .tags li { border: 0; background: var(--yellow); font-weight: 500; }
+[data-style="sobre"] .chapters a { background: #fff; color: var(--ink); border: 1px solid #c8d0de; font-size: .95rem; }
+[data-style="sobre"] .ticker { background: #fff; color: var(--purple); border-block: 1px solid #d9dee8; font-family: var(--font-body); font-size: 1rem; }
+[data-style="sobre"] .ticker__track { animation-duration: 40s; }
+[data-style="sobre"] .label,
+[data-style="sobre"] .stand-card h2,
+[data-style="sobre"] .timeline strong,
+[data-style="sobre"] .socials a,
+[data-style="sobre"] .form label,
+[data-style="sobre"] .project h3,
+[data-style="sobre"] .stand-modal__body h4 { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
+[data-style="sobre"] .project h3 { font-size: 1.25rem; }
+[data-style="sobre"] .timeline li { border-left-width: 3px; border-color: var(--pink); }
+[data-style="sobre"] .form input,
+[data-style="sobre"] .form textarea { border: 1px solid #c8d0de; box-shadow: none; border-radius: 8px; }
+[data-style="sobre"] .stand-chart .value { fill: var(--pink); fill-opacity: .25; stroke: var(--pink); }
+[data-style="sobre"] .skills { box-shadow: var(--shadow); }
+[data-style="sobre"] .skills__list dd { color: var(--purple); }
+[data-style="sobre"] .stand-chart .stat-grade--s { fill: var(--pink); }
+[data-style="sobre"] .stand-chart .stat-grade { font-family: var(--font-body); font-weight: 700; fill: var(--pink); stroke: none; font-size: 20px; }
+
+/* Modale sobre : simple fondu + léger glissement */
+[data-style="sobre"] .stand-modal::backdrop { background: rgba(20, 25, 40, .5); }
+[data-style="sobre"] .stand-modal__panel { border-radius: 14px; box-shadow: 0 24px 60px rgba(20, 30, 60, .25); }
+[data-style="sobre"] .stand-modal[open] .stand-modal__frame { animation: soft-in .25s ease-out both; }
+[data-style="sobre"] .stand-modal[open] .stand-modal__panel { animation: none; }
+[data-style="sobre"] .stand-modal.is-closing .stand-modal__frame { animation: soft-in .18s ease-in reverse forwards; }
+[data-style="sobre"] .stand-modal__cover { height: 56px; border-radius: 14px 14px 0 0; }
+[data-style="sobre"] .stand-modal__close { top: 8px; right: 8px; background: #fff; color: var(--ink); border: 1px solid #c8d0de; border-radius: 50%; }
+@keyframes soft-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* Animations réduites : la modale apparaît sans mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .stand-modal[open] .stand-modal__frame, .stand-modal[open] .stand-modal__panel { animation: none !important; }
+}
+
+
+/* =========================================================================
+   10. MOTION DESIGN
+   -------------------------------------------------------------------------
+   Règles suivies :
+     - on n'anime que transform / translate / scale / rotate / opacity
+       (le navigateur les calcule sur la carte graphique = fluide) ;
+     - une même "famille" de courbes (variables --ease-*) pour tout le site ;
+     - des décalages en cascade (stagger) plutôt que tout en même temps ;
+     - tout est coupé si l'utilisateur demande moins d'animations.
+   ========================================================================= */
+
+/* --- a) Chorégraphie d'entrée -------------------------------------------
+   effects.js ajoute la classe .reveal et une variable --i (0, 1, 2…) aux
+   éléments du premier écran. Le délai = base + i × 70 ms → effet cascade.
+   --reveal-base est plus long quand on arrive via les éclats (ils doivent
+   d'abord exploser). Sans JavaScript, rien n'est caché : l'animation ne
+   s'applique qu'avec la classe. */
+.reveal {
+  animation: reveal-jojo .7s var(--ease-punch) both;
+  animation-delay: calc(var(--reveal-base, 0ms) + var(--i, 0) * 70ms);
+}
+@keyframes reveal-jojo {
+  from { opacity: 0; translate: -60px 0; scale: 1.08; }
+  60%  { opacity: 1; translate: 8px 0; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+/* Le grand titre "s'écrase" sur la page */
+.title-manga.reveal,
+.title-section.reveal { animation-name: slam; animation-duration: .6s; }
+@keyframes slam {
+  from { opacity: 0; scale: 2.6; rotate: -8deg; }
+  55%  { opacity: 1; scale: .94; rotate: 1deg; }
+  to   { opacity: 1; scale: 1; rotate: 0deg; }
+}
+/* Les panneaux tombent en tournant légèrement */
+.panel.reveal { animation-name: panel-drop; }
+@keyframes panel-drop {
+  from { opacity: 0; translate: 0 70px; rotate: 4deg; }
+  to   { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+
+/* --- b) Cartes qui entrent au défilement -------------------------------
+   "Scroll-driven animations" : l'avancement de l'animation suit la position
+   de la carte dans l'écran (animation-timeline: view()), sans aucun JS.
+   @supports : si le navigateur ne connaît pas, les cartes restent simplement
+   visibles. Doc : https://developer.mozilla.org/fr/docs/Web/CSS/animation-timeline */
+@supports (animation-timeline: view()) {
+  .projects .project {
+    animation: card-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+  /* ⚠ Seulement opacity + translate : une animation "tient" ses valeurs
+     (fill: both) et bloquerait le scale du survol si on l'animait ici. */
+  @keyframes card-in {
+    from { opacity: 0; translate: 0 90px; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+}
+
+/* --- c) Onomatopée au clic ("ドン!") ------------------------------------
+   Créée par effects.js à la position du clic, puis supprimée. */
+.burst {
+  position: fixed;
+  z-index: 10000;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  pointer-events: none;
+  font: 900 2.2rem / 1 var(--font-jp);
+  color: var(--ink);
+  white-space: nowrap;
+  animation: burst-pop .6s var(--ease-punch) forwards;
+}
+.burst::before {                       /* étoile d'impact derrière le texte */
+  content: "";
+  position: absolute;
+  inset: -55% -35%;
+  z-index: -1;
+  background: var(--yellow);
+  clip-path: polygon(50% 0, 61% 30%, 98% 20%, 72% 48%, 100% 72%, 64% 70%, 55% 100%, 42% 72%, 6% 86%, 28% 56%, 0 30%, 37% 32%);
+  filter: drop-shadow(0 0 0 var(--ink));
+}
+@keyframes burst-pop {
+  0%   { opacity: 0; scale: .2; rotate: -25deg; }
+  35%  { opacity: 1; scale: 1.15; rotate: var(--r, -8deg); }
+  100% { opacity: 0; scale: 1.3; rotate: var(--r, -8deg); translate: -50% -110%; }
+}
+
+/* --- d) Flash blanc à l'impact de la transition ------------------------- */
+.impact-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #fff;
+  pointer-events: none;
+  animation: flash .32s ease-out forwards;
+}
+@keyframes flash { from { opacity: .85; } to { opacity: 0; } }
+
+/* --- e) Notes du graphique de Stand qui apparaissent une par une -------- */
+.stand-chart .stat-grade {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: grade-pop .45s var(--ease-punch) both;
+  animation-delay: calc(.9s + var(--k, 0) * 110ms);
+}
+@keyframes grade-pop { from { opacity: 0; scale: 2.5; } }
+
+/* --- f) Petits détails ---------------------------------------------------- */
+.site-nav a:active, .btn:active, .project__open:active { scale: .94; }
+.theme-toggle { transition: background .2s, scale .2s var(--ease-punch); }
+.theme-toggle:active { scale: .9; }
+/* Changement de thème : fondu de toute la page (View Transitions API si dispo) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+
+/* --- g) Version sobre : mêmes idées, en plus discret ----------------------- */
+[data-style="sobre"] .reveal,
+[data-style="sobre"] .title-manga.reveal,
+[data-style="sobre"] .title-section.reveal,
+[data-style="sobre"] .panel.reveal { animation-name: reveal-soft; animation-duration: .5s; animation-timing-function: var(--ease-out); }
+@keyframes reveal-soft { from { opacity: 0; translate: 0 14px; } }
+[data-style="sobre"] .project { rotate: 0deg; transform: none; }
+[data-style="sobre"] .project:hover { scale: 1.015; }
+[data-style="sobre"] .project:hover .project__cover,
+[data-style="sobre"] .project:hover .project__cover-text { animation: none; }
+@supports (animation-timeline: view()) {
+  [data-style="sobre"] .projects .project { animation-name: card-in-soft; }
+  @keyframes card-in-soft { from { opacity: 0; translate: 0 30px; } }
+}
+[data-style="sobre"] .stand-chart .stat-grade { animation-name: reveal-soft; }
+
+/* --- h) Accessibilité : moins d'animations demandées ---------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .projects .project, .stand-chart .stat-grade { animation: none !important; }
+  .project { transform: none !important; }
+}
+
+
+/* =========================================================================
+   11. PAGES PRO : SOUS-TITRES JAPONAIS, CARTE D'IDENTITÉ, CONTACT
+   ========================================================================= */
+.title-jp {
+  display: inline-block;
+  margin-left: 12px;
+  font: 900 .38em / 1 var(--font-jp);
+  color: var(--yellow);
+  -webkit-text-stroke: 0;
+  text-shadow: 2px 2px 0 var(--ink);
+  vertical-align: middle;
+  letter-spacing: .05em;
+}
+.town { gap: 10px; align-content: center; }
+.town__caption { font: 1.2rem var(--font-title); letter-spacing: .25em; color: var(--purple); }
+
+/* Carte d'identité du profil */
+.id-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: center;
+  margin-top: 24px;
+}
+.id-card__portrait {
+  width: 170px;
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: var(--border);
+  box-shadow: 6px 6px 0 var(--pink);
+  rotate: -2deg;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 60%, rgba(255, 255, 255, .25) 0 5deg, transparent 5deg 14deg),
+    linear-gradient(160deg, var(--violet), var(--purple));
+}
+.id-card__portrait span {
+  font: 4.2rem var(--font-title);
+  color: var(--yellow);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--ink);
+}
+.id-card__portrait img { width: 100%; height: 100%; object-fit: cover; }
+.id-card__name { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--magenta); margin: 0; line-height: 1; }
+.id-card__role { margin: 6px 0 14px; font-weight: 700; }
+.id-card__facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0 0 16px; }
+.id-card__facts dt { font-weight: 700; color: var(--purple); }
+.id-card__facts dd { margin: 0; }
+.id-card__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.id-card__actions .btn { font-size: 1.1rem; padding: 6px 16px; }
+.id-card__stats { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.id-card__stats li {
+  display: grid;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  transform: skewX(-8deg);
+}
+.id-card__stats strong { font: 1.9rem / 1 var(--font-title); color: var(--yellow); letter-spacing: .04em; }
+.id-card__stats span { font-size: .85rem; }
+
+/* Contact */
+.contact-card__title { font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--magenta); margin: 0 0 10px; }
+.contact-card__mail { font-weight: 700; margin: 4px 0 16px; overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .id-card { grid-template-columns: auto minmax(0, 1fr); }
+  .id-card__stats { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+}
+@media (max-width: 560px) {
+  .id-card { grid-template-columns: 1fr; }
+  .id-card__portrait { width: 120px; }
+  .id-card__facts { grid-template-columns: 1fr; }
+  .id-card__facts dd { margin-bottom: 6px; }
+}
+
+/* Thème sobre */
+[data-style="sobre"] .title-jp { color: var(--purple); text-shadow: none; font-weight: 500; font-family: var(--font-body); }
+[data-style="sobre"] .id-card__portrait { rotate: 0deg; border-radius: 12px; box-shadow: none; border: 0; background: var(--violet); }
+[data-style="sobre"] .id-card__portrait span { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-family: var(--font-body); font-weight: 700; }
+[data-style="sobre"] .id-card__name,
+[data-style="sobre"] .contact-card__title { font-family: var(--font-body); font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+[data-style="sobre"] .id-card__stats li { transform: none; border-radius: 10px; background: var(--yellow); color: var(--ink); }
+[data-style="sobre"] .id-card__stats strong { font-family: var(--font-body); font-weight: 700; color: var(--pink); font-size: 1.5rem; }
+[data-style="sobre"] .town__caption { display: none; }
+
+
+/* =========================================================================
+   12. TRANSITION « CRAZY DIAMOND » (retour à l'accueil = réparation)
+   Couleurs du Stand : rose et turquoise, avec des cœurs.
+   ========================================================================= */
+:root {
+  --heal-bg:
+    radial-gradient(circle, rgba(255, 255, 255, .45) 1.6px, transparent 2.2px) 0 0 / 16px 16px,
+    linear-gradient(135deg, #ff8fcf, #b98cff 50%, #6fe9dc);
+}
+.heal-layer { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+.heal-wipe { position: absolute; inset: 0; background: var(--heal-bg); }
+
+/* Coups « ドラ » */
+.rush {
+  position: absolute;
+  translate: -50% -50%;
+  font: 900 clamp(2rem, 6vw, 3.6rem) / 1 var(--font-jp);
+  color: #ff8fcf;
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--ink);
+  animation: rush-hit .35s var(--ease-punch) both;
+}
+.rush--final { font-size: clamp(3rem, 10vw, 6.5rem); color: #6fe9dc; z-index: 2; }
+@keyframes rush-hit {
+  from { opacity: 0; scale: 2.2; rotate: var(--r, 0deg); }
+  to   { opacity: 1; scale: 1; rotate: var(--r, 0deg); }
+}
+
+/* Fissures déjà dessinées, qui se referment ensuite (voir transition.js) */
+.heal-cry { color: #6fe9dc; z-index: 3; }
+
+/* Cœurs qui brillent là où un morceau se recolle */
+.heal-heart {
+  position: absolute;
+  translate: -50% -50%;
+  font: 2.4rem / 1 var(--font-body);
+  color: #ff5fa8;
+  text-shadow: 0 0 12px #fff, 0 0 2px var(--ink);
+  animation: heart-pop .7s var(--ease-punch) forwards;
+}
+@keyframes heart-pop {
+  0%   { opacity: 0; scale: .2; rotate: var(--r); }
+  40%  { opacity: 1; scale: 1.3; }
+  100% { opacity: 0; scale: 1; translate: -50% -140%; rotate: var(--r); }
+}
+
+/* Anneau de "soin" final */
+.heal-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40vmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 10px solid #6fe9dc;
+  box-shadow: 0 0 40px #ff8fcf, inset 0 0 40px #ff8fcf;
+  animation: ring-out .65s var(--ease-out) forwards;
+}
+@keyframes ring-out {
+  from { opacity: .9; scale: .1; }
+  to   { opacity: 0; scale: 2.6; }
+}
+
+/* --- Propreté : les ゴ passent DERRIÈRE le contenu ---------------------------
+   isolation: isolate crée un nouveau "contexte d'empilement" : z-index:-1 place
+   alors les ゴ juste derrière les enfants du bloc, mais pas derrière la page. */
+[data-menacing] { isolation: isolate; }
+.go { z-index: -1; }
+.stand-modal__frame .go { z-index: 5; }   /* dans la modale, ils restent autour du panneau */
+
+/* --- En-tête plus compact sur mobile --- */
+@media (max-width: 600px) {
+  .site-header { gap: 8px; padding: 10px 12px; }
+  .site-nav { gap: 6px; }
+  .site-nav a { font-size: 1rem; padding: 3px 9px; box-shadow: 2px 2px 0 var(--ink); }
+  .theme-toggle { font-size: .8rem; padding: 4px 8px; }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr" data-style="jojo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Andriamihaja Ranaivoson</title>
+  <!-- Thème + transition : à garder AVANT le CSS (voir README, partie Thèmes) -->
+  <script>(function(){var d=document.documentElement;try{d.dataset.style=localStorage.getItem("morioh-style")||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}}catch(e){}})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+JP:wght@900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/transition.js" defer></script>
+  <script src="js/effects.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">ナンシー <span>NANCY</span></a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="profil.html">Profil</a>
+      <a href="projets.html">Projets</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle>Mode sobre</button>
+  </header>
+
+  <main>
+    <h1 class="title-section">Contact <span class="title-jp" aria-hidden="true">コンタクト</span></h1>
+
+    <div class="contact">
+      <section class="panel panel--tilt-l contact-card" aria-labelledby="contact-title">
+        <h2 class="contact-card__title" id="contact-title">Travaillons ensemble</h2>
+        <p>
+          Une question sur un projet, une mission data ou une opportunité ?
+          Écrivez-moi, je réponds rapidement.
+        </p>
+        <!-- mailto: ouvre la messagerie du visiteur. On affiche aussi l'adresse en texte,
+             au cas où aucun logiciel de messagerie n'est configuré. -->
+        <p><a class="btn" href="mailto:ranaiawg@gmail.com">Écrire un e-mail</a></p>
+        <p class="contact-card__mail">ranaiawg@gmail.com</p>
+        <dl class="id-card__facts">
+          <dt>Localisation</dt><dd>Nancy (54), Lorraine</dd>
+          <dt>Statut</dt><dd>Architecte Data en alternance chez Interges</dd>
+        </dl>
+      </section>
+
+      <aside class="panel panel--tilt-r" data-menacing="4" data-menacing-out>
+        <h2 class="contact-card__title">Réseaux</h2>
+        <ul class="socials">
+          <!-- target="_blank" : ces liens ne déclenchent pas la transition -->
+          <li><a href="https://www.linkedin.com/in/andriamihaja-ranaivoson" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://github.com/andriamihaja-dev" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://andriamihaja-ranaivoson-portfolio.vercel.app/" target="_blank" rel="noopener">Portfolio 2026 ↗</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré de JoJo's Bizarre Adventure (hommage non officiel).</span>
+    <span class="tbc">To Be Continued</span>
+  </footer>
+</body>
+</html>

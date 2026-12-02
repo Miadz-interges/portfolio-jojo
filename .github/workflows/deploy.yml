@@ -1,0 +1,90 @@
+# =============================================================================
+# CI/CD — à chaque push sur la branche main :
+#   1. CI  (intégration continue) : on vérifie que le code n'est pas cassé
+#   2. CD  (déploiement continu)  : si tout est OK, on publie sur GitHub Pages
+# Doc : https://docs.github.com/fr/actions
+# Réglage unique à faire sur GitHub : Settings → Pages → Source : « GitHub Actions »
+# =============================================================================
+name: CI/CD — vérification puis déploiement
+
+on:
+  push:
+    branches: [main]
+  pull_request:          # sur une pull request : uniquement les vérifications
+  workflow_dispatch:     # bouton « Run workflow » pour relancer à la main
+
+# Droits minimum nécessaires pour publier sur GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un seul déploiement à la fois (le plus récent gagne)
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1) CI : vérifications rapides
+  # ---------------------------------------------------------------------------
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Syntaxe JavaScript (node --check)
+        run: |
+          for f in js/*.js; do
+            echo "→ $f"
+            node --check "$f"
+          done
+
+      - name: Fichiers attendus présents
+        run: |
+          for f in index.html profil.html projets.html contact.html css/style.css js/transition.js js/effects.js; do
+            test -f "$f" || { echo "❌ manquant : $f"; exit 1; }
+          done
+          echo "✅ tous les fichiers sont là"
+
+      - name: Liens internes valides (chaque href="xxx.html" doit exister)
+        run: |
+          status=0
+          for page in *.html; do
+            for link in $(grep -o 'href="[^"#:]*\.html"' "$page" | sed 's/href="//; s/"$//' | sort -u); do
+              test -f "$link" || { echo "❌ $page → lien cassé : $link"; status=1; }
+            done
+          done
+          exit $status
+
+  # ---------------------------------------------------------------------------
+  # 2) CD : publication sur GitHub Pages (seulement sur main, si la CI est verte)
+  # ---------------------------------------------------------------------------
+  deployer:
+    needs: verifier
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Préparer GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empaqueter le site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Publier
+        id: deployment
+        uses: actions/deploy-pages@v4

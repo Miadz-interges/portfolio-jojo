@@ -600,13 +600,13 @@
     await settle(3);
     announceReveal(false);
     // Fondu de la nouvelle page (le voile s'efface) pendant que les plumes retombent.
-    // ⚠ Ici on N'applique PAS le facteur TIME : les plumes doivent rester visibles
-    // un bon moment sur la nouvelle page, comme dans la scène de l'anime.
+    // Les plumes restent visibles un court instant sur la nouvelle page, puis
+    // disparaissent : tout est terminé en moins d'une seconde.
     const veil = layer.querySelector(".feather-burst__veil").animate([{ opacity: 1 }, { opacity: 0 }],
-      { duration: 900, delay: 100, easing: "ease-in-out", fill: "forwards" });
+      { duration: 500, easing: "ease-in-out", fill: "forwards" });
     const anims = feathers.map(([f, s]) =>
       f.animate(settleKeyframes(s, BEHAVIORS[Math.floor(Math.random() * BEHAVIORS.length)]),
-        { duration: rand(3200, 5000), delay: rand(0, 400), easing: "cubic-bezier(.3, 0, .5, 1)", fill: "forwards" })
+        { duration: rand(560, 760), delay: rand(0, 80), easing: "cubic-bezier(.3, 0, .5, 1)", fill: "forwards" })
     );
     await veil.finished;
     // La page est visible : on la rend cliquable tout de suite, les plumes

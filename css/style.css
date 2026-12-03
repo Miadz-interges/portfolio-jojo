@@ -2629,3 +2629,41 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   to   { rotate: 18deg;  scale: 1 1; }
 }
 .cut-passion .story__punch { color: #ff7a1a; }
+
+
+/* =========================================================================
+   19. VERSION ALLÉGÉE POUR LES PC MODESTES (<html data-perf="low">)
+   Activée automatiquement (peu de cœurs / peu de mémoire / test de fluidité).
+   On retire ce qui coûte le plus à dessiner, sans changer l'idée des effets.
+   ========================================================================= */
+[data-perf="low"] .shard__fx { filter: none; }              /* le "shader" SVG est le plus coûteux */
+[data-perf="low"] .shard__holo { display: none; }
+[data-perf="low"] .shard { will-change: transform; }
+[data-perf="low"] .cracks__under { display: none; }           /* un seul trait pour les fissures */
+[data-perf="low"] .gs__circle svg * { filter: none; }         /* gacha : pas de halo sur le cercle */
+[data-perf="low"] .feather__body > svg,
+[data-perf="low"] .feather__body > img { filter: none; }      /* plumes : pas de halo */
+[data-perf="low"] .go { animation-duration: 2.8s; }           /* ゴゴゴ : moins de mouvements */
+
+/* Pendant une transition, la vraie page est entièrement cachée sous le calque :
+   on la fige et on la rend invisible → le navigateur ne la redessine plus. */
+.is-transitioning body > :not(.shatter):not(.heal-layer):not(.wind-wipe):not(script) { visibility: hidden; }
+.is-transitioning body > :not(.shatter):not(.heal-layer):not(.wind-wipe) * { animation-play-state: paused !important; }
+/* PC modeste : les fissures apparaissent d'un coup au lieu de se dessiner */
+[data-perf="low"] .cracks path { animation: none; stroke-dashoffset: 0; }
+[data-perf="low"] .shard__edge { display: none; }             /* pas d'arête dessinée par morceau */
+
+/* --- Envol de plumes (univers Haikyū), voir transition.js ----------------- */
+.feather-burst { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: all; }
+.feather-burst__veil { position: absolute; inset: 0; background: #0c0c0e; }
+.feather-burst .feather {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 90px;                                      /* la taille vient de scale() (profondeur) */
+  translate: none;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+.feather-burst .feather__body { animation: feather-roll var(--sw, 1.2s) ease-in-out infinite alternate; }
+[data-style="haikyuu"].arriving body::after { background: #0c0c0e; }

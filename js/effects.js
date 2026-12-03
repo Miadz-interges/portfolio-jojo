@@ -303,6 +303,35 @@
     document.body.prepend(air);
   }
 
+  /* 8. TEST DE FLUIDITÉ (une seule fois par appareil) -------------------------
+     On mesure le temps entre les images pendant ~1 s, une fois la page calme.
+     Si l'appareil n'arrive pas à tenir environ 40 images/seconde sur une page
+     presque immobile, les transitions passent en version allégée (data-perf="low").
+     Le résultat est mémorisé : le test ne se refait pas à chaque page. */
+  let perfKnown = false;
+  try { perfKnown = Boolean(localStorage.getItem("morioh-perf") || localStorage.getItem("morioh-perf-auto")); } catch (e) { /* rien */ }
+  if (!perfKnown && root.dataset.perf !== "low") {
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const gaps = [];
+        let last = performance.now();
+        const tick = (now) => {
+          gaps.push(now - last);
+          last = now;
+          if (gaps.length < 60) requestAnimationFrame(tick);
+          else {
+            gaps.sort((a, b) => a - b);
+            const median = gaps[Math.floor(gaps.length / 2)];
+            const verdict = median > 25 ? "low" : "ok";
+            try { localStorage.setItem("morioh-perf-auto", verdict); } catch (e) { /* rien */ }
+            if (verdict === "low") root.dataset.perf = "low";
+          }
+        };
+        requestAnimationFrame(tick);
+      }, 1500);
+    }, { once: true });
+  }
+
   /* 5. FORMULAIRE (démo) ------------------------------------------------------
      Un site statique n'a pas de serveur pour recevoir les messages.
      Pour un vrai envoi : Formspree, Netlify Forms, EmailJS… (voir README). */

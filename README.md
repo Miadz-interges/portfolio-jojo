@@ -154,8 +154,11 @@ univers, **aucune référence à JoJo ni à la musique** :
 - le découpage manga reste, mais sobre : trait fin, noir et orange ;
 - **projets en catalogue**, sans gacha, dans un découpage de planche de match : une grande case
   panoramique, puis deux cases en diagonale, puis trois cases serrées (`:nth-child(6n+…)`) ;
-- **transitions** : un coup de vent pousse un voile noir et des **plumes de corbeau** à travers
-  l'écran, et quelques plumes dérivent lentement en fond.
+- **transitions** : un **envol de plumes de corbeau** (inspiré de la scène du corbeau dans l'anime).
+  Au départ, les plumes jaillissent du point du clic vers la caméra (profondeur avec `scale`) et
+  l'écran se fond dans le noir. Leurs positions sont gardées dans `sessionStorage`, et à l'arrivée
+  elles reprennent exactement là où elles étaient. Chacune a ensuite son propre comportement (chute,
+  suspension, tournoiement ou éloignement) pendant que la nouvelle page apparaît en fondu.
 
 **Technique** : les éléments `.only-jojo` sont cachés en mode Haikyū, et les `.only-hq` n'existent
 qu'en mode Haikyū. C'est le même HTML, et deux textes selon l'univers.
@@ -268,6 +271,22 @@ Sur la page Projets, la bannière **召喚 « Invocation de projet »** tire un 
   **inverse les couleurs** de tout ce qui est dessous. On l'agrandit avec `scale`, puis
   `animation-play-state: paused` **fige toutes les animations** (le temps s'arrête). Un compteur
   « 1秒… 2秒… 3秒経過 » défile, puis le disque rétrécit et le temps repart.
+
+## 7 quinquies. Performance : version allégée pour les PC modestes
+
+Les effets JoJo sont lourds : chaque éclat contient une copie de la page. Pour les PC modestes :
+- **Détection** (`<html data-perf="low">`) : 4 cœurs ou moins, ou 4 Go de mémoire ou moins
+  (`navigator.hardwareConcurrency`, `navigator.deviceMemory`), ou un **test de fluidité** au
+  premier chargement (moins d'environ 40 images/s sur une page presque immobile).
+- **Version allégée** : environ 10 éclats au lieu de 30, chute en 2D au lieu de la 3D, pas de
+  filtre « shader », fissures affichées d'un coup.
+- **Pour tout le monde** :
+  - chaque éclat ne copie que **sa zone** de la page (`cloneVisible`) ;
+  - la vraie page est **figée et cachée** sous le calque pendant la transition (`.is-transitioning`).
+- **Forcer un mode** : `localStorage.setItem("morioh-perf", "low")` (ou `"high"`) dans la console.
+
+Mesuré en simulant un PC lent (Chrome DevTools, *CPU throttling*) : le pire blocage passe
+d'environ 300–430 ms à environ 130–150 ms.
 
 ## 8. Autres techniques CSS à étudier dans le projet
 

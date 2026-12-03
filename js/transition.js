@@ -25,6 +25,8 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Univers Haikyū : plumes emportées par le vent (sans flash). Animations réduites : simple fondu.
   const hqMode = () => document.documentElement.dataset.style === "haikyuu";
+  // PC modeste (détecté dans le <head> ou par effects.js) : version allégée des effets
+  const lowPerf = () => document.documentElement.dataset.perf === "low";
   const softMode = () => reduceMotion;
 
   let busy = false;        // empêche de lancer 2 transitions en même temps
@@ -53,11 +55,11 @@
   function makeGlass(cx, cy) {
     const W = innerWidth, H = innerHeight;
     const far = Math.max(Math.hypot(cx, cy), Math.hypot(W - cx, cy), Math.hypot(cx, H - cy), Math.hypot(W - cx, H - cy));
-    const RAYS = 8;                 // moins de rayons = moins de morceaux = plus fluide
+    const RAYS = lowPerf() ? 5 : 8; // moins de rayons = moins de morceaux = plus fluide
 
     const radii = [0];
     let r = rand(70, 100);
-    while (r < far) { radii.push(r); r *= rand(1.9, 2.3); }
+    while (r < far) { radii.push(r); r *= lowPerf() ? rand(3.2, 3.8) : rand(1.9, 2.3); }
     radii.push(far * 1.5);                          // dernier anneau bien au-delà des coins
 
     const angles = Array.from({ length: RAYS }, (_, i) => (i / RAYS) * Math.PI * 2 + rand(-0.2, 0.2));
@@ -91,14 +93,46 @@
      copies (voir .page-clone dans le CSS) et les id sont retirés (un id doit
      être unique dans une page). L'en-tête "collant" est replacé en haut.
      --------------------------------------------------------------------- */
-  function snapshotPage() {
+  /* Copie de la page LIMITÉE À UNE ZONE de l'écran (la zone d'un éclat).
+     On ne recopie en profondeur que les blocs qui touchent cette zone ; les
+     autres deviennent des coquilles vides de même taille (la mise en page ne
+     bouge pas). Un petit éclat ne contient donc presque rien à dessiner.
+     Les positions (getBoundingClientRect) sont lues une seule fois et gardées
+     dans une WeakMap, car on en a besoin pour chaque éclat. */
+  let rectCache = new WeakMap();
+  const rectOf = (el) => {
+    let r = rectCache.get(el);
+    if (!r) { r = el.getBoundingClientRect(); rectCache.set(el, r); }
+    return r;
+  };
+  const INLINE = /^(SPAN|A|B|STRONG|EM|I|SMALL|CODE|BR|SUP|SUB|LABEL|ABBR|CITE|TIME|IMG)$/;
+
+  function cloneVisible(el, box) {
+    const copy = el.cloneNode(false);
+    for (const child of el.childNodes) {
+      if (child.nodeType !== 1 || INLINE.test(child.tagName) || child instanceof SVGElement) {
+        copy.appendChild(child.cloneNode(true));       // texte, éléments en ligne, SVG : copie complète
+        continue;
+      }
+      const r = rectOf(child);
+      const outside = r.bottom < box.top || r.top > box.bottom || r.right < box.left || r.left > box.right;
+      if (outside && (r.width || r.height)) {
+        const shell = child.cloneNode(false);            // coquille : même balise, mêmes classes
+        Object.assign(shell.style, { width: `${r.width}px`, height: `${r.height}px`, flex: "none", visibility: "hidden" });
+        copy.appendChild(shell);
+      } else {
+        copy.appendChild(child.children.length ? cloneVisible(child, box) : child.cloneNode(true));
+      }
+    }
+    return copy;
+  }
+
+  function snapshotPage(box) {
     const clone = document.createElement("div");
     clone.className = "page-clone";
     for (const el of document.body.children) {
       if (el.matches("script, .shatter, .heal-layer, .burst, dialog, .game-splash, .rotate-hint, .feather-air")) continue;
-      const copy = el.cloneNode(true);
-      prune(el, copy);
-      clone.appendChild(copy);
+      clone.appendChild(cloneVisible(el, box));
     }
     clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
     clone.querySelectorAll("dialog, template").forEach((el) => el.remove());
@@ -115,28 +149,6 @@
     }
     clone.style.width = `${document.documentElement.clientWidth}px`;
     return clone;
-  }
-
-  /* OPTIMISATION : chaque éclat contient une copie de la page, donc une page
-     longue (Projets : 21 cartes) × 45 éclats = beaucoup trop à dessiner.
-     On parcourt la vraie page et la copie en parallèle : tout bloc HORS de
-     l'écran est remplacé dans la copie par une coquille vide de même hauteur
-     (la mise en page ne bouge pas, mais il n'y a presque plus rien à dessiner). */
-  function prune(real, copy) {
-    const margin = 60;
-    [...real.children].forEach((child, i) => {
-      const c = copy.children[i];
-      if (!c) return;
-      const r = child.getBoundingClientRect();
-      if (r.bottom < -margin || r.top > innerHeight + margin) {
-        const shell = child.cloneNode(false);          // même balise, mêmes classes, sans contenu
-        shell.style.height = `${r.height}px`;
-        shell.style.visibility = "hidden";
-        copy.replaceChild(shell, c);
-      } else if (child.children.length && !(child instanceof SVGElement)) {
-        prune(child, c);
-      }
-    });
   }
 
   /* -----------------------------------------------------------------------
@@ -182,7 +194,7 @@
   function buildShards(cx, cy, { text = "" } = {}) {
     const glass = makeGlass(cx, cy);
     const W = innerWidth, H = innerHeight;
-    const page = snapshotPage();
+    rectCache = new WeakMap();                          // positions lues une fois pour tous les éclats
 
     const overlay = document.createElement("div");
     overlay.className = "shatter";
@@ -209,7 +221,7 @@
       // à l'intérieur du morceau : c'est le morceau entier qui est animé).
       const fx = document.createElement("div");
       fx.className = "shard__fx";
-      const copy = page.cloneNode(true);
+      const copy = snapshotPage({ left: L - 30, top: T - 30, right: R + 30, bottom: B + 30 });
       copy.style.left = `${-L}px`;
       copy.style.top = `${-T - scrollY}px`;
       fx.appendChild(copy);
@@ -281,6 +293,9 @@
     const push = rand(90, 280) * strength;
     const tx = s.ux * push;
     const ty = s.uy * push + rand(380, 900) * strength;
+    if (lowPerf()) {                 // version allégée : chute en 2D (pas de 3D)
+      return `translate(${tx}px, ${ty}px) rotate(${rand(-200, 200)}deg) scale(${rand(0.55, 0.85)})`;
+    }
     return `translate(${tx}px, ${ty}px) perspective(900px) rotateX(${rand(-85, 85)}deg) rotateY(${rand(-85, 85)}deg) rotate(${rand(-220, 220)}deg) scale(${rand(0.55, 0.85)})`;
   }
   /* Position "fissurée" : le morceau a juste bougé de quelques pixels */
@@ -315,6 +330,9 @@
     // Le calque est identique à la page : on peut prendre le temps de le
     // dessiner entièrement avant le premier mouvement.
     await settle(4);
+    // La vraie page est maintenant entièrement cachée sous les morceaux :
+    // on la fige et on la masque, pour que le navigateur ne la redessine plus.
+    document.documentElement.classList.add("is-transitioning");
     flash(overlay);
     shakeEl(overlay);
 
@@ -356,8 +374,8 @@
       return;
     }
 
-    if (hqMode()) {                 // univers Haikyū : un coup de vent et des plumes noires
-      await windCover();
+    if (hqMode()) {                 // univers Haikyū : envol de plumes depuis le clic
+      await feathersBurstOut(ox, oy);
       location.href = url;
       return;
     }
@@ -451,6 +469,7 @@
     anims.forEach((a) => a.pause());                  // en pause pendant la préparation
     root.classList.remove("arriving", "heal");
     await settle(4);                                  // morceaux dessinés avant le mouvement
+    root.classList.add("is-transitioning");           // la vraie page, cachée dessous, ne bouge plus
     anims.forEach((a) => a.play());
     await done(anims);
 
@@ -476,6 +495,7 @@
       ...cssAnimsOf(ring),
       ...[...overlay.querySelectorAll(".heal-heart")].flatMap(cssAnimsOf),
     ]);
+    root.classList.remove("is-transitioning");
     announceReveal(true);
     await play(overlay, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }).finished;
     overlay.remove();
@@ -490,95 +510,103 @@
      --------------------------------------------------------------------- */
   // Les plumes viennent de js/feathers.js (window.makeFeather) : dessin SVG ou tes images.
 
-  function buildWind(direction) {
+  /* -----------------------------------------------------------------------
+     ENVOL DE PLUMES (inspiré de la scène du corbeau dans l'anime)
+       1. DÉPART : les plumes JAILLISSENT du point du clic vers la caméra.
+          Profondeur : certaines finissent énormes (premier plan), d'autres
+          petites (au loin). Un voile sombre se fond pendant ce temps.
+       2. Leurs positions finales sont gardées dans sessionStorage…
+       3. ARRIVÉE : …les plumes reprennent EXACTEMENT là où elles étaient,
+          puis chacune a son propre comportement (chute lente, suspension,
+          tournoiement, éloignement) pendant que la nouvelle page apparaît
+          en fondu. Aucun flash : seulement des mouvements et des fondus doux.
+     --------------------------------------------------------------------- */
+  const FEATHER_KEY = "morioh-feathers";
+  const BEHAVIORS = ["fall", "fall", "hover", "spin", "recede"];  // la chute est la plus fréquente
+
+  function buildBurst(veilOpacity) {
     const layer = document.createElement("div");
-    layer.className = `wind-wipe wind-wipe--${direction}`;
+    layer.className = "feather-burst";
     layer.setAttribute("aria-hidden", "true");
-    layer.innerHTML = '<div class="wind-wipe__veil"></div>';
-    const count = innerWidth < 700 ? 16 : 28;
-    for (let i = 0; i < count; i++) {
-      const f = window.makeFeather();
-      f.style.setProperty("--s", rand(0.55, 1.4).toFixed(2));
-      f.style.setProperty("--sw", `${Math.round(rand(900, 1600))}ms`);  // léger roulis, lent, comme une plume qui plane
-      layer.appendChild(f);
-    }
+    layer.innerHTML = `<div class="feather-burst__veil" style="opacity:${veilOpacity}"></div>`;
     document.body.appendChild(layer);
     return layer;
   }
+  const featherTransform = (s) => `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px) rotate(${s.r.toFixed(1)}deg) scale(${s.k.toFixed(2)})`;
 
-  /* PLUME AU VENT (façon plume de Forrest Gump) : chaque plume flotte selon
-     sa propre trajectoire, tirée au hasard :
-       - elle avance avec le vent, par rafales et accalmies ;
-       - elle monte et redescend doucement (deux ondulations superposées) ;
-       - elle se balance comme une feuille qui tombe (un pendule) : à chaque
-         bout du balancement elle se soulève un peu et s'incline ;
-       - parfois, elle fait une petite boucle.
-     On calcule ~36 positions, puis la Web Animations API les relie en douceur.
-     L'inclinaison suit la direction de la course (calculée avec Math.atan2). */
-  function floatKeyframes() {
+  async function feathersBurstOut(ox, oy) {
     const W = innerWidth, H = innerHeight;
-    const xStart = -0.15 * W - 80, xEnd = 1.15 * W + 80;
-    const cy0 = rand(0.12, 0.88) * H;                 // hauteur de départ
-    const drift = rand(-0.18, 0.22) * H;              // monte ou descend au fil du trajet
-    const a1 = rand(20, 70), f1 = rand(0.6, 1.4), p1 = rand(0, 6.28);   // grande ondulation
-    const a2 = rand(6, 22), f2 = rand(2, 4), p2 = rand(0, 6.28);        // petite ondulation
-    const sway = rand(18, 55), fs = rand(1.5, 3.2), ps = rand(0, 6.28); // balancement (pendule)
-    const gust = rand(0.15, 0.35);                    // force des rafales (vitesse irrégulière)
-    const loopAt = Math.random() < 0.4 ? rand(0.25, 0.7) : -1;          // boucle éventuelle
-    const loopR = rand(25, 60), loopSens = Math.random() < 0.5 ? 1 : -1;
-    const N = 36, pts = [];
-    for (let k = 0; k < N; k++) {
-      const t = k / (N - 1);
-      // avancée irrégulière : la vitesse varie (rafale / accalmie) sans jamais reculer
-      const u = t + gust * Math.sin(Math.PI * 2 * t) / (Math.PI * 2);
-      let x = xStart + (xEnd - xStart) * u;
-      let y = cy0 + drift * t + a1 * Math.sin(Math.PI * 2 * f1 * t + p1) + a2 * Math.sin(Math.PI * 2 * f2 * t + p2);
-      const swing = Math.sin(Math.PI * 2 * fs * t + ps);           // -1 … 1
-      x += sway * swing;
-      y -= sway * 0.35 * swing * swing;                             // se soulève aux extrémités
-      if (loopAt > 0 && t > loopAt && t < loopAt + 0.14) {          // petite boucle douce
-        const v = (t - loopAt) / 0.14;
-        x += loopR * Math.sin(Math.PI * 2 * v) * loopSens;
-        y -= loopR * (1 - Math.cos(Math.PI * 2 * v)) * 0.8;
-      }
-      pts.push([x, y, swing]);
+    const cx = (ox / 100) * W, cy = (oy / 100) * H;
+    const layer = buildBurst(0);
+    const count = W < 700 ? 22 : 36;
+    const finals = [];
+    const anims = [];
+    for (let i = 0; i < count; i++) {
+      const f = window.makeFeather();
+      f.style.setProperty("--sw", `${Math.round(rand(900, 1700))}ms`);
+      layer.appendChild(f);
+      // direction et distance au hasard ; la "profondeur" k donne la taille finale
+      const angle = rand(0, Math.PI * 2);
+      const dist = rand(0.15, 0.75) * Math.hypot(W, H) * 0.6;
+      const k = Math.random() < 0.25 ? rand(1.8, 3.2) : rand(0.45, 1.4);   // ¼ au premier plan
+      const start = { x: cx - 40, y: cy - 12, r: rand(-180, 180), k: 0.08 };
+      const end = { x: cx - 40 + Math.cos(angle) * dist, y: cy - 12 + Math.sin(angle) * dist * 0.8,
+                    r: start.r + rand(-160, 160), k };
+      finals.push(end);
+      anims.push(play(f, [
+        { transform: featherTransform(start), opacity: 0 },
+        { opacity: 1, offset: 0.12 },
+        { transform: featherTransform(end), opacity: 1 },
+      ], { duration: rand(800, 1150), delay: rand(0, 160), easing: "cubic-bezier(.12, .75, .3, 1)", fill: "both" }));
     }
-    return pts.map(([x, y, swing], k) => {
-      const [nx, ny] = pts[Math.min(k + 1, N - 1)];
-      const [px, py] = pts[Math.max(k - 1, 0)];
-      const heading = (Math.atan2(ny - py, nx - px) * 180) / Math.PI;   // direction de la course
-      const tilt = heading * 0.5 + swing * 28;                           // incliné par le balancement
-      return { transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)` };
-    });
-  }
-
-  /* Lance le voile (CSS) et le vol des plumes (JS) ; attend la fin */
-  async function blow(layer) {
-    layer.classList.add("is-blowing");
-    const flights = [...layer.querySelectorAll(".feather")].map((f) =>
-      play(f, floatKeyframes(), {
-        duration: rand(1900, 2600),
-        delay: rand(0, 420),
-        easing: "cubic-bezier(.3, 0, .7, 1)",         // le vent se lève puis retombe, en douceur
-        fill: "both",
-      })
-    );
-    await done([...flights, ...finiteAnimsOf(layer.querySelector(".wind-wipe__veil"))]);
-  }
-
-  async function windCover() {
-    const layer = buildWind("in");
     await settle(2);
-    await blow(layer);
+    const veil = play(layer.querySelector(".feather-burst__veil"), [{ opacity: 0 }, { opacity: 1 }],
+      { duration: 750, delay: 280, easing: "ease-in-out", fill: "forwards" });
+    try { sessionStorage.setItem(FEATHER_KEY, JSON.stringify(finals)); } catch (e) { /* rien */ }
+    await done([...anims, veil]);
   }
 
-  async function windReveal() {
+  /* Le comportement d'une plume après l'envol (images clés à partir de son état) */
+  function settleKeyframes(s, behavior) {
+    const sway = rand(20, 60) * (Math.random() < 0.5 ? -1 : 1);
+    const p = (dx, dy, dr, dk, o, offset) => ({ transform: featherTransform({ x: s.x + dx, y: s.y + dy, r: s.r + dr, k: s.k * dk }), opacity: o, ...(offset !== undefined && { offset }) });
+    switch (behavior) {
+      case "fall": {                          // tombe lentement en se balançant
+        const drop = rand(140, 320);
+        return [p(0, 0, 0, 1, 1), p(sway, drop * 0.4, 25, 1, 1, 0.35), p(-sway * 0.6, drop * 0.75, -15, 0.95, 0.8, 0.7), p(sway * 0.3, drop, 20, 0.9, 0)];
+      }
+      case "hover":                           // reste presque en suspension
+        return [p(0, 0, 0, 1, 1), p(sway * 0.4, -rand(8, 25), rand(-30, 30), 1.03, 1, 0.5), p(sway * 0.2, rand(10, 40), rand(-40, 40), 1, 0)];
+      case "spin":                            // tournoie sur elle-même en dérivant
+        return [p(0, 0, 0, 1, 1), p(sway, rand(40, 90), rand(180, 260) * Math.sign(sway), 0.95, 0.9, 0.55), p(sway * 1.6, rand(110, 200), rand(360, 520) * Math.sign(sway), 0.85, 0)];
+      default:                                // s'éloigne (rapetisse) en remontant un peu
+        return [p(0, 0, 0, 1, 1), p(sway * 0.3, -rand(10, 40), rand(-40, 40), 0.6, 0.8, 0.5), p(sway * 0.5, -rand(30, 70), rand(-60, 60), 0.3, 0)];
+    }
+  }
+
+  async function feathersSettleIn() {
     const root = document.documentElement;
-    const layer = buildWind("out");
+    let states = [];
+    try { states = JSON.parse(sessionStorage.getItem(FEATHER_KEY)) || []; sessionStorage.removeItem(FEATHER_KEY); } catch (e) { /* rien */ }
+    const layer = buildBurst(1);
+    const feathers = states.map((s) => {
+      const f = window.makeFeather();
+      f.style.setProperty("--sw", `${Math.round(rand(900, 1700))}ms`);
+      f.style.transform = featherTransform(s);        // exactement là où elle était sur la page d'avant
+      layer.appendChild(f);
+      return [f, s];
+    });
     root.classList.remove("arriving", "heal");
     await settle(3);
     announceReveal(false);
-    await blow(layer);
+    // Fondu de la nouvelle page (le voile s'efface) pendant que les plumes retombent
+    const veil = play(layer.querySelector(".feather-burst__veil"), [{ opacity: 1 }, { opacity: 0 }],
+      { duration: 1100, delay: 150, easing: "ease-in-out", fill: "forwards" });
+    const anims = feathers.map(([f, s]) =>
+      play(f, settleKeyframes(s, BEHAVIORS[Math.floor(Math.random() * BEHAVIORS.length)]),
+        { duration: rand(1600, 2700), delay: rand(0, 300), easing: "cubic-bezier(.35, 0, .45, 1)", fill: "forwards" })
+    );
+    await done([...anims, veil]);
     layer.remove();
   }
 
@@ -614,7 +642,7 @@
     }
 
     busy = true;
-    if (hqMode()) await windReveal();
+    if (hqMode()) await feathersSettleIn();
     else if (data.mode === "heal" && isHome(location)) await rebuildHome();
     else await revealFromVoid(data);
     busy = false;
@@ -652,8 +680,8 @@
      l'a quittée… éclats compris ! On nettoie. Doc : https://web.dev/articles/bfcache */
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {
-      document.querySelectorAll(".shatter, .heal-layer, .wind-wipe").forEach((el) => el.remove());
-      document.documentElement.classList.remove("arriving", "heal", "impact");
+      document.querySelectorAll(".shatter, .heal-layer, .wind-wipe, .feather-burst").forEach((el) => el.remove());
+      document.documentElement.classList.remove("arriving", "heal", "impact", "is-transitioning");
       document.body.getAnimations().forEach((a) => a.cancel());   // annule un fondu resté figé
       busy = false;
     }

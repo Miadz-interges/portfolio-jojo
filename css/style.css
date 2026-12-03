@@ -2667,3 +2667,9 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 }
 .feather-burst .feather__body { animation: feather-roll var(--sw, 1.2s) ease-in-out infinite alternate; }
 [data-style="haikyuu"].arriving body::after { background: #0c0c0e; }
+
+/* Plumes lointaines : calque DERRIÈRE le contenu de la page (z-index: -1) */
+.feather-burst-back { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.feather-burst-back .feather { position: absolute; top: 0; left: 0; width: 90px; translate: none; will-change: transform, opacity; }
+.feather-burst-back .feather__body { animation: feather-roll var(--sw, 1.2s) ease-in-out infinite alternate; }
+.feather-burst-back .feather__vane { fill: #1d1a1f; }       /* un peu plus clair = plus loin (perspective aérienne) */

@@ -524,14 +524,29 @@
   const FEATHER_KEY = "morioh-feathers";
   const BEHAVIORS = ["fall", "fall", "hover", "spin", "recede"];  // la chute est la plus fréquente
 
+  /* Deux calques : DEVANT la page (plumes proches + voile) et DERRIÈRE le contenu
+     de la page (plumes lointaines). Le calque arrière a z-index: -1 : il passe
+     sous les cases de la page, on ne voit ces plumes qu'entre les cases. */
   function buildBurst(veilOpacity) {
     const layer = document.createElement("div");
     layer.className = "feather-burst";
     layer.setAttribute("aria-hidden", "true");
     layer.innerHTML = `<div class="feather-burst__veil" style="opacity:${veilOpacity}"></div>`;
-    document.body.appendChild(layer);
+    const back = document.createElement("div");
+    back.className = "feather-burst-back";
+    back.setAttribute("aria-hidden", "true");
+    document.body.append(back, layer);
+    layer.back = back;
     return layer;
   }
+  /* Trois profondeurs, comme dans la scène de l'anime */
+  const DEPTHS = {
+    near: { kMid: [1.2, 1.8], kEnd: [2.4, 3.8], dist: [0.7, 1.1], opacity: 1 },      // fonce vers la caméra
+    mid:  { kMid: [0.7, 1.1], kEnd: [0.8, 1.3], dist: [0.3, 0.7], opacity: 1 },
+    far:  { kMid: [0.5, 0.7], kEnd: [0.28, 0.45], dist: [0.15, 0.45], opacity: 0.6 }, // s'éloigne, passe derrière
+  };
+  const pickDepth = () => { const r = Math.random(); return r < 0.25 ? "near" : r < 0.65 ? "mid" : "far"; };
+
   const featherTransform = (s) => `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px) rotate(${s.r.toFixed(1)}deg) scale(${s.k.toFixed(2)})`;
 
   async function feathersBurstOut(ox, oy) {
@@ -544,20 +559,24 @@
     for (let i = 0; i < count; i++) {
       const f = window.makeFeather();
       f.style.setProperty("--sw", `${Math.round(rand(900, 1700))}ms`);
-      layer.appendChild(f);
-      // direction et distance au hasard ; la "profondeur" k donne la taille finale
+      const depth = pickDepth(), D = DEPTHS[depth];
+      (depth === "far" ? layer.back : layer).appendChild(f);   // les lointaines passent DERRIÈRE la page
+      // Direction au hasard. La taille (k) traduit la profondeur : elle grossit
+      // vers la caméra (proches) ou grossit un peu puis rapetisse (lointaines).
       const angle = rand(0, Math.PI * 2);
-      const dist = rand(0.15, 0.75) * Math.hypot(W, H) * 0.6;
-      const k = Math.random() < 0.25 ? rand(1.8, 3.2) : rand(0.45, 1.4);   // ¼ au premier plan
-      const start = { x: cx - 40, y: cy - 12, r: rand(-180, 180), k: 0.08 };
-      const end = { x: cx - 40 + Math.cos(angle) * dist, y: cy - 12 + Math.sin(angle) * dist * 0.8,
-                    r: start.r + rand(-160, 160), k };
-      finals.push(end);
+      const dist = rand(...D.dist) * Math.hypot(W, H) * 0.6;
+      const r0 = rand(-180, 180);
+      const at = (u, k, dr) => ({ x: cx - 40 + Math.cos(angle) * dist * u, y: cy - 12 + Math.sin(angle) * dist * u * 0.8, r: r0 + dr, k });
+      const start = at(0, 0.08, 0);
+      const mid = at(0.55, rand(...D.kMid), rand(-80, 80));
+      const end = at(1, rand(...D.kEnd), rand(-160, 160));
+      finals.push({ ...end, depth });
       anims.push(play(f, [
         { transform: featherTransform(start), opacity: 0 },
-        { opacity: 1, offset: 0.12 },
-        { transform: featherTransform(end), opacity: 1 },
-      ], { duration: rand(800, 1150), delay: rand(0, 160), easing: "cubic-bezier(.12, .75, .3, 1)", fill: "both" }));
+        { transform: featherTransform(mid), opacity: D.opacity, offset: 0.45 },
+        { transform: featherTransform(end), opacity: D.opacity },
+      ], { duration: rand(800, 1150) * (depth === "near" ? 0.85 : depth === "far" ? 1.15 : 1),   // parallaxe
+           delay: rand(0, 160), easing: "cubic-bezier(.12, .75, .3, 1)", fill: "both" }));
     }
     await settle(2);
     const veil = play(layer.querySelector(".feather-burst__veil"), [{ opacity: 0 }, { opacity: 1 }],
@@ -569,7 +588,8 @@
   /* Le comportement d'une plume après l'envol (images clés à partir de son état) */
   function settleKeyframes(s, behavior) {
     const sway = rand(20, 60) * (Math.random() < 0.5 ? -1 : 1);
-    const p = (dx, dy, dr, dk, o, offset) => ({ transform: featherTransform({ x: s.x + dx, y: s.y + dy, r: s.r + dr, k: s.k * dk }), opacity: o, ...(offset !== undefined && { offset }) });
+    const base = DEPTHS[s.depth || "mid"].opacity;      // les plumes lointaines restent plus pâles
+    const p = (dx, dy, dr, dk, o, offset) => ({ transform: featherTransform({ x: s.x + dx, y: s.y + dy, r: s.r + dr, k: s.k * dk }), opacity: o * base, ...(offset !== undefined && { offset }) });
     switch (behavior) {
       case "fall": {                          // tombe lentement en se balançant
         const drop = rand(140, 320);
@@ -593,7 +613,8 @@
       const f = window.makeFeather();
       f.style.setProperty("--sw", `${Math.round(rand(900, 1700))}ms`);
       f.style.transform = featherTransform(s);        // exactement là où elle était sur la page d'avant
-      layer.appendChild(f);
+      f.style.opacity = String(DEPTHS[s.depth || "mid"].opacity);
+      (s.depth === "far" ? layer.back : layer).appendChild(f);   // même profondeur qu'avant
       return [f, s];
     });
     root.classList.remove("arriving", "heal");
@@ -605,7 +626,10 @@
     const veil = layer.querySelector(".feather-burst__veil").animate([{ opacity: 1 }, { opacity: 0 }],
       { duration: 500, easing: "ease-in-out", fill: "forwards" });
     const anims = feathers.map(([f, s]) =>
-      f.animate(settleKeyframes(s, BEHAVIORS[Math.floor(Math.random() * BEHAVIORS.length)]),
+      f.animate(settleKeyframes(s,
+        s.depth === "far" ? (Math.random() < 0.6 ? "recede" : "hover")      // au loin : s'éloigne ou flotte
+        : s.depth === "near" ? (Math.random() < 0.7 ? "fall" : "spin")      // proche : tombe vite hors du cadre
+        : BEHAVIORS[Math.floor(Math.random() * BEHAVIORS.length)]),
         { duration: rand(560, 760), delay: rand(0, 80), easing: "cubic-bezier(.3, 0, .5, 1)", fill: "forwards" })
     );
     await veil.finished;
@@ -613,7 +637,7 @@
     // continuent de tomber par-dessus comme un simple décor.
     layer.style.pointerEvents = "none";
     busy = false;
-    done(anims).then(() => layer.remove());
+    done(anims).then(() => { layer.back.remove(); layer.remove(); });
   }
 
   function sparkle(layer, x, y, delay) {
@@ -686,7 +710,7 @@
      l'a quittée… éclats compris ! On nettoie. Doc : https://web.dev/articles/bfcache */
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {
-      document.querySelectorAll(".shatter, .heal-layer, .wind-wipe, .feather-burst").forEach((el) => el.remove());
+      document.querySelectorAll(".shatter, .heal-layer, .wind-wipe, .feather-burst, .feather-burst-back").forEach((el) => el.remove());
       document.documentElement.classList.remove("arriving", "heal", "impact", "is-transitioning");
       document.body.getAnimations().forEach((a) => a.cancel());   // annule un fondu resté figé
       busy = false;

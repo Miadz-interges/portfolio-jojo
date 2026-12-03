@@ -488,11 +488,7 @@
      Départ : le voile COUVRE la page. Arrivée : il continue et la DÉCOUVRE.
      Mouvement fluide, sans clignotement ni changement brusque de luminosité.
      --------------------------------------------------------------------- */
-  // Plume dessinée en SVG : un vexille (la partie souple) + la tige centrale
-  const FEATHER_SVG = `<svg viewBox="0 0 80 24" aria-hidden="true">
-      <path class="feather__vane" d="M4 13C16 4 40 1 76 6c-6 2-10 5-14 7 4 1 8 3 12 6-26 4-52 2-70-6z"/>
-      <path class="feather__shaft" d="M2 13.5C30 12 54 11 78 9"/>
-    </svg>`;
+  // Les plumes viennent de js/feathers.js (window.makeFeather) : dessin SVG ou tes images.
 
   function buildWind(direction) {
     const layer = document.createElement("div");
@@ -501,15 +497,14 @@
     layer.innerHTML = '<div class="wind-wipe__veil"></div>';
     const count = innerWidth < 700 ? 14 : 24;
     for (let i = 0; i < count; i++) {
-      const f = document.createElement("div");
-      f.className = "feather";
-      f.innerHTML = FEATHER_SVG;
+      const f = window.makeFeather();
       f.style.setProperty("--y", `${rand(2, 94)}%`);
       f.style.setProperty("--s", rand(0.55, 1.4).toFixed(2));
       f.style.setProperty("--d", `${Math.round(rand(0, 420))}ms`);
       f.style.setProperty("--t", `${Math.round(rand(950, 1450))}ms`);
       f.style.setProperty("--lift", `${rand(-70, 40).toFixed(0)}px`);
       f.style.setProperty("--spin", `${rand(120, 420).toFixed(0)}deg`);
+      f.style.setProperty("--sw", `${Math.round(rand(380, 620))}ms`);   // vitesse du tournoiement
       layer.appendChild(f);
     }
     document.body.appendChild(layer);

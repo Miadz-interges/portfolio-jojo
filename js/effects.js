@@ -290,14 +290,14 @@
     air.className = "feather-air";
     air.setAttribute("aria-hidden", "true");
     for (let i = 0; i < 7; i++) {
-      const f = document.createElement("div");
-      f.className = "feather";
-      f.innerHTML = '<svg viewBox="0 0 80 24"><path class="feather__vane" d="M4 13C16 4 40 1 76 6c-6 2-10 5-14 7 4 1 8 3 12 6-26 4-52 2-70-6z"/><path class="feather__shaft" d="M2 13.5C30 12 54 11 78 9"/></svg>';
+      const f = window.makeFeather ? window.makeFeather() : document.createElement("div");
       f.style.setProperty("--y", `${rand(8, 88)}%`);
       f.style.setProperty("--s", rand(0.6, 1.3).toFixed(2));
       const t = rand(18, 30);
       f.style.setProperty("--t", `${t.toFixed(1)}s`);
       f.style.setProperty("--d", `${(-rand(0, t)).toFixed(1)}s`);
+      f.style.setProperty("--sw", `${rand(2.4, 4.2).toFixed(1)}s`);       // balancement lent
+      f.style.setProperty("--sd", `${(-rand(0, 4)).toFixed(1)}s`);
       air.appendChild(f);
     }
     document.body.prepend(air);

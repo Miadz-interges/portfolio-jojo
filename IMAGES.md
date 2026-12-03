@@ -50,7 +50,22 @@ Pour ajouter une image, il suffit donc de **déposer le fichier** et de **rempli
 
 ---
 
-## 4. Liste des projets (slug → fichiers à créer)
+## 4. Plumes de corbeau (univers Haikyū)
+
+Les plumes actuelles sont un **dessin provisoire**. Pour mettre les tiennes (plusieurs modèles possibles) :
+1. dépose les fichiers dans `img/plumes/` ;
+2. liste-les dans `js/feathers.js`, dans le tableau `FEATHER_IMAGES`. Elles seront utilisées à tour de rôle.
+
+| Caractéristique | Valeur |
+|---|---|
+| **Format** | **PNG ou WebP transparent** (ou SVG) |
+| **Dimensions** | **400 × 120 px** environ (plume allongée, ratio ~10:3) |
+| **Orientation** | plume **horizontale**, **pointe vers la droite**, tige au centre (elle tourne autour de son centre) |
+| **Couleur** | noir / gris très foncé avec un **liseré ou reflet clair** sur le bord, pour rester visible sur le fond sombre (un halo orange est ajouté automatiquement) |
+| **Variété** | 3 à 5 modèles différents (longue, courbée, abîmée, petite…) pour un rendu naturel |
+| **Poids** | moins de 20 Ko chacune |
+
+## 5. Liste des projets (slug → fichiers à créer)
 
 | Projet | Slug | Idée d'image |
 |---|---|---|
@@ -79,6 +94,6 @@ Pour ajouter une image, il suffit donc de **déposer le fichier** et de **rempli
 (noms de clients, codes articles, chiffres, adresses de serveurs). Préfère un **schéma**, une
 **maquette avec des données fictives**, ou un visuel générique, et vérifie avec ton entreprise.
 
-## 5. Outils utiles
+## 6. Outils utiles
 - Convertir en WebP et compresser : https://squoosh.app
 - Optimiser un SVG : https://jakearchibald.github.io/svgomg/

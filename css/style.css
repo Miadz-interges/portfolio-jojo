@@ -2543,3 +2543,71 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 [data-style="haikyuu"] .project__cover.has-img { height: 140px; }
 [data-style="haikyuu"] .project:nth-child(6n+1) .project__cover.has-img { height: 220px; }
 .story b { font-size: clamp(1.05rem, 1.55vw, 1.5rem); overflow-wrap: anywhere; }
+
+/* --- Plumes : mouvement FLUIDE en deux couches ---------------------------------
+   .feather        → le vent la déplace (gauche → droite), avec des rafales :
+                     chaque étape a sa propre courbe d'accélération, donc la
+                     vitesse varie (accélère, ralentit) au lieu d'être constante.
+   .feather__body  → la plume se balance et tournoie d'elle-même (aller-retour
+                     ease-in-out), avec un rythme différent pour chaque plume.
+   Les deux mouvements se combinent → trajectoire naturelle, jamais mécanique. */
+.feather__body > svg,
+.feather__body > img { display: block; width: 100%; height: auto; overflow: visible; }
+.feather__body > svg,
+.feather__body > img { filter: drop-shadow(0 0 3px rgba(255, 122, 26, .7)) drop-shadow(0 2px 6px rgba(0, 0, 0, .6)); }
+.feather svg { filter: none; }                       /* (le halo est sur .feather__body > svg) */
+.feather__body > svg { filter: drop-shadow(0 0 3px rgba(255, 122, 26, .7)) drop-shadow(0 2px 6px rgba(0, 0, 0, .6)); }
+
+/* Plumes de fond : dérive avec rafales + balancement */
+.feather-air .feather {
+  animation: feather-drift-smooth var(--t) linear var(--d) infinite;   /* courbes définies dans les étapes */
+}
+.feather-air .feather__body { animation: feather-sway var(--sw, 3s) ease-in-out var(--sd, 0s) infinite alternate; }
+@keyframes feather-drift-smooth {
+  0%   { translate: -12vw 0;       animation-timing-function: cubic-bezier(.45, 0, .2, 1); }   /* rafale */
+  28%  { translate: 24vw 36px;     animation-timing-function: cubic-bezier(.6, 0, .4, 1); }    /* accalmie */
+  46%  { translate: 38vw 10px;     animation-timing-function: cubic-bezier(.4, 0, .15, 1); }   /* rafale */
+  74%  { translate: 80vw 46px;     animation-timing-function: cubic-bezier(.55, 0, .45, 1); }  /* accalmie */
+  100% { translate: 112vw 18px; }
+}
+@keyframes feather-sway {
+  0%   { rotate: -28deg; translate: 0 -12px; }
+  50%  { rotate: 8deg;   translate: 6px 4px; }
+  100% { rotate: 38deg;  translate: 0 14px; }
+}
+
+/* Plumes du coup de vent : trajectoire avec rafale + tournoiement fluide */
+.wind-wipe.is-blowing .feather {
+  animation: feather-blow-smooth var(--t) linear var(--d) forwards;
+}
+.wind-wipe .feather__body { animation: feather-tumble var(--sw, 500ms) ease-in-out infinite alternate; }
+@keyframes feather-blow-smooth {
+  0%   { translate: -20vw 0;                          animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  40%  { translate: 34vw calc(var(--lift) * .6);      animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  65%  { translate: 62vw var(--lift);                 animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  100% { translate: 122vw calc(var(--lift) * .3); }
+}
+@keyframes feather-tumble {
+  from { rotate: -55deg; scale: 1 .85; }
+  to   { rotate: 65deg;  scale: 1 1; }
+}
+
+/* --- Citation dans un encadré de narration --- */
+.narration--quote { display: grid; gap: 6px; max-width: 52ch; margin-inline: 0; }
+.narration--quote p { margin: 0; }
+.narration--quote p[lang="ja"] { font: 900 1rem / 1.5 var(--font-jp); color: #b8470a; }
+.narration--quote cite { font-style: normal; font-size: .78rem; font-weight: 500; color: #5b5550; }
+
+/* --- Bande des chapitres : pleine largeur, noms de ville jamais coupés --- */
+.cut-passion { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.story__intro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 2fr); gap: 8px 32px; align-items: end; }
+.story__intro .story__kicker,
+.story__intro .cut-passion__title { grid-column: 1; }
+.story__intro .story__lead { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.story__intro .story__more { grid-column: 2; }
+.story b { white-space: nowrap; overflow-wrap: normal; font-size: clamp(1.15rem, 1.7vw, 1.6rem); }
+@media (max-width: 900px) {
+  .story__intro { grid-template-columns: minmax(0, 1fr); }
+  .story__intro .story__lead, .story__intro .story__more { grid-column: 1; grid-row: auto; }
+  .story { grid-template-columns: repeat(5, minmax(180px, 1fr)); }
+}

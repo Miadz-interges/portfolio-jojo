@@ -512,9 +512,10 @@
 
   /* -----------------------------------------------------------------------
      ENVOL DE PLUMES (inspiré de la scène du corbeau dans l'anime)
-       1. DÉPART : les plumes JAILLISSENT du point du clic vers la caméra.
-          Profondeur : certaines finissent énormes (premier plan), d'autres
-          petites (au loin). Un voile sombre se fond pendant ce temps.
+       1. DÉPART : les plumes arrivent de tout autour et CONVERGENT vers le
+          point du clic (aspirées par le vent). Profondeur : certaines arrivent
+          énormes (premier plan), d'autres petites (au loin). Un voile sombre
+          se fond pendant ce temps.
        2. Leurs positions finales sont gardées dans sessionStorage…
        3. ARRIVÉE : …les plumes reprennent EXACTEMENT là où elles étaient,
           puis chacune a son propre comportement (chute lente, suspension,
@@ -561,19 +562,22 @@
       f.style.setProperty("--sw", `${Math.round(rand(900, 1700))}ms`);
       const depth = pickDepth(), D = DEPTHS[depth];
       (depth === "far" ? layer.back : layer).appendChild(f);   // les lointaines passent DERRIÈRE la page
-      // Direction au hasard. La taille (k) traduit la profondeur : elle grossit
-      // vers la caméra (proches) ou grossit un peu puis rapetisse (lointaines).
+      // EFFET INVERSÉ : chaque plume arrive de loin (bord de l'écran, ou devant
+      // la caméra pour les proches) et CONVERGE vers le clic, sans l'atteindre
+      // tout à fait (u final entre 0,18 et 0,4 : elles s'arrêtent autour).
+      // La taille (k) traduit la profondeur : les proches arrivent énormes et
+      // rapetissent, les lointaines arrivent minuscules et grossissent un peu.
       const angle = rand(0, Math.PI * 2);
       const dist = rand(...D.dist) * Math.hypot(W, H) * 0.6;
       const r0 = rand(-180, 180);
       const at = (u, k, dr) => ({ x: cx - 40 + Math.cos(angle) * dist * u, y: cy - 12 + Math.sin(angle) * dist * u * 0.8, r: r0 + dr, k });
-      const start = at(0, 0.08, 0);
+      const start = at(1, rand(...D.kEnd), 0);                         // loin du clic
       const mid = at(0.55, rand(...D.kMid), rand(-80, 80));
-      const end = at(1, rand(...D.kEnd), rand(-160, 160));
+      const end = at(rand(0.18, 0.4), rand(...D.kMid) * 0.9, rand(-160, 160));   // tout près du clic
       finals.push({ ...end, depth });
       anims.push(play(f, [
         { transform: featherTransform(start), opacity: 0 },
-        { transform: featherTransform(mid), opacity: D.opacity, offset: 0.45 },
+        { transform: featherTransform(mid), opacity: D.opacity, offset: 0.4 },
         { transform: featherTransform(end), opacity: D.opacity },
       ], { duration: rand(800, 1150) * (depth === "near" ? 0.85 : depth === "far" ? 1.15 : 1),   // parallaxe
            delay: rand(0, 160), easing: "cubic-bezier(.12, .75, .3, 1)", fill: "both" }));

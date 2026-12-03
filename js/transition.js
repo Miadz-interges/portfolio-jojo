@@ -495,27 +495,81 @@
     layer.className = `wind-wipe wind-wipe--${direction}`;
     layer.setAttribute("aria-hidden", "true");
     layer.innerHTML = '<div class="wind-wipe__veil"></div>';
-    const count = innerWidth < 700 ? 14 : 24;
+    const count = innerWidth < 700 ? 16 : 28;
     for (let i = 0; i < count; i++) {
       const f = window.makeFeather();
-      f.style.setProperty("--y", `${rand(2, 94)}%`);
       f.style.setProperty("--s", rand(0.55, 1.4).toFixed(2));
-      f.style.setProperty("--d", `${Math.round(rand(0, 420))}ms`);
-      f.style.setProperty("--t", `${Math.round(rand(950, 1450))}ms`);
-      f.style.setProperty("--lift", `${rand(-70, 40).toFixed(0)}px`);
-      f.style.setProperty("--spin", `${rand(120, 420).toFixed(0)}deg`);
-      f.style.setProperty("--sw", `${Math.round(rand(380, 620))}ms`);   // vitesse du tournoiement
+      f.style.setProperty("--sw", `${Math.round(rand(900, 1600))}ms`);  // léger roulis, lent, comme une plume qui plane
       layer.appendChild(f);
     }
     document.body.appendChild(layer);
     return layer;
   }
 
+  /* PLUME AU VENT (façon plume de Forrest Gump) : chaque plume flotte selon
+     sa propre trajectoire, tirée au hasard :
+       - elle avance avec le vent, par rafales et accalmies ;
+       - elle monte et redescend doucement (deux ondulations superposées) ;
+       - elle se balance comme une feuille qui tombe (un pendule) : à chaque
+         bout du balancement elle se soulève un peu et s'incline ;
+       - parfois, elle fait une petite boucle.
+     On calcule ~36 positions, puis la Web Animations API les relie en douceur.
+     L'inclinaison suit la direction de la course (calculée avec Math.atan2). */
+  function floatKeyframes() {
+    const W = innerWidth, H = innerHeight;
+    const xStart = -0.15 * W - 80, xEnd = 1.15 * W + 80;
+    const cy0 = rand(0.12, 0.88) * H;                 // hauteur de départ
+    const drift = rand(-0.18, 0.22) * H;              // monte ou descend au fil du trajet
+    const a1 = rand(20, 70), f1 = rand(0.6, 1.4), p1 = rand(0, 6.28);   // grande ondulation
+    const a2 = rand(6, 22), f2 = rand(2, 4), p2 = rand(0, 6.28);        // petite ondulation
+    const sway = rand(18, 55), fs = rand(1.5, 3.2), ps = rand(0, 6.28); // balancement (pendule)
+    const gust = rand(0.15, 0.35);                    // force des rafales (vitesse irrégulière)
+    const loopAt = Math.random() < 0.4 ? rand(0.25, 0.7) : -1;          // boucle éventuelle
+    const loopR = rand(25, 60), loopSens = Math.random() < 0.5 ? 1 : -1;
+    const N = 36, pts = [];
+    for (let k = 0; k < N; k++) {
+      const t = k / (N - 1);
+      // avancée irrégulière : la vitesse varie (rafale / accalmie) sans jamais reculer
+      const u = t + gust * Math.sin(Math.PI * 2 * t) / (Math.PI * 2);
+      let x = xStart + (xEnd - xStart) * u;
+      let y = cy0 + drift * t + a1 * Math.sin(Math.PI * 2 * f1 * t + p1) + a2 * Math.sin(Math.PI * 2 * f2 * t + p2);
+      const swing = Math.sin(Math.PI * 2 * fs * t + ps);           // -1 … 1
+      x += sway * swing;
+      y -= sway * 0.35 * swing * swing;                             // se soulève aux extrémités
+      if (loopAt > 0 && t > loopAt && t < loopAt + 0.14) {          // petite boucle douce
+        const v = (t - loopAt) / 0.14;
+        x += loopR * Math.sin(Math.PI * 2 * v) * loopSens;
+        y -= loopR * (1 - Math.cos(Math.PI * 2 * v)) * 0.8;
+      }
+      pts.push([x, y, swing]);
+    }
+    return pts.map(([x, y, swing], k) => {
+      const [nx, ny] = pts[Math.min(k + 1, N - 1)];
+      const [px, py] = pts[Math.max(k - 1, 0)];
+      const heading = (Math.atan2(ny - py, nx - px) * 180) / Math.PI;   // direction de la course
+      const tilt = heading * 0.5 + swing * 28;                           // incliné par le balancement
+      return { transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)` };
+    });
+  }
+
+  /* Lance le voile (CSS) et le vol des plumes (JS) ; attend la fin */
+  async function blow(layer) {
+    layer.classList.add("is-blowing");
+    const flights = [...layer.querySelectorAll(".feather")].map((f) =>
+      play(f, floatKeyframes(), {
+        duration: rand(1900, 2600),
+        delay: rand(0, 420),
+        easing: "cubic-bezier(.3, 0, .7, 1)",         // le vent se lève puis retombe, en douceur
+        fill: "both",
+      })
+    );
+    await done([...flights, ...finiteAnimsOf(layer.querySelector(".wind-wipe__veil"))]);
+  }
+
   async function windCover() {
     const layer = buildWind("in");
     await settle(2);
-    layer.classList.add("is-blowing");
-    await done(finiteAnimsOf(layer));
+    await blow(layer);
   }
 
   async function windReveal() {
@@ -524,8 +578,7 @@
     root.classList.remove("arriving", "heal");
     await settle(3);
     announceReveal(false);
-    layer.classList.add("is-blowing");
-    await done(finiteAnimsOf(layer));
+    await blow(layer);
     layer.remove();
   }
 

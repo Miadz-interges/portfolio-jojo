@@ -2611,3 +2611,21 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   .story__intro .story__lead, .story__intro .story__more { grid-column: 1; grid-row: auto; }
   .story { grid-template-columns: repeat(5, minmax(180px, 1fr)); }
 }
+
+/* --- Tourbillon : les plumes du coup de vent sont placées par le JS
+   (transform calculé image par image), plus par l'animation CSS --- */
+.wind-wipe .feather { top: 0; left: 0; translate: none; }
+.wind-wipe.is-blowing .feather { animation: none; }
+
+/* Prologue : phrases courtes, une par ligne, comme une narration de manga */
+.story__lead { display: grid; gap: 4px; }
+.story__lead p { margin: 0; }
+.story__punch { margin: 6px 0 !important; font: 400 1.7rem / 1 var(--font-title); letter-spacing: .04em; color: #ff7a1a; }
+
+/* Plume qui plane : léger roulis lent au lieu d'un tournoiement rapide */
+.wind-wipe .feather__body { animation: feather-roll var(--sw, 1.2s) ease-in-out infinite alternate; }
+@keyframes feather-roll {
+  from { rotate: -14deg; scale: 1 .9; }
+  to   { rotate: 18deg;  scale: 1 1; }
+}
+.cut-passion .story__punch { color: #ff7a1a; }

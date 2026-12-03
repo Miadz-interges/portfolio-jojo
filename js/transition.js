@@ -23,8 +23,8 @@
 
   const STORAGE_KEY = "morioh-break";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Univers Volley : transition des corbeaux (sans flash). Animations réduites : simple fondu.
-  const volleyMode = () => document.documentElement.dataset.style === "volley";
+  // Univers Haikyū : plumes emportées par le vent (sans flash). Animations réduites : simple fondu.
+  const hqMode = () => document.documentElement.dataset.style === "haikyuu";
   const softMode = () => reduceMotion;
 
   let busy = false;        // empêche de lancer 2 transitions en même temps
@@ -95,7 +95,7 @@
     const clone = document.createElement("div");
     clone.className = "page-clone";
     for (const el of document.body.children) {
-      if (el.matches("script, .shatter, .heal-layer, .burst, dialog, .game-splash, .rotate-hint")) continue;
+      if (el.matches("script, .shatter, .heal-layer, .burst, dialog, .game-splash, .rotate-hint, .feather-air")) continue;
       const copy = el.cloneNode(true);
       prune(el, copy);
       clone.appendChild(copy);
@@ -356,8 +356,8 @@
       return;
     }
 
-    if (volleyMode()) {             // univers Volley : la nuée de corbeaux
-      await crowsCover();
+    if (hqMode()) {                 // univers Haikyū : un coup de vent et des plumes noires
+      await windCover();
       location.href = url;
       return;
     }
@@ -482,53 +482,54 @@
   }
 
   /* -----------------------------------------------------------------------
-     7 bis) UNIVERS VOLLEY : LA NUÉE DE CORBEAUX (aucun flash)
-     Un voile noir traverse l'écran de gauche à droite, porté par une nuée de
-     corbeaux. Départ : le voile COUVRE la page. Arrivée : il continue sa course
-     et DÉCOUVRE la nouvelle page. Mouvement fluide, pas de clignotement ni
-     de changement brusque de luminosité : adapté à l'épilepsie photosensible.
+     7 bis) UNIVERS HAIKYŪ : UN COUP DE VENT ET DES PLUMES NOIRES (aucun flash)
+     Un voile noir traverse l'écran de gauche à droite, comme poussé par le
+     vent, avec des plumes de corbeau qui volent devant lui en tournoyant.
+     Départ : le voile COUVRE la page. Arrivée : il continue et la DÉCOUVRE.
+     Mouvement fluide, sans clignotement ni changement brusque de luminosité.
      --------------------------------------------------------------------- */
-  // Corbeau dessiné en SVG (silhouette originale) : corps + aile qui bat
-  const CROW_SVG = `<svg viewBox="0 0 64 40" aria-hidden="true">
-      <path class="crow__body" d="M6 23c6-3 14-5 22-4l10-2 8-6c2-1 5-1 6 1l6 2-5 2c-1 3-3 6-7 8l-8 4c-6 2-14 2-20 0l-8 3 3-5-7-3z"/>
-      <path class="crow__wing" d="M22 21c2-9 9-17 20-20-3 6-6 12-8 19z"/>
+  // Plume dessinée en SVG : un vexille (la partie souple) + la tige centrale
+  const FEATHER_SVG = `<svg viewBox="0 0 80 24" aria-hidden="true">
+      <path class="feather__vane" d="M4 13C16 4 40 1 76 6c-6 2-10 5-14 7 4 1 8 3 12 6-26 4-52 2-70-6z"/>
+      <path class="feather__shaft" d="M2 13.5C30 12 54 11 78 9"/>
     </svg>`;
 
-  function buildCrows(direction) {
+  function buildWind(direction) {
     const layer = document.createElement("div");
-    layer.className = `crow-wipe crow-wipe--${direction}`;
+    layer.className = `wind-wipe wind-wipe--${direction}`;
     layer.setAttribute("aria-hidden", "true");
-    layer.innerHTML = '<div class="crow-wipe__veil"></div>';
-    const count = innerWidth < 700 ? 12 : 20;
+    layer.innerHTML = '<div class="wind-wipe__veil"></div>';
+    const count = innerWidth < 700 ? 14 : 24;
     for (let i = 0; i < count; i++) {
-      const crow = document.createElement("div");
-      crow.className = "crow";
-      crow.innerHTML = CROW_SVG;
-      crow.style.setProperty("--y", `${rand(4, 92)}%`);
-      crow.style.setProperty("--s", rand(0.6, 1.5).toFixed(2));
-      crow.style.setProperty("--d", `${Math.round(rand(0, 380))}ms`);
-      crow.style.setProperty("--t", `${Math.round(rand(850, 1250))}ms`);
-      crow.style.setProperty("--wave", `${rand(-30, 30).toFixed(0)}px`);
-      layer.appendChild(crow);
+      const f = document.createElement("div");
+      f.className = "feather";
+      f.innerHTML = FEATHER_SVG;
+      f.style.setProperty("--y", `${rand(2, 94)}%`);
+      f.style.setProperty("--s", rand(0.55, 1.4).toFixed(2));
+      f.style.setProperty("--d", `${Math.round(rand(0, 420))}ms`);
+      f.style.setProperty("--t", `${Math.round(rand(950, 1450))}ms`);
+      f.style.setProperty("--lift", `${rand(-70, 40).toFixed(0)}px`);
+      f.style.setProperty("--spin", `${rand(120, 420).toFixed(0)}deg`);
+      layer.appendChild(f);
     }
     document.body.appendChild(layer);
     return layer;
   }
 
-  async function crowsCover() {
-    const layer = buildCrows("in");
+  async function windCover() {
+    const layer = buildWind("in");
     await settle(2);
-    layer.classList.add("is-flying");
+    layer.classList.add("is-blowing");
     await done(finiteAnimsOf(layer));
   }
 
-  async function crowsReveal() {
+  async function windReveal() {
     const root = document.documentElement;
-    const layer = buildCrows("out");
+    const layer = buildWind("out");
     root.classList.remove("arriving", "heal");
     await settle(3);
     announceReveal(false);
-    layer.classList.add("is-flying");
+    layer.classList.add("is-blowing");
     await done(finiteAnimsOf(layer));
     layer.remove();
   }
@@ -565,7 +566,7 @@
     }
 
     busy = true;
-    if (volleyMode()) await crowsReveal();
+    if (hqMode()) await windReveal();
     else if (data.mode === "heal" && isHome(location)) await rebuildHome();
     else await revealFromVoid(data);
     busy = false;
@@ -603,7 +604,7 @@
      l'a quittée… éclats compris ! On nettoie. Doc : https://web.dev/articles/bfcache */
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {
-      document.querySelectorAll(".shatter, .heal-layer, .crow-wipe").forEach((el) => el.remove());
+      document.querySelectorAll(".shatter, .heal-layer, .wind-wipe").forEach((el) => el.remove());
       document.documentElement.classList.remove("arriving", "heal", "impact");
       document.body.getAnimations().forEach((a) => a.cancel());   // annule un fondu resté figé
       busy = false;

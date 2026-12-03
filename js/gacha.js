@@ -25,7 +25,7 @@
   if (!banner) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const softMode = () => reduceMotion || document.documentElement.dataset.style === "volley";
+  const softMode = () => reduceMotion || document.documentElement.dataset.style === "haikyuu";
 
   const RATES = [["SSR", 0.15], ["SR", 0.35], ["R", 0.5]];
   const STARS = { SSR: "★★★★★", SR: "★★★★", R: "★★★" };

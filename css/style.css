@@ -732,14 +732,14 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 
 
 /* =========================================================================
-   9. THÈME VOLLEY (noir et orange, sans flash)
+   9. UNIVERS HAIKYŪ (noir et orange, sans flash)
    -------------------------------------------------------------------------
    Activé quand <html data-style="sobre">. On redéfinit d'abord les variables
    (couleurs, polices, bordures), puis on "éteint" les effets JoJo un par un.
    👉 Pour changer les couleurs du thème sobre : modifie les variables ci-dessous.
    👉 Pour changer le thème par défaut : data-style="jojo" ou "sobre" sur <html>.
    ========================================================================= */
-[data-style="volley"] {
+[data-style="haikyuu"] {
   --ink: #1d2330;          /* texte */
   --paper: #ffffff;        /* cartes */
   --pink: #2b59c3;         /* couleur d'accent (boutons, lien actif) */
@@ -754,22 +754,22 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 8px 24px rgba(20, 30, 60, .06);
   --shard-bg: #f4f6fa;     /* écran d'attente pendant le fondu entre pages */
 }
-[data-style="volley"] { --page-bg: #f4f6fa; }
-[data-style="volley"] h1, [data-style="volley"] h2, [data-style="volley"] h3 { font-weight: 700; letter-spacing: -.01em; }
+[data-style="haikyuu"] { --page-bg: #f4f6fa; }
+[data-style="haikyuu"] h1, [data-style="haikyuu"] h2, [data-style="haikyuu"] h3 { font-weight: 700; letter-spacing: -.01em; }
 
 /* Effets décoratifs masqués */
-[data-style="volley"] .go,
-[data-style="volley"] .sfx,
-[data-style="volley"] .stand-modal__cry,
-[data-style="volley"] .tbc,
-[data-style="volley"] .town { display: none; }
-[data-style="volley"] .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 40px; }
+[data-style="haikyuu"] .go,
+[data-style="haikyuu"] .sfx,
+[data-style="haikyuu"] .stand-modal__cry,
+[data-style="haikyuu"] .tbc,
+[data-style="haikyuu"] .town { display: none; }
+[data-style="haikyuu"] .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 40px; }
 
 /* Titres : plus de contour, d'ombre ni d'inclinaison */
-[data-style="volley"] .title-manga,
-[data-style="volley"] .title-section,
-[data-style="volley"] .group-title,
-[data-style="volley"] .town__kanji {
+[data-style="haikyuu"] .title-manga,
+[data-style="haikyuu"] .title-section,
+[data-style="haikyuu"] .group-title,
+[data-style="haikyuu"] .town__kanji {
   -webkit-text-stroke: 0;
   text-shadow: none;
   transform: none;
@@ -777,17 +777,17 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   font-weight: 700;
   letter-spacing: -.02em;
 }
-[data-style="volley"] .title-manga { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; }
-[data-style="volley"] .group-num { display: none; }
-[data-style="volley"] .hero__intro,
-[data-style="volley"] .group-intro { color: var(--purple); }
+[data-style="haikyuu"] .title-manga { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; }
+[data-style="haikyuu"] .group-num { display: none; }
+[data-style="haikyuu"] .hero__intro,
+[data-style="haikyuu"] .group-intro { color: var(--purple); }
 
 /* Formes : plus d'inclinaison, coins arrondis, ombres douces */
-[data-style="volley"] .panel,
-[data-style="volley"] .project,
-[data-style="volley"] .project:hover { transform: none; border-radius: 12px; }
-[data-style="volley"] .project:hover { box-shadow: 0 2px 4px rgba(20, 30, 60, .08), 0 14px 34px rgba(20, 30, 60, .1); }
-[data-style="volley"] .project__cover {
+[data-style="haikyuu"] .panel,
+[data-style="haikyuu"] .project,
+[data-style="haikyuu"] .project:hover { transform: none; border-radius: 12px; }
+[data-style="haikyuu"] .project:hover { box-shadow: 0 2px 4px rgba(20, 30, 60, .08), 0 14px 34px rgba(20, 30, 60, .1); }
+[data-style="haikyuu"] .project__cover {
   height: 72px;
   border-radius: 12px 12px 0 0;
   border-bottom: var(--border);
@@ -796,59 +796,59 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   color: transparent;                    /* on masque les onomatopées */
   -webkit-text-stroke: 0;
 }
-[data-style="volley"] .site-header { background: #fff; border-bottom: var(--border); }
-[data-style="volley"] .logo span { color: var(--pink); }
-[data-style="volley"] .site-nav a,
-[data-style="volley"] .chapters a,
-[data-style="volley"] .btn,
-[data-style="volley"] .project__open,
-[data-style="volley"] .theme-toggle,
-[data-style="volley"] .stand-badge,
-[data-style="volley"] .tags li {
+[data-style="haikyuu"] .site-header { background: #fff; border-bottom: var(--border); }
+[data-style="haikyuu"] .logo span { color: var(--pink); }
+[data-style="haikyuu"] .site-nav a,
+[data-style="haikyuu"] .chapters a,
+[data-style="haikyuu"] .btn,
+[data-style="haikyuu"] .project__open,
+[data-style="haikyuu"] .theme-toggle,
+[data-style="haikyuu"] .stand-badge,
+[data-style="haikyuu"] .tags li {
   transform: none;
   border-radius: 8px;
   box-shadow: none;
   font-family: var(--font-body);
   letter-spacing: 0;
 }
-[data-style="volley"] .site-nav a { font-size: 1rem; font-weight: 500; border: 1px solid transparent; background: transparent; }
-[data-style="volley"] .site-nav a:hover { background: var(--yellow); }
-[data-style="volley"] .site-nav a[aria-current="page"] { background: var(--pink); color: #fff; }
-[data-style="volley"] .btn { font-size: 1rem; font-weight: 700; border: 1px solid var(--pink); }
-[data-style="volley"] .btn--alt { background: #fff; color: var(--pink); }
-[data-style="volley"] .btn:hover { transform: none; box-shadow: none; filter: brightness(1.08); }
-[data-style="volley"] .project__open { font-size: .95rem; font-weight: 700; background: #fff; border: 1px solid #c8d0de; color: var(--pink); }
-[data-style="volley"] .theme-toggle { border: 1px solid #c8d0de; background: #fff; color: var(--ink); }
-[data-style="volley"] .stand-badge { background: var(--yellow); color: var(--purple); font-weight: 500; }
-[data-style="volley"] .tags li { border: 0; background: var(--yellow); font-weight: 500; }
-[data-style="volley"] .chapters a { background: #fff; color: var(--ink); border: 1px solid #c8d0de; font-size: .95rem; }
-[data-style="volley"] .ticker { background: #fff; color: var(--purple); border-block: 1px solid #d9dee8; font-family: var(--font-body); font-size: 1rem; }
-[data-style="volley"] .ticker__track { animation-duration: 40s; }
-[data-style="volley"] .label,
-[data-style="volley"] .stand-card h2,
-[data-style="volley"] .timeline strong,
-[data-style="volley"] .socials a,
-[data-style="volley"] .form label,
-[data-style="volley"] .project h3,
-[data-style="volley"] .stand-modal__body h4 { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
-[data-style="volley"] .project h3 { font-size: 1.25rem; }
-[data-style="volley"] .timeline li { border-left-width: 3px; border-color: var(--pink); }
-[data-style="volley"] .form input,
-[data-style="volley"] .form textarea { border: 1px solid #c8d0de; box-shadow: none; border-radius: 8px; }
-[data-style="volley"] .stand-chart .value { fill: var(--pink); fill-opacity: .25; stroke: var(--pink); }
-[data-style="volley"] .skills { box-shadow: var(--shadow); }
-[data-style="volley"] .skills__list dd { color: var(--purple); }
-[data-style="volley"] .stand-chart .stat-grade--s { fill: var(--pink); }
-[data-style="volley"] .stand-chart .stat-grade { font-family: var(--font-body); font-weight: 700; fill: var(--pink); stroke: none; font-size: 20px; }
+[data-style="haikyuu"] .site-nav a { font-size: 1rem; font-weight: 500; border: 1px solid transparent; background: transparent; }
+[data-style="haikyuu"] .site-nav a:hover { background: var(--yellow); }
+[data-style="haikyuu"] .site-nav a[aria-current="page"] { background: var(--pink); color: #fff; }
+[data-style="haikyuu"] .btn { font-size: 1rem; font-weight: 700; border: 1px solid var(--pink); }
+[data-style="haikyuu"] .btn--alt { background: #fff; color: var(--pink); }
+[data-style="haikyuu"] .btn:hover { transform: none; box-shadow: none; filter: brightness(1.08); }
+[data-style="haikyuu"] .project__open { font-size: .95rem; font-weight: 700; background: #fff; border: 1px solid #c8d0de; color: var(--pink); }
+[data-style="haikyuu"] .theme-toggle { border: 1px solid #c8d0de; background: #fff; color: var(--ink); }
+[data-style="haikyuu"] .stand-badge { background: var(--yellow); color: var(--purple); font-weight: 500; }
+[data-style="haikyuu"] .tags li { border: 0; background: var(--yellow); font-weight: 500; }
+[data-style="haikyuu"] .chapters a { background: #fff; color: var(--ink); border: 1px solid #c8d0de; font-size: .95rem; }
+[data-style="haikyuu"] .ticker { background: #fff; color: var(--purple); border-block: 1px solid #d9dee8; font-family: var(--font-body); font-size: 1rem; }
+[data-style="haikyuu"] .ticker__track { animation-duration: 40s; }
+[data-style="haikyuu"] .label,
+[data-style="haikyuu"] .stand-card h2,
+[data-style="haikyuu"] .timeline strong,
+[data-style="haikyuu"] .socials a,
+[data-style="haikyuu"] .form label,
+[data-style="haikyuu"] .project h3,
+[data-style="haikyuu"] .stand-modal__body h4 { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
+[data-style="haikyuu"] .project h3 { font-size: 1.25rem; }
+[data-style="haikyuu"] .timeline li { border-left-width: 3px; border-color: var(--pink); }
+[data-style="haikyuu"] .form input,
+[data-style="haikyuu"] .form textarea { border: 1px solid #c8d0de; box-shadow: none; border-radius: 8px; }
+[data-style="haikyuu"] .stand-chart .value { fill: var(--pink); fill-opacity: .25; stroke: var(--pink); }
+[data-style="haikyuu"] .skills { box-shadow: var(--shadow); }
+[data-style="haikyuu"] .skills__list dd { color: var(--purple); }
+[data-style="haikyuu"] .stand-chart .stat-grade--s { fill: var(--pink); }
+[data-style="haikyuu"] .stand-chart .stat-grade { font-family: var(--font-body); font-weight: 700; fill: var(--pink); stroke: none; font-size: 20px; }
 
 /* Modale sobre : simple fondu + léger glissement */
-[data-style="volley"] .stand-modal::backdrop { background: rgba(20, 25, 40, .5); }
-[data-style="volley"] .stand-modal__panel { border-radius: 14px; box-shadow: 0 24px 60px rgba(20, 30, 60, .25); }
-[data-style="volley"] .stand-modal[open] .stand-modal__frame { animation: soft-in .25s ease-out both; }
-[data-style="volley"] .stand-modal[open] .stand-modal__panel { animation: none; }
-[data-style="volley"] .stand-modal.is-closing .stand-modal__frame { animation: soft-in .18s ease-in reverse forwards; }
-[data-style="volley"] .stand-modal__cover { height: 56px; border-radius: 14px 14px 0 0; }
-[data-style="volley"] .stand-modal__close { top: 8px; right: 8px; background: #fff; color: var(--ink); border: 1px solid #c8d0de; border-radius: 50%; }
+[data-style="haikyuu"] .stand-modal::backdrop { background: rgba(20, 25, 40, .5); }
+[data-style="haikyuu"] .stand-modal__panel { border-radius: 14px; box-shadow: 0 24px 60px rgba(20, 30, 60, .25); }
+[data-style="haikyuu"] .stand-modal[open] .stand-modal__frame { animation: soft-in .25s ease-out both; }
+[data-style="haikyuu"] .stand-modal[open] .stand-modal__panel { animation: none; }
+[data-style="haikyuu"] .stand-modal.is-closing .stand-modal__frame { animation: soft-in .18s ease-in reverse forwards; }
+[data-style="haikyuu"] .stand-modal__cover { height: 56px; border-radius: 14px 14px 0 0; }
+[data-style="haikyuu"] .stand-modal__close { top: 8px; right: 8px; background: #fff; color: var(--ink); border: 1px solid #c8d0de; border-radius: 50%; }
 @keyframes soft-in { from { opacity: 0; transform: translateY(12px); } }
 
 /* Animations réduites : la modale apparaît sans mouvement */
@@ -978,20 +978,20 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
 
 /* --- g) Version sobre : mêmes idées, en plus discret ----------------------- */
-[data-style="volley"] .reveal,
-[data-style="volley"] .title-manga.reveal,
-[data-style="volley"] .title-section.reveal,
-[data-style="volley"] .panel.reveal { animation-name: reveal-soft; animation-duration: .5s; animation-timing-function: var(--ease-out); }
+[data-style="haikyuu"] .reveal,
+[data-style="haikyuu"] .title-manga.reveal,
+[data-style="haikyuu"] .title-section.reveal,
+[data-style="haikyuu"] .panel.reveal { animation-name: reveal-soft; animation-duration: .5s; animation-timing-function: var(--ease-out); }
 @keyframes reveal-soft { from { opacity: 0; translate: 0 14px; } }
-[data-style="volley"] .project { rotate: 0deg; transform: none; }
-[data-style="volley"] .project:hover { scale: 1.015; }
-[data-style="volley"] .project:hover .project__cover,
-[data-style="volley"] .project:hover .project__cover-text { animation: none; }
+[data-style="haikyuu"] .project { rotate: 0deg; transform: none; }
+[data-style="haikyuu"] .project:hover { scale: 1.015; }
+[data-style="haikyuu"] .project:hover .project__cover,
+[data-style="haikyuu"] .project:hover .project__cover-text { animation: none; }
 @supports (animation-timeline: view()) {
-  [data-style="volley"] .projects .project { animation-name: card-in-soft; }
+  [data-style="haikyuu"] .projects .project { animation-name: card-in-soft; }
   @keyframes card-in-soft { from { opacity: 0; translate: 0 30px; } }
 }
-[data-style="volley"] .stand-chart .stat-grade { animation-name: reveal-soft; }
+[data-style="haikyuu"] .stand-chart .stat-grade { animation-name: reveal-soft; }
 
 /* --- h) Accessibilité : moins d'animations demandées ---------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -1079,14 +1079,14 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 }
 
 /* Thème volley */
-[data-style="volley"] .title-jp { color: var(--purple); text-shadow: none; font-weight: 500; font-family: var(--font-body); }
-[data-style="volley"] .id-card__portrait { rotate: 0deg; border-radius: 12px; box-shadow: none; border: 0; background: var(--violet); }
-[data-style="volley"] .id-card__portrait span { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-family: var(--font-body); font-weight: 700; }
-[data-style="volley"] .id-card__name,
-[data-style="volley"] .contact-card__title { font-family: var(--font-body); font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
-[data-style="volley"] .id-card__stats li { transform: none; border-radius: 10px; background: var(--yellow); color: var(--ink); }
-[data-style="volley"] .id-card__stats strong { font-family: var(--font-body); font-weight: 700; color: var(--pink); font-size: 1.5rem; }
-[data-style="volley"] .town__caption { display: none; }
+[data-style="haikyuu"] .title-jp { color: var(--purple); text-shadow: none; font-weight: 500; font-family: var(--font-body); }
+[data-style="haikyuu"] .id-card__portrait { rotate: 0deg; border-radius: 12px; box-shadow: none; border: 0; background: var(--violet); }
+[data-style="haikyuu"] .id-card__portrait span { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-family: var(--font-body); font-weight: 700; }
+[data-style="haikyuu"] .id-card__name,
+[data-style="haikyuu"] .contact-card__title { font-family: var(--font-body); font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+[data-style="haikyuu"] .id-card__stats li { transform: none; border-radius: 10px; background: var(--yellow); color: var(--ink); }
+[data-style="haikyuu"] .id-card__stats strong { font-family: var(--font-body); font-weight: 700; color: var(--pink); font-size: 1.5rem; }
+[data-style="haikyuu"] .town__caption { display: none; }
 
 
 /* =========================================================================
@@ -1481,41 +1481,41 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 }
 
 /* --- h) Thème volley : on revient à des blocs rectangulaires propres -------- */
-[data-style="volley"] .panel,
-[data-style="volley"] .gacha-btn,
-[data-style="volley"] .group-title,
-[data-style="volley"] .chapters a,
-[data-style="volley"] .site-nav a,
-[data-style="volley"] .hud__chip,
-[data-style="volley"] .theme-toggle,
-[data-style="volley"] .id-card__portrait,
-[data-style="volley"] .id-card__stats li { clip-path: none; }
-[data-style="volley"] .panel { background: var(--paper); border: var(--border); box-shadow: var(--shadow); }
-[data-style="volley"] .panel::before,
-[data-style="volley"] .gacha-btn::before,
-[data-style="volley"] .gacha-btn::after,
-[data-style="volley"] .gacha-btn__new,
-[data-style="volley"] .id-card__rarity,
-[data-style="volley"] .id-card__stars,
-[data-style="volley"] .logo__badge + .logo__txt small { display: none; }
-[data-style="volley"] .manga { gap: 20px; }
-[data-style="volley"] .cut-hero .title-manga { color: var(--ink); }
-[data-style="volley"] .cut-stand { color: var(--ink); }
-[data-style="volley"] .cut-stand__name { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-family: var(--font-body); }
-[data-style="volley"] .cut-stand__stats dt { font-family: var(--font-body); font-weight: 700; color: var(--purple); }
-[data-style="volley"] .gacha-btn { background: #fff; border: 1px solid #d9dee8; border-radius: 12px; box-shadow: var(--shadow); color: var(--ink); }
-[data-style="volley"] .gacha-btn__icon { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-size: 2rem; }
-[data-style="volley"] .gacha-btn__txt strong { font-family: var(--font-body); font-weight: 700; font-size: 1.3rem; }
-[data-style="volley"] .site-header { background: #fff; color: var(--ink); border-bottom: var(--border); }
-[data-style="volley"] .logo { color: var(--ink); }
-[data-style="volley"] .logo__badge { clip-path: none; border-radius: 10px; background: var(--pink); color: #fff; font-family: var(--font-body); font-weight: 700; }
-[data-style="volley"] .site-nav a { background: transparent; color: var(--ink); border-radius: 8px; font-family: var(--font-body); font-weight: 500; font-size: 1rem; letter-spacing: 0; scale: 1; }
-[data-style="volley"] .site-nav a small { display: none; }
-[data-style="volley"] .site-nav a:hover { background: var(--yellow); }
-[data-style="volley"] .site-nav a[aria-current="page"] { background: var(--pink); color: #fff; }
-[data-style="volley"] .hud__chip { background: var(--yellow); color: var(--purple); border-radius: 8px; }
-[data-style="volley"] .group-title { background: transparent; padding: 0; }
-@media (max-width: 700px) { [data-style="volley"] .site-nav { background: #fff; border-top: var(--border); } }
+[data-style="haikyuu"] .panel,
+[data-style="haikyuu"] .gacha-btn,
+[data-style="haikyuu"] .group-title,
+[data-style="haikyuu"] .chapters a,
+[data-style="haikyuu"] .site-nav a,
+[data-style="haikyuu"] .hud__chip,
+[data-style="haikyuu"] .theme-toggle,
+[data-style="haikyuu"] .id-card__portrait,
+[data-style="haikyuu"] .id-card__stats li { clip-path: none; }
+[data-style="haikyuu"] .panel { background: var(--paper); border: var(--border); box-shadow: var(--shadow); }
+[data-style="haikyuu"] .panel::before,
+[data-style="haikyuu"] .gacha-btn::before,
+[data-style="haikyuu"] .gacha-btn::after,
+[data-style="haikyuu"] .gacha-btn__new,
+[data-style="haikyuu"] .id-card__rarity,
+[data-style="haikyuu"] .id-card__stars,
+[data-style="haikyuu"] .logo__badge + .logo__txt small { display: none; }
+[data-style="haikyuu"] .manga { gap: 20px; }
+[data-style="haikyuu"] .cut-hero .title-manga { color: var(--ink); }
+[data-style="haikyuu"] .cut-stand { color: var(--ink); }
+[data-style="haikyuu"] .cut-stand__name { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-family: var(--font-body); }
+[data-style="haikyuu"] .cut-stand__stats dt { font-family: var(--font-body); font-weight: 700; color: var(--purple); }
+[data-style="haikyuu"] .gacha-btn { background: #fff; border: 1px solid #d9dee8; border-radius: 12px; box-shadow: var(--shadow); color: var(--ink); }
+[data-style="haikyuu"] .gacha-btn__icon { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; font-size: 2rem; }
+[data-style="haikyuu"] .gacha-btn__txt strong { font-family: var(--font-body); font-weight: 700; font-size: 1.3rem; }
+[data-style="haikyuu"] .site-header { background: #fff; color: var(--ink); border-bottom: var(--border); }
+[data-style="haikyuu"] .logo { color: var(--ink); }
+[data-style="haikyuu"] .logo__badge { clip-path: none; border-radius: 10px; background: var(--pink); color: #fff; font-family: var(--font-body); font-weight: 700; }
+[data-style="haikyuu"] .site-nav a { background: transparent; color: var(--ink); border-radius: 8px; font-family: var(--font-body); font-weight: 500; font-size: 1rem; letter-spacing: 0; scale: 1; }
+[data-style="haikyuu"] .site-nav a small { display: none; }
+[data-style="haikyuu"] .site-nav a:hover { background: var(--yellow); }
+[data-style="haikyuu"] .site-nav a[aria-current="page"] { background: var(--pink); color: #fff; }
+[data-style="haikyuu"] .hud__chip { background: var(--yellow); color: var(--purple); border-radius: 8px; }
+[data-style="haikyuu"] .group-title { background: transparent; padding: 0; }
+@media (max-width: 700px) { [data-style="haikyuu"] .site-nav { background: #fff; border-top: var(--border); } }
 
 /* --- i) Retouches ----------------------------------------------------------- */
 .logo .logo__txt, .logo .logo__badge { letter-spacing: normal; }
@@ -1541,8 +1541,8 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   .cut-hero .title-manga { font-size: clamp(2rem, 10vw, 2.6rem); }
   .profile > .panel { padding-right: 24px; }
 }
-[data-style="volley"] .hero-stats li { clip-path: none; border-radius: 10px; background: var(--yellow); color: var(--ink); }
-[data-style="volley"] .hero-stats strong { font-family: var(--font-body); font-weight: 700; color: var(--pink); font-size: 1.4rem; }
+[data-style="haikyuu"] .hero-stats li { clip-path: none; border-radius: 10px; background: var(--yellow); color: var(--ink); }
+[data-style="haikyuu"] .hero-stats strong { font-family: var(--font-body); font-weight: 700; color: var(--pink); font-size: 1.4rem; }
 
 
 /* =========================================================================
@@ -1972,13 +1972,13 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 }
 
 /* Thème volley : bannière simple, révélation directe */
-[data-style="volley"] .gacha-banner { color: var(--ink); }
-[data-style="volley"] .gacha-banner__art { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; rotate: 0deg; }
-[data-style="volley"] .gacha-banner__title { -webkit-text-stroke: 0; text-shadow: none; }
-[data-style="volley"] .gacha-banner__tag { color: var(--purple); }
-[data-style="volley"] .gacha-pull { clip-path: none; border-radius: 10px; background: var(--pink); color: #fff; font-family: var(--font-body); font-weight: 700; font-size: 1.2rem; animation: none; }
-[data-style="volley"] .gacha-summon { background: rgba(20, 25, 40, .85); }
-[data-style="volley"] .gs__rays, [data-style="volley"] .gs__beam { display: none; }
+[data-style="haikyuu"] .gacha-banner { color: var(--ink); }
+[data-style="haikyuu"] .gacha-banner__art { color: var(--pink); -webkit-text-stroke: 0; text-shadow: none; rotate: 0deg; }
+[data-style="haikyuu"] .gacha-banner__title { -webkit-text-stroke: 0; text-shadow: none; }
+[data-style="haikyuu"] .gacha-banner__tag { color: var(--purple); }
+[data-style="haikyuu"] .gacha-pull { clip-path: none; border-radius: 10px; background: var(--pink); color: #fff; font-family: var(--font-body); font-weight: 700; font-size: 1.2rem; animation: none; }
+[data-style="haikyuu"] .gacha-summon { background: rgba(20, 25, 40, .85); }
+[data-style="haikyuu"] .gs__rays, [data-style="haikyuu"] .gs__beam { display: none; }
 
 /* --- Onomatopées flottantes de l'invocation --- */
 .gs__sfx { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
@@ -2097,13 +2097,13 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 
 
 /* =========================================================================
-   16. UNIVERS VOLLEY — noir et orange, corbeaux, AUCUN FLASH
-   (activé par <html data-style="volley">, voir le bouton en haut à droite)
+   16. UNIVERS HAIKYŪ — noir et orange, plumes au vent, AUCUN FLASH
+   (activé par <html data-style="haikyuu">, voir le bouton en haut à droite)
    Règles d'accessibilité suivies pour l'épilepsie photosensible (WCAG 2.3.1) :
    pas de flash, pas d'inversion de couleurs, pas de changement brusque de
    luminosité, pas de tremblement d'écran ; seulement des mouvements fluides.
    ========================================================================= */
-[data-style="volley"] {
+[data-style="haikyuu"] {
   --ink: #f3efe8;                 /* texte clair */
   --paper: #17171b;               /* cartes sombres */
   --pink: #ff7a1a;                /* accent orange */
@@ -2115,76 +2115,77 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   --font-title: "Bebas Neue", Impact, sans-serif;
   --border: 1px solid #2c2c31;
   --shadow: 0 10px 30px rgba(0, 0, 0, .45);
-  --crow: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2040%22%3E%3Cpath%20d%3D%22M6%2023c6-3%2014-5%2022-4l10-2%208-6c2-1%205-1%206%201l6%202-5%202c-1%203-3%206-7%208l-8%204c-6%202-14%202-20%200l-8%203%203-5-7-3z%22/%3E%3Cpath%20d%3D%22M22%2021c2-9%209-17%2020-20-3%206-6%2012-8%2019z%22/%3E%3C/svg%3E");
+  --feather: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2080%2024%22%3E%3Cpath%20d%3D%22M4%2013C16%204%2040%201%2076%206c-6%202-10%205-14%207%204%201%208%203%2012%206-26%204-52%202-70-6z%22/%3E%3C/svg%3E");
   --page-bg:
     radial-gradient(ellipse at 50% -10%, rgba(255, 122, 26, .2), transparent 55%),
     repeating-linear-gradient(90deg, transparent 0 159px, rgba(255, 122, 26, .05) 159px 160px),
     #0c0c0e;
 }
 /* Titres en police sportive condensée */
-[data-style="volley"] :is(.title-manga, .title-section, .group-title, .id-card__name, .contact-card__title, .gacha-btn__txt strong, .project h3, .stand-modal__title, .gacha-banner__title, .site-nav a, .hero-stats strong, .id-card__stats strong) {
+[data-style="haikyuu"] :is(.title-manga, .title-section, .group-title, .id-card__name, .contact-card__title, .gacha-btn__txt strong, .project h3, .stand-modal__title, .gacha-banner__title, .site-nav a, .hero-stats strong, .id-card__stats strong) {
   font-family: var(--font-title);
   font-weight: 400;
   letter-spacing: .03em;
 }
-[data-style="volley"] .title-manga { font-size: clamp(3rem, 9vw, 6.2rem); line-height: .9; color: var(--ink); }
-[data-style="volley"] .title-manga::first-line { color: var(--pink); }
-[data-style="volley"] .title-section { font-size: clamp(2.4rem, 6vw, 3.6rem); }
+[data-style="haikyuu"] .title-manga { font-size: clamp(3rem, 9vw, 6.2rem); line-height: .9; color: var(--ink); }
+[data-style="haikyuu"] .title-manga::first-line { color: var(--pink); }
+[data-style="haikyuu"] .title-section { font-size: clamp(2.4rem, 6vw, 3.6rem); }
 
 /* Barre du haut, menu, pied de page */
-[data-style="volley"] .site-header { background: #0c0c0e; color: var(--ink); border-bottom: 2px solid var(--pink); }
-[data-style="volley"] .logo__badge { background: var(--pink); color: #0c0c0e; }
-[data-style="volley"] .site-nav a { color: var(--ink); font-size: 1.15rem; }
-[data-style="volley"] .site-nav a:hover { background: #1f1f24; }
-[data-style="volley"] .site-nav a[aria-current="page"] { background: var(--pink); color: #0c0c0e; }
-[data-style="volley"] .hud__chip { background: #1d1d22; color: var(--pink); }
-[data-style="volley"] .theme-toggle { background: #1d1d22; color: var(--ink); border: 1px solid #3a3a40; }
-[data-style="volley"] .site-footer { background: #0a0a0c; color: var(--purple); border-top: 2px solid var(--pink); }
-@media (max-width: 700px) { [data-style="volley"] .site-nav { background: #0c0c0e; border-top: 2px solid var(--pink); } }
+[data-style="haikyuu"] .site-header { background: #0c0c0e; color: var(--ink); border-bottom: 2px solid var(--pink); }
+[data-style="haikyuu"] .logo__badge { background: var(--pink); color: #0c0c0e; }
+[data-style="haikyuu"] .site-nav a { color: var(--ink); font-size: 1.15rem; }
+[data-style="haikyuu"] .site-nav a:hover { background: #1f1f24; }
+[data-style="haikyuu"] .site-nav a[aria-current="page"] { background: var(--pink); color: #0c0c0e; }
+[data-style="haikyuu"] .hud__chip { background: #1d1d22; color: var(--pink); }
+[data-style="haikyuu"] .theme-toggle { background: #1d1d22; color: var(--ink); border: 1px solid #3a3a40; }
+[data-style="haikyuu"] .site-footer { background: #0a0a0c; color: var(--purple); border-top: 2px solid var(--pink); }
+@media (max-width: 700px) { [data-style="haikyuu"] .site-nav { background: #0c0c0e; border-top: 2px solid var(--pink); } }
 
 /* Boutons et pastilles */
-[data-style="volley"] .btn { color: #0c0c0e; }
-[data-style="volley"] .btn--alt { background: transparent; color: var(--pink); border: 1px solid var(--pink); }
-[data-style="volley"] .project__open,
-[data-style="volley"] .chapters a { background: transparent; color: var(--pink); border: 1px solid #3a3a40; }
-[data-style="volley"] .project__open:hover,
-[data-style="volley"] .chapters a:hover { border-color: var(--pink); }
-[data-style="volley"] .ticker { background: #111114; color: var(--pink); border-block: 1px solid #2c2c31; font-family: var(--font-title); font-size: 1.2rem; letter-spacing: .1em; }
-[data-style="volley"] .hero-stats strong,
-[data-style="volley"] .id-card__stats strong { color: var(--pink); }
+[data-style="haikyuu"] .btn { color: #0c0c0e; }
+[data-style="haikyuu"] .btn--alt { background: transparent; color: var(--pink); border: 1px solid var(--pink); }
+[data-style="haikyuu"] .project__open,
+[data-style="haikyuu"] .chapters a { background: transparent; color: var(--pink); border: 1px solid #3a3a40; }
+[data-style="haikyuu"] .project__open:hover,
+[data-style="haikyuu"] .chapters a:hover { border-color: var(--pink); }
+[data-style="haikyuu"] .ticker { background: #111114; color: var(--pink); border-block: 1px solid #2c2c31; font-family: var(--font-title); font-size: 1.2rem; letter-spacing: .1em; }
+[data-style="haikyuu"] .hero-stats strong,
+[data-style="haikyuu"] .id-card__stats strong { color: var(--pink); }
 
 /* Cartes et vignettes */
-[data-style="volley"] .gacha-btn { background: #17171b; border: 1px solid #2c2c31; color: var(--ink); }
-[data-style="volley"] .gacha-btn:hover { border-color: var(--pink); }
-[data-style="volley"] .gacha-btn__icon { color: var(--pink); }
-[data-style="volley"] .project__cover { background: linear-gradient(100deg, rgba(255, 122, 26, .28), rgba(255, 122, 26, .04) 70%), #1d1d22; }
-[data-style="volley"] .project:hover { border-color: var(--pink); box-shadow: 0 14px 34px rgba(0, 0, 0, .5); }
-[data-style="volley"] .id-card__portrait { background: linear-gradient(160deg, #26262b, #111114); }
-[data-style="volley"] .stand-modal__close { background: #1d1d22; color: var(--ink); border-color: #3a3a40; }
-[data-style="volley"] .stand-modal::backdrop { background: rgba(0, 0, 0, .7); }
-[data-style="volley"] .gacha-summon { background: rgba(8, 8, 10, .94); }
+[data-style="haikyuu"] .gacha-btn { background: #17171b; border: 1px solid #2c2c31; color: var(--ink); }
+[data-style="haikyuu"] .gacha-btn:hover { border-color: var(--pink); }
+[data-style="haikyuu"] .gacha-btn__icon { color: var(--pink); }
+[data-style="haikyuu"] .project__cover { background: linear-gradient(100deg, rgba(255, 122, 26, .28), rgba(255, 122, 26, .04) 70%), #1d1d22; }
+[data-style="haikyuu"] .project:hover { border-color: var(--pink); box-shadow: 0 14px 34px rgba(0, 0, 0, .5); }
+[data-style="haikyuu"] .id-card__portrait { background: linear-gradient(160deg, #26262b, #111114); }
+[data-style="haikyuu"] .stand-modal__close { background: #1d1d22; color: var(--ink); border-color: #3a3a40; }
+[data-style="haikyuu"] .stand-modal::backdrop { background: rgba(0, 0, 0, .7); }
+[data-style="haikyuu"] .gacha-summon { background: rgba(8, 8, 10, .94); }
 
-/* Corbeau en filigrane dans la grande case de l'accueil */
-[data-style="volley"] .cut-hero { overflow: hidden; }
-[data-style="volley"] .cut-hero::after {
+/* Plume en filigrane dans la grande case de l'accueil */
+[data-style="haikyuu"] .cut-hero { overflow: hidden; }
+[data-style="haikyuu"] .cut-hero::after {
   content: "";
   position: absolute;
   right: -30px;
   bottom: -20px;
   width: min(360px, 60%);
-  aspect-ratio: 64 / 40;
+  aspect-ratio: 80 / 24;
+  rotate: -18deg;
   background: rgba(255, 122, 26, .1);
-  -webkit-mask: var(--crow) no-repeat center / contain;
-          mask: var(--crow) no-repeat center / contain;
+  -webkit-mask: var(--feather) no-repeat center / contain;
+          mask: var(--feather) no-repeat center / contain;
   pointer-events: none;
 }
 
 /* Écran d'attente entre deux pages : le même noir que le voile des corbeaux */
-[data-style="volley"].arriving body::after { background: #0c0c0e; }
+[data-style="haikyuu"].arriving body::after { background: #0c0c0e; }
 
-/* --- Transition des corbeaux (voir transition.js) ------------------------ */
-.crow-wipe { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: all; }
-.crow-wipe__veil {
+/* --- Transition « coup de vent » + plumes noires (voir transition.js) ------ */
+.wind-wipe { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: all; }
+.wind-wipe__veil {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -2192,31 +2193,45 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   width: 140%;
   background: linear-gradient(90deg, transparent 0, #0c0c0e 22%, #0c0c0e 100%);   /* bord avant adouci */
 }
-.crow-wipe--in .crow-wipe__veil { translate: -100% 0; }
-.crow-wipe--out .crow-wipe__veil { translate: -22% 0; }               /* commence en couvrant tout l'écran */
-.crow-wipe--in.is-flying .crow-wipe__veil { animation: veil-in .85s cubic-bezier(.55, 0, .3, 1) .15s forwards; }
-.crow-wipe--out.is-flying .crow-wipe__veil { animation: veil-out .85s cubic-bezier(.55, 0, .3, 1) forwards; }
-@keyframes veil-in { to { translate: -22% 0; } }   /* le bord adouci sort de l écran : tout est couvert */
+.wind-wipe--in .wind-wipe__veil { translate: -100% 0; }
+.wind-wipe--out .wind-wipe__veil { translate: -22% 0; }               /* commence en couvrant tout */
+.wind-wipe--in.is-blowing .wind-wipe__veil { animation: veil-in .9s cubic-bezier(.55, 0, .3, 1) .15s forwards; }
+.wind-wipe--out.is-blowing .wind-wipe__veil { animation: veil-out .9s cubic-bezier(.55, 0, .3, 1) forwards; }
+@keyframes veil-in { to { translate: -22% 0; } }   /* le bord adouci sort de l'écran : tout est couvert */
 @keyframes veil-out { from { translate: -22% 0; } to { translate: 100% 0; } }
 
-.crow {
+/* Une plume : elle file avec le vent en tournoyant et en ondulant */
+.feather {
   position: absolute;
   left: 0;
   top: var(--y);
-  width: calc(84px * var(--s));
+  width: calc(70px * var(--s));
   translate: -20vw 0;
   z-index: 2;
 }
-.crow svg { display: block; width: 100%; overflow: visible; }
-.crow svg path { fill: #0b0b0d; stroke: #ff7a1a; stroke-width: 1.3; stroke-linejoin: round; }
-.crow__wing { transform-box: fill-box; transform-origin: 30% 100%; animation: wing-flap .3s ease-in-out infinite alternate; }
-@keyframes wing-flap { to { scale: 1 -.75; } }
-.crow-wipe.is-flying .crow { animation: crow-fly var(--t) cubic-bezier(.4, 0, .6, 1) var(--d) forwards; }
-@keyframes crow-fly {
-  0%   { translate: -20vw 0; }
-  50%  { translate: 50vw var(--wave); }
-  100% { translate: 120vw calc(var(--wave) * -1); }
+.feather svg { display: block; width: 100%; overflow: visible; }
+.feather__vane { fill: #141418; stroke: rgba(255, 255, 255, .28); stroke-width: .8; }
+.feather__shaft { fill: none; stroke: rgba(255, 122, 26, .55); stroke-width: 1; }
+.wind-wipe.is-blowing .feather { animation: feather-blow var(--t) cubic-bezier(.35, 0, .55, 1) var(--d) forwards; }
+@keyframes feather-blow {
+  0%   { translate: -20vw 0; rotate: 0deg; }
+  35%  { translate: 30vw calc(var(--lift) * .6); rotate: calc(var(--spin) * .35); }
+  70%  { translate: 75vw var(--lift); rotate: calc(var(--spin) * .75); }
+  100% { translate: 122vw calc(var(--lift) * .4); rotate: var(--spin); }
 }
+
+/* Quelques plumes qui dérivent lentement en fond (mode Haikyū uniquement) */
+.feather-air { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; display: none; }   /* derrière le contenu */
+[data-style="haikyuu"] .feather-air { display: block; }
+.feather-air .feather { width: calc(46px * var(--s)); opacity: .55; animation: feather-drift var(--t) linear var(--d) infinite; }
+@keyframes feather-drift {
+  0%   { translate: -12vw 0; rotate: -10deg; }
+  25%  { translate: 20vw 30px; rotate: 40deg; }
+  50%  { translate: 50vw -10px; rotate: 100deg; }
+  75%  { translate: 80vw 40px; rotate: 160deg; }
+  100% { translate: 112vw 10px; rotate: 220deg; }
+}
+@media (prefers-reduced-motion: reduce) { .feather-air { display: none !important; } }
 
 /* --- Écran d'avertissement épilepsie (calme : ni rotation, ni clignotement) --- */
 .game-splash--safety { background: #101013; cursor: default; }
@@ -2254,12 +2269,151 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
 @media (max-width: 480px) { .safety__choices { grid-template-columns: minmax(0, 1fr); } }
 
 /* Écran titre mobile en univers Volley : noir et orange, sans rotation */
-[data-style="volley"] .game-splash { background: #0c0c0e; }
-[data-style="volley"] .game-splash__rays { display: none; }
-[data-style="volley"] .game-splash__badge { background: #ff7a1a; }
-[data-style="volley"] .game-splash__name { font-family: "Bebas Neue", Impact, sans-serif; color: #f3efe8; -webkit-text-stroke: 0; text-shadow: none; }
-[data-style="volley"] .game-splash__role { color: #ff7a1a; }
-[data-style="volley"] .game-splash__start { background: #ff7a1a; color: #0c0c0e; animation: none; }
-[data-style="volley"] .game-splash__jp { color: #0c0c0e; }
-[data-style="volley"] .rotate-hint { background: #0c0c0e; }
-[data-style="volley"] .rotate-hint__phone { border-color: #ff7a1a; box-shadow: none; }
+[data-style="haikyuu"] .game-splash { background: #0c0c0e; }
+[data-style="haikyuu"] .game-splash__rays { display: none; }
+[data-style="haikyuu"] .game-splash__badge { background: #ff7a1a; }
+[data-style="haikyuu"] .game-splash__name { font-family: "Bebas Neue", Impact, sans-serif; color: #f3efe8; -webkit-text-stroke: 0; text-shadow: none; }
+[data-style="haikyuu"] .game-splash__role { color: #ff7a1a; }
+[data-style="haikyuu"] .game-splash__start { background: #ff7a1a; color: #0c0c0e; animation: none; }
+[data-style="haikyuu"] .game-splash__jp { color: #0c0c0e; }
+[data-style="haikyuu"] .rotate-hint { background: #0c0c0e; }
+[data-style="haikyuu"] .rotate-hint__phone { border-color: #ff7a1a; box-shadow: none; }
+
+
+/* =========================================================================
+   17. UNIVERS HAIKYŪ — planches de manga sobres, noir et orange
+   -------------------------------------------------------------------------
+   - .only-jojo : visible seulement dans l'univers JoJo
+   - .only-hq   : visible seulement dans l'univers Haikyū
+   Ici, aucune référence à JoJo ni à la musique : un seul kanji (飛, « s'envoler »)
+   et une phrase. Les cases redeviennent des trapèzes (découpage manga), avec
+   un trait fin au lieu du gros trait noir de l'univers JoJo.
+   ========================================================================= */
+[data-style="haikyuu"] .only-jojo { display: none !important; }
+:root:not([data-style="haikyuu"]) .only-hq { display: none !important; }
+[data-style="haikyuu"] .title-jp,
+[data-style="haikyuu"] .group-num { display: none; }
+
+/* --- Cases en trapèze, trait fin gris (orange pour la case principale) --- */
+[data-style="haikyuu"] .panel {
+  --bw: 2px;
+  background: #34343b;                               /* = couleur du trait */
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  clip-path: polygon(
+    var(--a) var(--b),
+    calc(100% - var(--c)) var(--d),
+    calc(100% - var(--e)) calc(100% - var(--f)),
+    var(--g) calc(100% - var(--h))
+  );
+}
+[data-style="haikyuu"] .panel::before { display: block; background: var(--panel-bg, #141417); }
+[data-style="haikyuu"] .cut-hero { background: #ff7a1a; --panel-bg: #141417; }
+[data-style="haikyuu"] .cut-stand { --panel-bg: #141417; color: var(--ink); }
+[data-style="haikyuu"] .manga { gap: 12px; }
+
+/* --- Accueil : planche à 4 cases + menu ----------------------------------- */
+[data-style="haikyuu"] .manga--home {
+  grid-template-areas:
+    "hero town"
+    "hero stand"
+    "passion passion"
+    "menu menu"
+    "tick tick";
+}
+[data-style="haikyuu"] .cut-town {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  --panel-bg:
+    radial-gradient(circle at 50% 45%, rgba(255, 122, 26, .18), transparent 60%),
+    #101013;
+}
+.tobe {                                              /* 飛 : tracé au pinceau */
+  font: 400 clamp(6rem, 14vw, 10rem) / 1 "Yuji Syuku", "Noto Sans JP", serif;
+  color: #ff7a1a;
+  text-shadow: 0 0 40px rgba(255, 122, 26, .35);
+}
+[data-style="haikyuu"] .town__caption { color: var(--purple); letter-spacing: .4em; font-family: var(--font-title); }
+.hq-quote { margin: 0; }
+.hq-quote__jp { margin: 0 0 10px; font: 900 clamp(1.1rem, 2.2vw, 1.45rem) / 1.4 var(--font-jp); color: #ff7a1a; }
+.hq-quote__fr { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink); font-style: italic; }
+[data-style="haikyuu"] .cut-stand { padding-left: 80px; }
+.cut-passion {
+  grid-area: passion;
+  --b: 26px; --f: 0px;                               /* haut en diagonale, parallèle aux cases du dessus */
+  padding: 46px 40px 30px;
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.cut-passion__title { margin: 0; font: 400 clamp(2rem, 4vw, 3rem) / 1 var(--font-title); color: #ff7a1a; letter-spacing: .03em; }
+.cut-passion p { margin: 0; line-height: 1.65; color: #d6d1cb; }
+[data-style="haikyuu"] .cut-town { --f: 26px; }
+[data-style="haikyuu"] .cut-stand { --b: 26px; --f: 0px; }
+[data-style="haikyuu"] .cut-hero { --f: 0px; }
+
+/* Menu : trois cases inclinées et numérotées */
+[data-style="haikyuu"] .gacha-btn {
+  background: #34343b;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: polygon(22px 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+}
+[data-style="haikyuu"] .gacha-btn::before {
+  display: block;
+  background: #141417;
+  clip-path: polygon(24px 2px, calc(100% - 2px) 2px, calc(100% - 24px) calc(100% - 2px), 2px calc(100% - 2px));
+}
+[data-style="haikyuu"] .gacha-btn:hover::before { background: #1c1c20; }
+[data-style="haikyuu"] .gacha-btn:hover { background: #ff7a1a; scale: 1.02; }
+.gacha-btn__num { font: 400 2.6rem / 1 var(--font-title); color: #ff7a1a; }
+
+/* --- Profil, contact : mêmes cases, trait fin ----------------------------- */
+[data-style="haikyuu"] .id-card { background: #ff7a1a; }
+[data-style="haikyuu"] .id-card__portrait span { font-family: var(--font-title); }
+
+/* --- Projets : catalogue en planche de manga « grand match » -----------------
+   Rythme inspiré des pages de match : une grande case panoramique, puis deux
+   cases séparées par une diagonale, puis trois cases plus serrées. Le motif
+   se répète tous les 6 projets (:nth-child(6n+…)). Les bords voisins sont
+   parallèles → gouttières en diagonale. */
+[data-style="haikyuu"] .projects { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+[data-style="haikyuu"] .project { --a: 0px; --b: 0px; --c: 0px; --d: 0px; --e: 0px; --f: 0px; --g: 0px; --h: 0px; grid-column: span 2; padding-bottom: 30px; }
+[data-style="haikyuu"] .project:nth-child(6n+1) { grid-column: span 6; --f: 26px; }
+[data-style="haikyuu"] .project:nth-child(6n+1) .project__cover { height: 150px; }
+[data-style="haikyuu"] .project:nth-child(6n+2) { grid-column: span 3; --b: 26px; --d: 13px; --c: 34px; }
+[data-style="haikyuu"] .project:nth-child(6n+3) { grid-column: span 3; --b: 13px; --g: 34px; }
+[data-style="haikyuu"] .project:nth-child(6n+4) { --c: 20px; }
+[data-style="haikyuu"] .project:nth-child(6n+5) { --g: 20px; --c: 20px; }
+[data-style="haikyuu"] .project:nth-child(6n+6) { --g: 20px; }
+[data-style="haikyuu"] .project:nth-child(6n+2) .project__cover,
+[data-style="haikyuu"] .project:nth-child(6n+3) .project__cover { height: 110px; }
+[data-style="haikyuu"] .project:nth-child(6n+2) { padding-right: 46px; }
+[data-style="haikyuu"] .project:nth-child(6n+3) { padding-left: 46px; }
+[data-style="haikyuu"] .project:hover { background: #ff7a1a; scale: 1; }
+[data-style="haikyuu"] .project__cover { height: 64px; margin: calc(-24px + var(--bw)) calc(-24px + var(--bw)) 6px; border-bottom: 1px solid #34343b; }
+[data-style="haikyuu"] .project h3 { font-size: 1.7rem; color: var(--ink); }
+[data-style="haikyuu"] .group-title { font-size: clamp(2rem, 5vw, 3rem); }
+@media (max-width: 900px) {
+  [data-style="haikyuu"] .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-style="haikyuu"] .project,
+  [data-style="haikyuu"] .project:nth-child(n) { grid-column: span 1; --b: 0px; --d: 0px; --c: 0px; --g: 0px; --f: 18px; padding-inline: 24px; }
+  [data-style="haikyuu"] .project:nth-child(6n+1) { grid-column: span 2; }
+  [data-style="haikyuu"] .manga--home { grid-template-areas: "hero" "town" "stand" "passion" "menu" "tick"; }
+  .cut-passion { grid-template-columns: minmax(0, 1fr); --b: 0px; padding: 30px 24px; }
+  [data-style="haikyuu"] .cut-stand { padding-left: 24px; }
+}
+@media (max-width: 560px) {
+  [data-style="haikyuu"] .projects { grid-template-columns: minmax(0, 1fr); }
+  [data-style="haikyuu"] .project:nth-child(6n+1) { grid-column: span 1; }
+}
+/* Téléphone couché : l'accueil tient sur un écran (hero + menu) */
+@media (orientation: landscape) and (max-height: 520px) {
+  [data-style="haikyuu"] .manga--home { grid-template-areas: "hero menu" "tick tick"; }
+  [data-style="haikyuu"] .cut-passion { display: none !important; }
+}
+[data-style="haikyuu"] .logo .logo__badge { color: #0c0c0e; }

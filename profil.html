@@ -12,10 +12,11 @@
   <link rel="apple-touch-icon" href="img/icon-192.png">
   <title>Profil — Andriamihaja Ranaivoson</title>
   <!-- Thème + transitions : à garder AVANT le CSS (voir README, partie Thèmes) -->
-  <script>(function(){var d=document.documentElement;try{var st=localStorage.getItem("morioh-style");if(st==="sobre")st="volley";var safe=localStorage.getItem("morioh-safety");if(!st&&matchMedia("(prefers-reduced-motion: reduce)").matches)st="volley";d.dataset.style=st||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}if(!safe||(!t&&matchMedia("(pointer: coarse)").matches&&!sessionStorage.getItem("morioh-started")))d.classList.add("needs-start");if(sessionStorage.getItem("morioh-portrait-ok"))d.classList.add("portrait-ok")}catch(e){}})()</script>
+  <script>(function(){var d=document.documentElement;try{var st=localStorage.getItem("morioh-style");if(st==="sobre"||st==="volley")st="haikyuu";var safe=localStorage.getItem("morioh-safety");if(!st&&matchMedia("(prefers-reduced-motion: reduce)").matches)st="haikyuu";d.dataset.style=st||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}if(!safe||(!t&&matchMedia("(pointer: coarse)").matches&&!sessionStorage.getItem("morioh-started")))d.classList.add("needs-start");if(sessionStorage.getItem("morioh-portrait-ok"))d.classList.add("portrait-ok")}catch(e){}})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Noto+Sans+JP:wght@900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E9%A3%9B&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/transition.js" defer></script>
   <script src="js/effects.js" defer></script>
@@ -36,7 +37,7 @@
     </nav>
     <div class="hud">
       <span class="hud__chip" title="Projets présentés"><span aria-hidden="true">★</span> 20 projets</span>
-      <button class="theme-toggle" type="button" data-theme-toggle>Mode Volley</button>
+      <button class="theme-toggle" type="button" data-theme-toggle>Mode Haikyū</button>
     </div>
   </header>
 
@@ -48,14 +49,16 @@
       <!-- Pour mettre ta photo : remplace le <span> par <img src="img/photo.jpg" alt=""> -->
       <div class="id-card__portrait" aria-hidden="true"><span class="id-card__rarity">SSR</span><span>AR</span><span class="id-card__stars">★★★★★</span></div>
       <div class="id-card__info">
-        <p class="label">スタンド使い · Stand user</p>
+        <p class="label only-jojo">スタンド使い · Stand user</p>
+        <p class="label only-hq">Profil</p>
         <h2 class="id-card__name" id="id-name">Andriamihaja Ranaivoson</h2>
         <p class="id-card__role">Architecte Data en alternance · Développeur fullstack</p>
         <dl class="id-card__facts">
           <dt>Basé à</dt><dd>Nancy (54)</dd>
           <dt>Entreprise</dt><dd>Interges, alternance 2026 – 2028</dd>
           <dt>Diplômes</dt><dd>RNCP 6 Concepteur Développeur d'Applications · Bachelor Game Design</dd>
-          <dt>Stand</dt><dd>「DRAGOSTEA DIN TEI」 ♪</dd>
+          <dt class="only-jojo">Stand</dt><dd class="only-jojo">「DRAGOSTEA DIN TEI」 ♪</dd>
+          <dt class="only-hq">Moteur</dt><dd class="only-hq">Une passion qu'on partage</dd>
         </dl>
         <div class="id-card__actions">
           <a class="btn" href="contact.html">Me contacter</a>
@@ -97,7 +100,8 @@
 
       <div class="profile__side">
         <section class="panel panel--tilt-r" aria-labelledby="stats-title">
-          <p class="label" id="stats-title">Stand : 「DRAGOSTEA DIN TEI」 ♪</p>
+          <p class="label only-jojo" id="stats-title">Stand : 「DRAGOSTEA DIN TEI」 ♪</p>
+          <p class="label only-hq">Compétences · auto-évaluation</p>
           <!-- Auto-évaluation façon fiche de Stand : S (hors norme), puis A (max) à E (min) -->
           <div class="stand-chart"
                data-stats='{"Back-end":"A","Data":"A","Front-end":"B","3D / XR":"A","IA":"B","Potentiel":"S"}'></div>
@@ -127,7 +131,8 @@
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré de JoJo's Bizarre Adventure (hommage non officiel).</span>
+    <span class="only-jojo">© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré de JoJo's Bizarre Adventure (hommage non officiel).</span>
+    <span class="only-hq">© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré du manga Haikyū!! (hommage non officiel).</span>
     <span class="tbc">To Be Continued</span>
   </footer>
 </body>

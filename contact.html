@@ -12,10 +12,11 @@
   <link rel="apple-touch-icon" href="img/icon-192.png">
   <title>Contact — Andriamihaja Ranaivoson</title>
   <!-- Thème + transition : à garder AVANT le CSS (voir README, partie Thèmes) -->
-  <script>(function(){var d=document.documentElement;try{var st=localStorage.getItem("morioh-style");if(st==="sobre")st="volley";var safe=localStorage.getItem("morioh-safety");if(!st&&matchMedia("(prefers-reduced-motion: reduce)").matches)st="volley";d.dataset.style=st||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}if(!safe||(!t&&matchMedia("(pointer: coarse)").matches&&!sessionStorage.getItem("morioh-started")))d.classList.add("needs-start");if(sessionStorage.getItem("morioh-portrait-ok"))d.classList.add("portrait-ok")}catch(e){}})()</script>
+  <script>(function(){var d=document.documentElement;try{var st=localStorage.getItem("morioh-style");if(st==="sobre"||st==="volley")st="haikyuu";var safe=localStorage.getItem("morioh-safety");if(!st&&matchMedia("(prefers-reduced-motion: reduce)").matches)st="haikyuu";d.dataset.style=st||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}if(!safe||(!t&&matchMedia("(pointer: coarse)").matches&&!sessionStorage.getItem("morioh-started")))d.classList.add("needs-start");if(sessionStorage.getItem("morioh-portrait-ok"))d.classList.add("portrait-ok")}catch(e){}})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Noto+Sans+JP:wght@900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E9%A3%9B&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/transition.js" defer></script>
   <script src="js/effects.js" defer></script>
@@ -36,7 +37,7 @@
     </nav>
     <div class="hud">
       <span class="hud__chip" title="Projets présentés"><span aria-hidden="true">★</span> 20 projets</span>
-      <button class="theme-toggle" type="button" data-theme-toggle>Mode Volley</button>
+      <button class="theme-toggle" type="button" data-theme-toggle>Mode Haikyū</button>
     </div>
   </header>
 
@@ -73,7 +74,8 @@
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré de JoJo's Bizarre Adventure (hommage non officiel).</span>
+    <span class="only-jojo">© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré de JoJo's Bizarre Adventure (hommage non officiel).</span>
+    <span class="only-hq">© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré du manga Haikyū!! (hommage non officiel).</span>
     <span class="tbc">To Be Continued</span>
   </footer>
 </body>

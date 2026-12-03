@@ -131,27 +131,35 @@ anime vers leur place, comme un film rembobiné :
 - **Liens non interceptés** : `target="_blank"`, Ctrl/Cmd+clic, `mailto:`, sites externes, ancres `#`.
 - **Accessibilité / thème sobre** : avec « réduire les animations » ou le thème sobre, simple fondu.
 
-## 5. Deux univers : JoJo et Volley (+ avertissement épilepsie)
+## 5. Deux univers : JoJo et Haikyū (+ avertissement épilepsie)
 
 **À la première visite**, un écran demande : « Êtes-vous sensible aux flashs lumineux ? »
-- **Oui** → univers **Volley** : noir et orange, **aucun flash**.
+- **Oui** → univers **Haikyū** : noir et orange, **aucun flash**.
 - **Non** → univers **JoJo** : flashs, inversions de couleurs, tremblements.
 
 Le choix est mémorisé dans `localStorage`. Si le système demande déjà moins d'animations
-(`prefers-reduced-motion`), « Volley » est mis en avant (« Recommandé »). Le bouton en haut à
-droite permet de changer d'univers à tout moment.
+(`prefers-reduced-motion`), « Haikyū » est mis en avant. Le bouton en haut à droite permet de
+changer d'univers à tout moment. 📖 Règle WCAG 2.3.1 :
+https://www.w3.org/WAI/WCAG21/Understanding/three-flashes-or-below-threshold
 
-**Pourquoi c'est important** : les flashs (plus de 3 par seconde, ou de grandes zones qui
-changent brusquement de luminosité) peuvent déclencher des crises d'épilepsie photosensible.
-C'est la règle WCAG 2.3.1. 📖 https://www.w3.org/WAI/WCAG21/Understanding/three-flashes-or-below-threshold
+### L'univers Haikyū : la passion comme fil conducteur
+Une passion peut être éphémère ou durer toute une vie, être un simple jeu ou un projet immense :
+c'est ce qu'on aime et qu'on partage qui forge notre personnalité et nos relations. Dans cet
+univers, **aucune référence à JoJo ni à la musique** :
+- un seul kanji, **飛** (« s'envoler »), tracé avec une police pinceau (Yuji Syuku, chargée
+  uniquement pour ce caractère grâce au paramètre `text=` de Google Fonts) ;
+- la phrase **« 敗者たちよ、明日は何者になる？ »** (« Vous, les perdants d'aujourd'hui… que
+  deviendrez-vous demain ? ») ;
+- le découpage manga reste, mais sobre : trait fin, noir et orange ;
+- **projets en catalogue**, sans gacha, dans un découpage de planche de match : une grande case
+  panoramique, puis deux cases en diagonale, puis trois cases serrées (`:nth-child(6n+…)`) ;
+- **transitions** : un coup de vent pousse un voile noir et des **plumes de corbeau** à travers
+  l'écran, et quelques plumes dérivent lentement en fond.
 
-**Univers Volley** : `<html data-style="volley">` redéfinit les variables CSS (noir `#0c0c0e`,
-orange `#ff7a1a`, police **Bebas Neue**) dans la section 16 de `style.css`. Les transitions
-entre pages deviennent **une nuée de corbeaux** (dessinés en SVG) qui traverse l'écran en
-tirant un voile noir : il couvre la page au départ, puis découvre la nouvelle à l'arrivée.
-Le mouvement est fluide, sans flash ni changement brusque de luminosité.
+**Technique** : les éléments `.only-jojo` sont cachés en mode Haikyū, et les `.only-hq` n'existent
+qu'en mode Haikyū. C'est le même HTML, et deux textes selon l'univers.
 
-**Pour changer l'univers par défaut** : `data-style="jojo"` ou `"volley"` sur `<html>`.
+**Pour changer l'univers par défaut** : `data-style="jojo"` ou `"haikyuu"` sur `<html>`.
 
 ## 6. Les modales « apparition de Stand »
 

@@ -16,11 +16,12 @@
   <!-- Thème + transitions : ce mini script DOIT rester dans le <head>, avant le CSS.
        Il s'exécute avant l'affichage : il applique le thème mémorisé et cache la page
        si l'on arrive par une transition ("arriving", + "heal" pour l'effet de réparation). -->
-  <script>(function(){var d=document.documentElement;try{var st=localStorage.getItem("morioh-style");if(st==="sobre")st="volley";var safe=localStorage.getItem("morioh-safety");if(!st&&matchMedia("(prefers-reduced-motion: reduce)").matches)st="volley";d.dataset.style=st||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}if(!safe||(!t&&matchMedia("(pointer: coarse)").matches&&!sessionStorage.getItem("morioh-started")))d.classList.add("needs-start");if(sessionStorage.getItem("morioh-portrait-ok"))d.classList.add("portrait-ok")}catch(e){}})()</script>
+  <script>(function(){var d=document.documentElement;try{var st=localStorage.getItem("morioh-style");if(st==="sobre"||st==="volley")st="haikyuu";var safe=localStorage.getItem("morioh-safety");if(!st&&matchMedia("(prefers-reduced-motion: reduce)").matches)st="haikyuu";d.dataset.style=st||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}if(!safe||(!t&&matchMedia("(pointer: coarse)").matches&&!sessionStorage.getItem("morioh-started")))d.classList.add("needs-start");if(sessionStorage.getItem("morioh-portrait-ok"))d.classList.add("portrait-ok")}catch(e){}})()</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Noto+Sans+JP:wght@900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E9%A3%9B&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
   <!-- defer : le script est téléchargé en parallèle et exécuté une fois le HTML lu -->
@@ -43,7 +44,7 @@
     </nav>
     <div class="hud">
       <span class="hud__chip" title="Projets présentés"><span aria-hidden="true">★</span> 20 projets</span>
-      <button class="theme-toggle" type="button" data-theme-toggle>Mode Volley</button>
+      <button class="theme-toggle" type="button" data-theme-toggle>Mode Haikyū</button>
     </div>
   </header>
 
@@ -51,7 +52,8 @@
     <!-- PLANCHE DE MANGA : chaque case (.panel) est découpée en trapèze avec
          clip-path. Les bords voisins sont parallèles → gouttières en diagonale. -->
     <section class="panel cut-hero" data-menacing="5">
-      <p class="stand-badge">スタンド使い · Architecte Data</p>
+      <p class="stand-badge only-jojo">スタンド使い · Architecte Data</p>
+      <p class="stand-badge only-hq">Architecte Data · Nancy</p>
       <h1 class="title-manga">Andriamihaja<br>Ranaivoson</h1>
       <p class="hero__intro">
         <strong>Architecte Data en alternance</strong> chez Interges et développeur fullstack, basé à Nancy.
@@ -67,47 +69,75 @@
     </section>
 
     <section class="panel cut-town town" aria-hidden="true">
-      <span class="town__kanji">ナンシー</span>
-      <span class="town__caption">NANCY · LORRAINE</span>
+      <span class="town__kanji only-jojo">ナンシー</span>
+      <span class="town__caption only-jojo">NANCY · LORRAINE</span>
+      <!-- Mode Haikyū : un seul kanji, 飛 (tobe) = « s'envoler » -->
+      <span class="tobe only-hq">飛</span>
+      <span class="town__caption only-hq">S'ENVOLER</span>
     </section>
 
-    <section class="panel cut-stand" aria-labelledby="stand-name">
-      <p class="cut-stand__label">スタンド · Stand</p>
-      <p class="cut-stand__name" id="stand-name">「DRAGOSTEA DIN TEI」 ♪</p>
-      <dl class="cut-stand__stats">
-        <dt>Pouvoir</dt><dd>Transforme les tâches répétitives en pipelines automatiques</dd>
-        <dt>Portée</dt><dd>Toute la chaîne de données de l'entreprise</dd>
-      </dl>
+    <section class="panel cut-stand">
+      <div class="only-jojo">
+        <p class="cut-stand__label">スタンド · Stand</p>
+        <p class="cut-stand__name">「DRAGOSTEA DIN TEI」 ♪</p>
+        <dl class="cut-stand__stats">
+          <dt>Pouvoir</dt><dd>Transforme les tâches répétitives en pipelines automatiques</dd>
+          <dt>Portée</dt><dd>Toute la chaîne de données de l'entreprise</dd>
+        </dl>
+      </div>
+      <!-- Mode Haikyū : la phrase qui donne le ton -->
+      <blockquote class="hq-quote only-hq">
+        <p class="hq-quote__jp" lang="ja">敗者たちよ、明日は何者になる？</p>
+        <p class="hq-quote__fr">« Vous, les perdants d'aujourd'hui… que deviendrez-vous demain ? »</p>
+      </blockquote>
+    </section>
+
+    <!-- Mode Haikyū : la passion comme fil conducteur -->
+    <section class="panel cut-passion only-hq" aria-labelledby="passion-title">
+      <h2 class="cut-passion__title" id="passion-title">Ce qui nous forge</h2>
+      <p>
+        Une passion peut être éphémère ou durer toute une vie. Ce peut être un simple jeu
+        ou un projet immense : c'est quelque chose qu'on aime, et qu'on partage avec les autres.
+      </p>
+      <p>
+        C'est elle qui forge notre personnalité et les liens que l'on construira demain.
+        Ce portfolio, c'est la mienne : comprendre les systèmes, et les rendre utiles aux gens.
+      </p>
     </section>
 
     <!-- MENU FAÇON JEU GACHA : grosses tuiles inclinées -->
     <nav class="gacha-menu" aria-label="Sections du portfolio">
       <a class="gacha-btn gacha-btn--pink" href="projets.html">
-        <span class="gacha-btn__icon" aria-hidden="true">巻</span>
-        <span class="gacha-btn__txt"><small aria-hidden="true">プロジェクト</small><strong>Projets</strong><em>12 perso · 8 en entreprise</em></span>
-        <span class="gacha-btn__new" aria-hidden="true">NEW!</span>
+        <span class="gacha-btn__icon only-jojo" aria-hidden="true">巻</span><span class="gacha-btn__num only-hq" aria-hidden="true">01</span>
+        <span class="gacha-btn__txt"><small class="only-jojo" aria-hidden="true">プロジェクト</small><strong>Projets</strong><em>12 perso · 8 en entreprise</em></span>
+        <span class="gacha-btn__new only-jojo" aria-hidden="true">NEW!</span>
       </a>
       <a class="gacha-btn gacha-btn--teal" href="profil.html">
-        <span class="gacha-btn__icon" aria-hidden="true">人</span>
-        <span class="gacha-btn__txt"><small aria-hidden="true">プロフィール</small><strong>Profil</strong><em>Parcours, compétences, Stand</em></span>
+        <span class="gacha-btn__icon only-jojo" aria-hidden="true">人</span><span class="gacha-btn__num only-hq" aria-hidden="true">02</span>
+        <span class="gacha-btn__txt"><small class="only-jojo" aria-hidden="true">プロフィール</small><strong>Profil</strong><em>Parcours et compétences</em></span>
       </a>
       <a class="gacha-btn gacha-btn--yellow" href="contact.html">
-        <span class="gacha-btn__icon" aria-hidden="true">信</span>
-        <span class="gacha-btn__txt"><small aria-hidden="true">コンタクト</small><strong>Contact</strong><em>Discutons d'une mission</em></span>
+        <span class="gacha-btn__icon only-jojo" aria-hidden="true">信</span><span class="gacha-btn__num only-hq" aria-hidden="true">03</span>
+        <span class="gacha-btn__txt"><small class="only-jojo" aria-hidden="true">コンタクト</small><strong>Contact</strong><em>Discutons d'une mission</em></span>
       </a>
     </nav>
 
     <div class="ticker" aria-hidden="true">
       <!-- Le texte est doublé pour que la boucle (translateX -50%) soit invisible -->
-      <span class="ticker__track">
+      <span class="ticker__track only-jojo">
         ★ DATA ★ SQL ★ AUTOMATISATION ★ POWER AUTOMATE ★ PIM ★ TYPESCRIPT ★ VUE ★ REACT ★ NESTJS ★ PYTHON ★ UNITY ★&nbsp;
         ★ DATA ★ SQL ★ AUTOMATISATION ★ POWER AUTOMATE ★ PIM ★ TYPESCRIPT ★ VUE ★ REACT ★ NESTJS ★ PYTHON ★ UNITY ★&nbsp;
+      </span>
+      <span class="ticker__track only-hq">
+        UNE PASSION · ÉPHÉMÈRE OU POUR TOUTE UNE VIE · ELLE FORGE QUI L'ON EST · ELLE SE PARTAGE ·&nbsp;
+        UNE PASSION · ÉPHÉMÈRE OU POUR TOUTE UNE VIE · ELLE FORGE QUI L'ON EST · ELLE SE PARTAGE ·&nbsp;
       </span>
     </div>
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré de JoJo's Bizarre Adventure (hommage non officiel).</span>
+    <span class="only-jojo">© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré de JoJo's Bizarre Adventure (hommage non officiel).</span>
+    <span class="only-hq">© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré du manga Haikyū!! (hommage non officiel).</span>
     <span class="tbc">To Be Continued</span>
   </footer>
 </body>

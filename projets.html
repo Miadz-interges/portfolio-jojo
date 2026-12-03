@@ -12,10 +12,11 @@
   <link rel="apple-touch-icon" href="img/icon-192.png">
   <title>Projets — Andriamihaja Ranaivoson</title>
   <!-- Thème + transition : à garder AVANT le CSS (voir README, partie Thèmes) -->
-  <script>(function(){var d=document.documentElement;try{var st=localStorage.getItem("morioh-style");if(st==="sobre")st="volley";var safe=localStorage.getItem("morioh-safety");if(!st&&matchMedia("(prefers-reduced-motion: reduce)").matches)st="volley";d.dataset.style=st||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}if(!safe||(!t&&matchMedia("(pointer: coarse)").matches&&!sessionStorage.getItem("morioh-started")))d.classList.add("needs-start");if(sessionStorage.getItem("morioh-portrait-ok"))d.classList.add("portrait-ok")}catch(e){}})()</script>
+  <script>(function(){var d=document.documentElement;try{var st=localStorage.getItem("morioh-style");if(st==="sobre"||st==="volley")st="haikyuu";var safe=localStorage.getItem("morioh-safety");if(!st&&matchMedia("(prefers-reduced-motion: reduce)").matches)st="haikyuu";d.dataset.style=st||d.dataset.style;var t=sessionStorage.getItem("morioh-break");if(t){d.classList.add("arriving");if(t.indexOf('"heal"')>-1)d.classList.add("heal")}if(!safe||(!t&&matchMedia("(pointer: coarse)").matches&&!sessionStorage.getItem("morioh-started")))d.classList.add("needs-start");if(sessionStorage.getItem("morioh-portrait-ok"))d.classList.add("portrait-ok")}catch(e){}})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Noto+Sans+JP:wght@900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E9%A3%9B&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/transition.js" defer></script>
   <script src="js/effects.js" defer></script>
@@ -37,7 +38,7 @@
     </nav>
     <div class="hud">
       <span class="hud__chip" title="Projets présentés"><span aria-hidden="true">★</span> 20 projets</span>
-      <button class="theme-toggle" type="button" data-theme-toggle>Mode Volley</button>
+      <button class="theme-toggle" type="button" data-theme-toggle>Mode Haikyū</button>
     </div>
   </header>
 
@@ -46,14 +47,14 @@
 
     <!-- Ancres (#...) sur la même page : transition.js les laisse passer sans animation -->
     <nav class="chapters" aria-label="Catégories de projets">
-      <a href="#gacha">Gacha</a>
+      <a class="only-jojo" href="#gacha">Gacha</a>
       <a href="#perso">Mes projets</a>
       <a href="#pro">En entreprise</a>
     </nav>
 
 
     <!-- BANNIÈRE GACHA : tirage d'un projet au hasard (js/gacha.js) -->
-    <section class="panel gacha-banner" id="gacha" aria-labelledby="gacha-title">
+    <section class="panel gacha-banner only-jojo" id="gacha" aria-labelledby="gacha-title">
       <div class="gacha-banner__art" aria-hidden="true">召喚</div>
       <div class="gacha-banner__info">
         <p class="gacha-banner__tag">Bannière permanente · ピックアップ</p>
@@ -192,17 +193,17 @@
         <article class="panel project" data-rarity="SSR">
           <div class="project__cover" style="--cover: var(--yellow)" aria-hidden="true">バーン!</div>
           <p class="status">Ce site</p>
-          <h3>Portfolio JoJo</h3>
-          <p>Ce site, avec deux thèmes et des transitions en éclats.</p>
+          <h3>Ce portfolio</h3>
+          <p>Ce site : deux univers graphiques et des transitions animées.</p>
           <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
           <button class="project__open" type="button">Ouvrir le dossier ▸</button>
           <template class="project__details">
-            <p>Ce portfolio, développé sans framework, dans un univers graphique inspiré de JoJo's Bizarre Adventure.</p>
+            <p>Ce portfolio, développé sans framework, avec deux univers graphiques au choix, dont un sans aucun flash.</p>
             <h4>Points clés</h4>
             <ul>
-              <li>Transitions entre pages : l'écran se brise en éclats, puis se « répare » au retour à l'accueil (clip-path, Web Animations API).</li>
-              <li>Modales « apparition de Stand » avec l'élément natif &lt;dialog&gt;.</li>
-              <li>Deux univers, JoJo et Volley (noir et orange, sans flash), avec des variables CSS.</li>
+              <li>Transitions entre pages animées (clip-path, Web Animations API), page découpée en éclats ou balayée par le vent.</li>
+              <li>Fenêtres de détail avec l'élément natif &lt;dialog&gt;.</li>
+              <li>Deux univers graphiques avec des variables CSS, et un avertissement pour l'épilepsie photosensible.</li>
               <li>Respect de prefers-reduced-motion et navigation au clavier.</li>
             </ul>
             <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li></ul>
@@ -451,7 +452,8 @@
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré de JoJo's Bizarre Adventure (hommage non officiel).</span>
+    <span class="only-jojo">© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré de JoJo's Bizarre Adventure (hommage non officiel).</span>
+    <span class="only-hq">© 2026 Andriamihaja Ranaivoson · Univers graphique inspiré du manga Haikyū!! (hommage non officiel).</span>
     <span class="tbc">To Be Continued</span>
   </footer>
 </body>

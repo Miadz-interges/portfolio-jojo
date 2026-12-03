@@ -90,24 +90,24 @@
   });
 
   /* 3. BASCULE DE THÈME ---------------------------------------------------------
-     Le thème est un simple attribut sur <html> : data-style="jojo" ou "volley".
+     Le thème est un simple attribut sur <html> : data-style="jojo" ou "haikyuu".
      Tout le reste est fait en CSS (voir la section 9 de style.css).
      Le choix est mémorisé dans localStorage, relu par le mini script du <head>. */
   const root = document.documentElement;
   const toggles = document.querySelectorAll("[data-theme-toggle]");
 
   function refreshToggles() {
-    const volley = root.dataset.style === "volley";
+    const hq = root.dataset.style === "haikyuu";
     toggles.forEach((btn) => {
-      btn.textContent = volley ? "Mode JoJo" : "Mode Volley";
-      btn.setAttribute("aria-pressed", String(volley));
-      btn.title = volley ? "Univers JoJo (contient des flashs)" : "Univers Volley (sans flash)";
+      btn.textContent = hq ? "Mode JoJo" : "Mode Haikyū";
+      btn.setAttribute("aria-pressed", String(hq));
+      btn.title = hq ? "Univers JoJo (contient des flashs)" : "Univers Haikyū (sans flash)";
     });
   }
   toggles.forEach((btn) =>
     btn.addEventListener("click", () => {
       const swap = () => {
-        root.dataset.style = root.dataset.style === "volley" ? "jojo" : "volley";
+        root.dataset.style = root.dataset.style === "haikyuu" ? "jojo" : "haikyuu";
         try { localStorage.setItem("morioh-style", root.dataset.style); } catch (e) { /* stockage bloqué */ }
         refreshToggles();
       };
@@ -177,7 +177,7 @@
 
   /* 6. MOTION DESIGN ------------------------------------------------------------
      a) cascade d'entrée  b) inclinaison 3D des cartes  c) onomatopée au clic */
-  const isJojo = () => root.dataset.style !== "volley";
+  const isJojo = () => root.dataset.style !== "haikyuu";
 
   // Le texte de chaque vignette est mis dans un <span> pour l'animer à part
   document.querySelectorAll(".projects .project__cover").forEach((cover) => {
@@ -255,6 +255,28 @@
     document.body.appendChild(burst);
     burst.addEventListener("animationend", () => burst.remove(), { once: true });
   });
+
+  /* 7. PLUMES QUI DÉRIVENT EN FOND (univers Haikyū) ----------------------------
+     Créées une seule fois ; le CSS ne les affiche qu'en mode Haikyū et les coupe
+     si l'utilisateur demande moins d'animations. Délais NÉGATIFS : chaque plume
+     démarre "en cours de route", l'écran n'est jamais vide au chargement. */
+  if (!reduceMotion) {
+    const air = document.createElement("div");
+    air.className = "feather-air";
+    air.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 7; i++) {
+      const f = document.createElement("div");
+      f.className = "feather";
+      f.innerHTML = '<svg viewBox="0 0 80 24"><path class="feather__vane" d="M4 13C16 4 40 1 76 6c-6 2-10 5-14 7 4 1 8 3 12 6-26 4-52 2-70-6z"/><path class="feather__shaft" d="M2 13.5C30 12 54 11 78 9"/></svg>';
+      f.style.setProperty("--y", `${rand(8, 88)}%`);
+      f.style.setProperty("--s", rand(0.6, 1.3).toFixed(2));
+      const t = rand(18, 30);
+      f.style.setProperty("--t", `${t.toFixed(1)}s`);
+      f.style.setProperty("--d", `${(-rand(0, t)).toFixed(1)}s`);
+      air.appendChild(f);
+    }
+    document.body.prepend(air);
+  }
 
   /* 5. FORMULAIRE (démo) ------------------------------------------------------
      Un site statique n'a pas de serveur pour recevoir les messages.

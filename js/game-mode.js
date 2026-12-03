@@ -4,9 +4,9 @@
    A. PREMIÈRE VISITE (tous les appareils) : avertissement « épilepsie
       photosensible ». L'univers JoJo contient des flashs, des inversions de
       couleurs et des tremblements. Si la personne y est sensible, on l'envoie
-      dans l'univers Volley (aucun flash). Le choix est mémorisé (localStorage).
+      dans l'univers Haikyū (aucun flash). Le choix est mémorisé (localStorage).
       Si le système demande déjà moins d'animations (prefers-reduced-motion),
-      le bouton « Volley » est mis en avant.
+      le bouton « Haikyū » est mis en avant.
    B. TÉLÉPHONE, visites suivantes : écran titre « タップしてスタート ».
       Un navigateur n'autorise le plein écran QUE juste après un geste de
       l'utilisateur : le toucher sur l'écran de démarrage sert de geste.
@@ -46,9 +46,9 @@
     root.dataset.style = style;
     store("morioh-style", style);
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-      const volley = style === "volley";
-      btn.textContent = volley ? "Mode JoJo" : "Mode Volley";
-      btn.setAttribute("aria-pressed", String(volley));
+      const hq = style === "haikyuu";
+      btn.textContent = hq ? "Mode JoJo" : "Mode Haikyū";
+      btn.setAttribute("aria-pressed", String(hq));
     });
   }
 
@@ -85,8 +85,8 @@
           </p>
           <p class="safety__question">Êtes-vous sensible aux flashs lumineux ?</p>
           <div class="safety__choices">
-            <button class="safety__btn safety__btn--volley" type="button" data-universe="volley">
-              <strong>Oui</strong><span>Univers Volley · sans aucun flash</span>
+            <button class="safety__btn safety__btn--volley" type="button" data-universe="haikyuu">
+              <strong>Oui</strong><span>Univers Haikyū · sans aucun flash</span>
             </button>
             <button class="safety__btn safety__btn--jojo" type="button" data-universe="jojo">
               <strong>Non</strong><span>Univers JoJo · effets intenses</span>
@@ -100,7 +100,7 @@
       splash.querySelectorAll("[data-universe]").forEach((btn) =>
         btn.addEventListener("click", () => {
           const universe = btn.dataset.universe;
-          store("morioh-safety", universe === "volley" ? "sensible" : "ok");
+          store("morioh-safety", universe === "haikyuu" ? "sensible" : "ok");
           setUniverse(universe);
           start(splash);
         }, { once: true })

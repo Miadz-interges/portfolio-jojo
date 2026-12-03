@@ -94,7 +94,8 @@
   function fill(card) {
     const rarity = card.dataset.rarity;
     const cover = card.querySelector(".project__cover");
-    $(".gs__cover").textContent = cover.textContent.trim();
+    $(".gs__cover").replaceChildren(...cover.cloneNode(true).childNodes);   // texte + image + logo
+    $(".gs__cover").className = cover.className + " gs__cover";
     $(".gs__cover").style.cssText = cover.style.cssText;        // reprend --cover (la couleur)
     $(".gs__stars").textContent = `${rarity} ${STARS[rarity]}`;
     $(".gs__status").textContent = card.querySelector(".status")?.textContent ?? "";

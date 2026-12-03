@@ -46,6 +46,7 @@ portfolio-morioh/
 
 | Quoi | Où |
 |---|---|
+| Images et logos des projets | Voir **[IMAGES.md](IMAGES.md)** : formats, tailles et noms de fichiers |
 | Ta photo | Mettre `img/photo.jpg` et remplacer le `<span>AR</span>` du portrait dans `profil.html` par `<img src="img/photo.jpg" alt="">` |
 | Couleurs | Variables en haut de `css/style.css` (`--pink`, `--teal`…) |
 | Notes du graphique (A → E) | Attribut `data-stats` dans `profil.html` |

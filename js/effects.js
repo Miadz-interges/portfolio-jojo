@@ -138,7 +138,8 @@
       btn.addEventListener("click", () => {
         const card = btn.closest(".project");
         const cardCover = card.querySelector(".project__cover");
-        cover.textContent = cardCover.textContent;
+        cover.replaceChildren(...cardCover.cloneNode(true).childNodes);   // texte + image + logo
+        cover.className = cardCover.className + " stand-modal__cover";
         cover.style.cssText = cardCover.style.cssText;   // reprend --cover (la couleur)
         status.textContent = card.querySelector(".status")?.textContent ?? "";
         title.textContent = card.querySelector("h3").textContent;
@@ -185,6 +186,30 @@
     span.className = "project__cover-text";
     span.textContent = cover.textContent;
     cover.replaceChildren(span);
+  });
+
+  // Images et logos de projets : renseignés dans le HTML (data-cover, data-logo).
+  // Vides = on garde la vignette dessinée en CSS. Voir IMAGES.md pour les formats.
+  document.querySelectorAll(".project").forEach((card) => {
+    const cover = card.querySelector(".project__cover");
+    if (!cover) return;
+    if (card.dataset.cover) {
+      const img = new Image();
+      img.className = "project__img";
+      img.src = card.dataset.cover;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      cover.prepend(img);
+      cover.classList.add("has-img");
+    }
+    if (card.dataset.logo) {
+      const logo = new Image();
+      logo.className = "project__logo";
+      logo.src = card.dataset.logo;
+      logo.alt = "";
+      cover.append(logo);
+    }
   });
 
   // a) Cascade d'entrée : on numérote les éléments du premier écran (--i).

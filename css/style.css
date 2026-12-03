@@ -2417,3 +2417,128 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
   [data-style="haikyuu"] .cut-passion { display: none !important; }
 }
 [data-style="haikyuu"] .logo .logo__badge { color: #0c0c0e; }
+
+
+/* =========================================================================
+   18. STORYTELLING, PLUMES PLUS VISIBLES, IMAGES DE PROJETS
+   ========================================================================= */
+
+/* --- a) Fond Haikyū retravaillé : charbon chaud + lueurs orange ----------
+   Les plumes sont presque noires : il faut un fond un peu plus clair et
+   chaud derrière elles pour qu'elles se détachent. */
+[data-style="haikyuu"] {
+  --page-bg:
+    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(255, 122, 26, .34), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(255, 122, 26, .16), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 0% 60%, rgba(255, 160, 80, .08), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 159px, rgba(255, 122, 26, .06) 159px 160px),
+    #17131a;
+}
+
+/* --- b) Plumes : silhouette noire + liseré clair + tige orange + halo ----
+   Le halo (drop-shadow) est calculé une seule fois : la plume bouge, mais son
+   dessin ne change pas (seul le transform est animé). */
+.feather svg { filter: drop-shadow(0 0 3px rgba(255, 122, 26, .7)) drop-shadow(0 2px 6px rgba(0, 0, 0, .6)); }
+.feather__vane { fill: #060608; stroke: rgba(255, 236, 220, .75); stroke-width: 1.1; }
+.feather__shaft { stroke: #ff8a2e; stroke-width: 1.4; }
+.feather-air .feather { opacity: .9; }
+
+/* --- c) Encadrés de narration (comme les cartouches de texte des mangas) --- */
+.narration {
+  display: inline-block;
+  max-width: 46ch;
+  margin: 0 0 12px;
+  padding: 8px 14px;
+  font: 600 .95rem / 1.45 var(--font-body);
+  color: #0c0c0e;
+  background: #f3efe8;
+  border-left: 4px solid #ff7a1a;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, .45);
+  rotate: -.6deg;
+}
+.narration--end { margin: 16px 0 0; rotate: .5deg; align-self: flex-end; }
+.chapter { display: block; font: 400 1rem var(--font-title); letter-spacing: .08em; color: #ff7a1a; }
+
+/* --- d) Bande des 5 chapitres (accueil, mode Haikyū) ---------------------- */
+.cut-passion { grid-template-columns: minmax(0, .9fr) minmax(0, 2.1fr); align-items: center; }
+.story__kicker { margin: 0 0 4px; font: 400 1rem var(--font-title); letter-spacing: .25em; color: var(--purple); }
+.story__lead { margin: 12px 0 14px; line-height: 1.6; color: #d6d1cb; }
+.story__more { font: 400 1.15rem var(--font-title); letter-spacing: .06em; color: #ff7a1a; text-decoration: none; }
+.story__more:hover { text-decoration: underline; }
+.story {                                            /* 5 mini-cases inclinées = une bande de manga */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  counter-reset: none;
+}
+.story li {
+  display: grid;
+  align-content: end;
+  gap: 4px;
+  min-height: 170px;
+  padding: 14px 20px 14px 22px;
+  background:
+    linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, .55)),
+    linear-gradient(160deg, #26262b, #141417);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  transition: background .3s;
+}
+.story li:last-child { background: linear-gradient(180deg, transparent 20%, rgba(0, 0, 0, .35)), linear-gradient(160deg, #ff7a1a, #b8470a); }
+.story li:hover { background: linear-gradient(160deg, #34343b, #1c1c20); }
+.story li:last-child:hover { background: linear-gradient(160deg, #ff8a2e, #c4520f); }
+.story span { font: 400 .95rem var(--font-title); letter-spacing: .1em; color: #ff7a1a; }
+.story li:last-child span { color: #0c0c0e; }
+.story b { font: 400 1.5rem / 1 var(--font-title); letter-spacing: .03em; color: var(--ink); }
+.story em { font-style: normal; font-size: .82rem; color: #bdb7b0; line-height: 1.35; }
+.story li:last-child em { color: #1b1208; }
+@media (max-width: 900px) {
+  .cut-passion { grid-template-columns: minmax(0, 1fr); }
+  .story { grid-template-columns: repeat(5, minmax(150px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .story li { scroll-snap-align: start; min-height: 150px; }
+}
+
+/* --- e) Images et logos de projets (data-cover / data-logo, voir IMAGES.md) --- */
+.project__cover { position: relative; }
+.project__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                                /* l'image remplit la vignette, les bords sont rognés */
+  object-position: center;
+  z-index: 0;
+}
+.project__cover-text { position: relative; z-index: 1; }
+.project__logo {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 10px;
+  width: 52px;
+  height: 52px;
+  padding: 6px;
+  object-fit: contain;
+  background: #fff;
+  border: 3px solid var(--ink);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);   /* hexagone (JoJo) */
+}
+/* JoJo : trame manga par-dessus l'image, onomatopée toujours lisible */
+.project__cover.has-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(27, 15, 46, .35) 1.2px, transparent 1.8px) 0 0 / 7px 7px;
+  mix-blend-mode: multiply;
+}
+/* Haikyū : image en noir et blanc teintée d'orange, sans onomatopée */
+[data-style="haikyuu"] .project__img { filter: grayscale(1) contrast(1.15) brightness(.75); }
+[data-style="haikyuu"] .project__cover.has-img::after { background: linear-gradient(100deg, rgba(255, 122, 26, .45), rgba(255, 122, 26, .05) 70%); mix-blend-mode: color; }
+[data-style="haikyuu"] .project__logo { clip-path: none; border-radius: 50%; border: 2px solid #ff7a1a; background: #0c0c0e; }
+[data-style="haikyuu"] .project__cover.has-img { height: 140px; }
+[data-style="haikyuu"] .project:nth-child(6n+1) .project__cover.has-img { height: 220px; }
+.story b { font-size: clamp(1.05rem, 1.55vw, 1.5rem); overflow-wrap: anywhere; }

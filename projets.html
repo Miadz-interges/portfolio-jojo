@@ -45,6 +45,8 @@
   <main class="manga">
     <h1 class="title-section">Projets <span class="title-jp" aria-hidden="true">プロジェクト</span></h1>
 
+    <p class="narration only-hq">Chaque projet est une page de l'histoire. Certains ont duré 48 heures, d'autres m'accompagnent encore.</p>
+
     <!-- Ancres (#...) sur la même page : transition.js les laisse passer sans animation -->
     <nav class="chapters" aria-label="Catégories de projets">
       <a class="only-jojo" href="#gacha">Gacha</a>
@@ -78,7 +80,7 @@
       <h2 class="group-title"><span class="group-num">其の一</span> Mes projets</h2>
       <div class="projects">
 
-        <article class="panel project project--wide" data-rarity="SSR">
+        <article class="panel project project--wide" data-rarity="SSR" data-slug="portfolio-2026" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--teal)" aria-hidden="true">ポートフォリオ</div>
           <p class="status">En ligne · Vercel</p>
           <h3>Portfolio 2026</h3>
@@ -98,7 +100,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="SR">
+        <article class="panel project" data-rarity="SR" data-slug="hubspace" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--violet)" aria-hidden="true">ハブ</div>
           <p class="status">En développement</p>
           <h3>HubSpace</h3>
@@ -118,7 +120,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="SR">
+        <article class="panel project" data-rarity="SR" data-slug="gestureflow-ai" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--pink)" aria-hidden="true">ジェスチャー</div>
           <p class="status">Prototype expérimental</p>
           <h3>GestureFlow AI</h3>
@@ -137,7 +139,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="SR">
+        <article class="panel project" data-rarity="SR" data-slug="whodistrack" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--yellow)" aria-hidden="true">♪ドン!</div>
           <p class="status">Construit en 48 h</p>
           <h3>WhoDisTrack</h3>
@@ -157,7 +159,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="R">
+        <article class="panel project" data-rarity="R" data-slug="contextsub-overlay" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--teal)" aria-hidden="true">字幕</div>
           <p class="status">En conception</p>
           <h3>ContextSub Overlay</h3>
@@ -176,7 +178,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="SR">
+        <article class="panel project" data-rarity="SR" data-slug="volley-arcade" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--violet)" aria-hidden="true">ボレー</div>
           <p class="status">Version 1.0.42</p>
           <h3>Volley Arcade</h3>
@@ -190,7 +192,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="SSR">
+        <article class="panel project" data-rarity="SSR" data-slug="ce-portfolio" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--yellow)" aria-hidden="true">バーン!</div>
           <p class="status">Ce site</p>
           <h3>Ce portfolio</h3>
@@ -210,7 +212,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="R">
+        <article class="panel project" data-rarity="R" data-slug="shadow-pop" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--pink)" aria-hidden="true">影</div>
           <p class="status">Prototype technique</p>
           <h3>Shadow Pop</h3>
@@ -223,7 +225,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="R">
+        <article class="panel project" data-rarity="R" data-slug="batalia-plantus" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--teal)" aria-hidden="true">ベチャ</div>
           <p class="status">Prototype jouable</p>
           <h3>Batalia Plantus</h3>
@@ -236,7 +238,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="R">
+        <article class="panel project" data-rarity="R" data-slug="rolling-canyon" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--violet)" aria-hidden="true">ゴロゴロ</div>
           <p class="status">Prototype gameplay</p>
           <h3>Rolling in the Deep Canyon</h3>
@@ -249,7 +251,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="R">
+        <article class="panel project" data-rarity="R" data-slug="veille-ram-ddr5" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--yellow)" aria-hidden="true">メモリ</div>
           <p class="status">Outil perso</p>
           <h3>Veille prix RAM DDR5</h3>
@@ -263,7 +265,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="R">
+        <article class="panel project" data-rarity="R" data-slug="mini-os-montre" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--pink)" aria-hidden="true">時計</div>
           <p class="status">Étude technique</p>
           <h3>Mini OS pour montre</h3>
@@ -289,7 +291,7 @@
       <p class="group-intro">Alternance d'Architecte Data chez Interges : automatisation des tâches chronophages, outils et pipelines de suivi. Code privé, détails volontairement limités.</p>
       <div class="projects">
 
-        <article class="panel project project--wide" data-rarity="SSR">
+        <article class="panel project project--wide" data-rarity="SSR" data-slug="workflow-donnees" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--violet)" aria-hidden="true">ワークフロー</div>
           <p class="status">Interges · Alternance · Conception et développement · POC déployé</p>
           <h3>Workflow de gouvernance des données de référence</h3>
@@ -311,7 +313,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="SSR">
+        <article class="panel project" data-rarity="SSR" data-slug="pipeline-medias" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--teal)" aria-hidden="true">パイプライン</div>
           <p class="status">Interges · Alternance · Automatisation</p>
           <h3>Pipeline d'intégration des médias produits</h3>
@@ -331,7 +333,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="R">
+        <article class="panel project" data-rarity="R" data-slug="automatisation-processus" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--yellow)" aria-hidden="true">オート</div>
           <p class="status">Interges · Alternance · Automatisation</p>
           <h3>Automatisation de processus métier</h3>
@@ -344,7 +346,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="R">
+        <article class="panel project" data-rarity="R" data-slug="reporting-donnees" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--pink)" aria-hidden="true">データ</div>
           <p class="status">Interges · Alternance · Data</p>
           <h3>Reporting et analyse de données</h3>
@@ -361,7 +363,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="SR">
+        <article class="panel project" data-rarity="SR" data-slug="plateforme-catalogue" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--violet)" aria-hidden="true">カタログ</div>
           <p class="status">Interges · Alternance · Conception et développement</p>
           <h3>Plateforme catalogue connectée au PIM</h3>
@@ -380,7 +382,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="R">
+        <article class="panel project" data-rarity="R" data-slug="suivi-production" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--teal)" aria-hidden="true">生産</div>
           <p class="status">Interges · Alternance · Maintenance évolutive</p>
           <h3>Outils de suivi de la production</h3>
@@ -398,7 +400,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="SR">
+        <article class="panel project" data-rarity="SR" data-slug="reservation-parkings" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--yellow)" aria-hidden="true">パーキング</div>
           <p class="status">ALT Incubator Tech · 2025</p>
           <h3>Réservation de parkings</h3>
@@ -415,7 +417,7 @@
           </template>
         </article>
 
-        <article class="panel project" data-rarity="SR">
+        <article class="panel project" data-rarity="SR" data-slug="outils-xr" data-cover="" data-logo="">
           <div class="project__cover" style="--cover: var(--pink)" aria-hidden="true">エックスアール</div>
           <p class="status">Continental Automotive · Stage 2024</p>
           <h3>Outils XR pour tests véhicule</h3>

@@ -568,19 +568,28 @@
       // La taille (k) traduit la profondeur : les proches arrivent énormes et
       // rapetissent, les lointaines arrivent minuscules et grossissent un peu.
       const angle = rand(0, Math.PI * 2);
-      const dist = rand(...D.dist) * Math.hypot(W, H) * 0.6;
-      const r0 = rand(-180, 180);
-      const at = (u, k, dr) => ({ x: cx - 40 + Math.cos(angle) * dist * u, y: cy - 12 + Math.sin(angle) * dist * u * 0.8, r: r0 + dr, k });
-      const start = at(1, rand(...D.kEnd), 0);                         // loin du clic
-      const mid = at(0.55, rand(...D.kMid), rand(-80, 80));
-      const end = at(rand(0.18, 0.4), rand(...D.kMid) * 0.9, rand(-160, 160));   // tout près du clic
+      // Départ DANS l'écran (sinon on ne voit pas le trajet) : distance limitée
+      // à ce qui reste visible dans la direction choisie.
+      const room = Math.min(
+        Math.abs(Math.cos(angle)) > 0.01 ? (Math.cos(angle) > 0 ? W - cx : cx) / Math.abs(Math.cos(angle)) : Infinity,
+        Math.abs(Math.sin(angle)) > 0.01 ? (Math.sin(angle) > 0 ? H - cy : cy) / Math.abs(Math.sin(angle) * 0.8) : Infinity);
+      const dist = Math.min(rand(...D.dist) * Math.hypot(W, H) * 0.6, room * 0.95);
+      // La plume POINTE vers le clic (le dessin SVG pointe vers la droite = 0°),
+      // avec un léger flottement : on lit tout de suite la direction du vent.
+      const aim = (angle * 180) / Math.PI + 180;
+      const at = (u, k, dr) => ({ x: cx - 40 + Math.cos(angle) * dist * u, y: cy - 12 + Math.sin(angle) * dist * u * 0.8, r: aim + dr, k });
+      const start = at(1, rand(...D.kEnd), rand(-25, 25));                     // loin du clic
+      const mid = at(0.55, rand(...D.kMid), rand(-35, 35));
+      const end = at(rand(0.12, 0.3), rand(...D.kMid) * 0.9, rand(-70, 70));   // tout près du clic
       finals.push({ ...end, depth });
       anims.push(play(f, [
         { transform: featherTransform(start), opacity: 0 },
-        { transform: featherTransform(mid), opacity: D.opacity, offset: 0.4 },
+        { transform: featherTransform(at(0.9, start.k, start.r - aim)), opacity: D.opacity, offset: 0.12 },  // visible très vite
+        { transform: featherTransform(mid), opacity: D.opacity, offset: 0.55 },
         { transform: featherTransform(end), opacity: D.opacity },
-      ], { duration: rand(800, 1150) * (depth === "near" ? 0.85 : depth === "far" ? 1.15 : 1),   // parallaxe
-           delay: rand(0, 160), easing: "cubic-bezier(.12, .75, .3, 1)", fill: "both" }));
+      ], { duration: rand(1250, 1600) * (depth === "near" ? 0.85 : depth === "far" ? 1.15 : 1),   // parallaxe
+           // Accélère puis freine doucement : le trajet reste visible du début à la fin
+           delay: rand(0, 160), easing: "cubic-bezier(.4, .05, .35, 1)", fill: "both" }));
     }
     await settle(2);
     const veil = play(layer.querySelector(".feather-burst__veil"), [{ opacity: 0 }, { opacity: 1 }],

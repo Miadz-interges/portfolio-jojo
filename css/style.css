@@ -2330,8 +2330,9 @@ body:has(dialog[open]) { overflow: hidden; }   /* bloque le défilement de la pa
     radial-gradient(circle at 50% 45%, rgba(255, 122, 26, .18), transparent 60%),
     #101013;
 }
-.tobe {                                              /* 飛 : tracé au pinceau */
-  font: 400 clamp(6rem, 14vw, 10rem) / 1 "Yuji Syuku", "Noto Sans JP", serif;
+.tobe {                                              /* 飛べ : tracé au pinceau, à la verticale */
+  writing-mode: vertical-rl;                         /* écriture verticale japonaise : 飛 au-dessus de べ */
+  font: 400 clamp(4.6rem, 9vw, 7.4rem) / 1 "Yuji Syuku", "Noto Sans JP", serif;
   color: #ff7a1a;
   text-shadow: 0 0 40px rgba(255, 122, 26, .35);
 }

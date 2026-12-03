@@ -147,8 +147,8 @@ https://www.w3.org/WAI/WCAG21/Understanding/three-flashes-or-below-threshold
 Une passion peut être éphémère ou durer toute une vie, être un simple jeu ou un projet immense :
 c'est ce qu'on aime et qu'on partage qui forge notre personnalité et nos relations. Dans cet
 univers, **aucune référence à JoJo ni à la musique** :
-- un seul kanji, **飛** (« s'envoler »), tracé avec une police pinceau (Yuji Syuku, chargée
-  uniquement pour ce caractère grâce au paramètre `text=` de Google Fonts) ;
+- **飛べ** (*tobe*, « envole-toi ! »), écrit à la verticale avec une police pinceau (Yuji Syuku,
+  chargée uniquement pour ces deux caractères grâce au paramètre `text=` de Google Fonts) ;
 - la phrase **« 敗者たちよ、明日は何者になる？ »** (« Vous, les perdants d'aujourd'hui… que
   deviendrez-vous demain ? ») ;
 - le découpage manga reste, mais sobre : trait fin, noir et orange ;

@@ -573,14 +573,14 @@
     switch (behavior) {
       case "fall": {                          // tombe lentement en se balançant
         const drop = rand(140, 320);
-        return [p(0, 0, 0, 1, 1), p(sway, drop * 0.4, 25, 1, 1, 0.35), p(-sway * 0.6, drop * 0.75, -15, 0.95, 0.8, 0.7), p(sway * 0.3, drop, 20, 0.9, 0)];
+        return [p(0, 0, 0, 1, 1), p(sway, drop * 0.4, 25, 1, 1, 0.35), p(-sway * 0.6, drop * 0.75, -15, 0.95, 1, 0.75), p(sway * 0.3, drop, 20, 0.9, 0)];
       }
       case "hover":                           // reste presque en suspension
-        return [p(0, 0, 0, 1, 1), p(sway * 0.4, -rand(8, 25), rand(-30, 30), 1.03, 1, 0.5), p(sway * 0.2, rand(10, 40), rand(-40, 40), 1, 0)];
+        return [p(0, 0, 0, 1, 1), p(sway * 0.4, -rand(8, 25), rand(-30, 30), 1.03, 1, 0.5), p(sway * 0.3, rand(5, 20), rand(-30, 30), 1, 1, 0.8), p(sway * 0.2, rand(10, 40), rand(-40, 40), 1, 0)];
       case "spin":                            // tournoie sur elle-même en dérivant
-        return [p(0, 0, 0, 1, 1), p(sway, rand(40, 90), rand(180, 260) * Math.sign(sway), 0.95, 0.9, 0.55), p(sway * 1.6, rand(110, 200), rand(360, 520) * Math.sign(sway), 0.85, 0)];
+        return [p(0, 0, 0, 1, 1), p(sway, rand(40, 90), rand(180, 260) * Math.sign(sway), 0.95, 1, 0.55), p(sway * 1.6, rand(110, 200), rand(360, 520) * Math.sign(sway), 0.85, 0)];
       default:                                // s'éloigne (rapetisse) en remontant un peu
-        return [p(0, 0, 0, 1, 1), p(sway * 0.3, -rand(10, 40), rand(-40, 40), 0.6, 0.8, 0.5), p(sway * 0.5, -rand(30, 70), rand(-60, 60), 0.3, 0)];
+        return [p(0, 0, 0, 1, 1), p(sway * 0.3, -rand(10, 40), rand(-40, 40), 0.6, 1, 0.55), p(sway * 0.5, -rand(30, 70), rand(-60, 60), 0.3, 0)];
     }
   }
 
@@ -599,15 +599,21 @@
     root.classList.remove("arriving", "heal");
     await settle(3);
     announceReveal(false);
-    // Fondu de la nouvelle page (le voile s'efface) pendant que les plumes retombent
-    const veil = play(layer.querySelector(".feather-burst__veil"), [{ opacity: 1 }, { opacity: 0 }],
-      { duration: 1100, delay: 150, easing: "ease-in-out", fill: "forwards" });
+    // Fondu de la nouvelle page (le voile s'efface) pendant que les plumes retombent.
+    // ⚠ Ici on N'applique PAS le facteur TIME : les plumes doivent rester visibles
+    // un bon moment sur la nouvelle page, comme dans la scène de l'anime.
+    const veil = layer.querySelector(".feather-burst__veil").animate([{ opacity: 1 }, { opacity: 0 }],
+      { duration: 900, delay: 100, easing: "ease-in-out", fill: "forwards" });
     const anims = feathers.map(([f, s]) =>
-      play(f, settleKeyframes(s, BEHAVIORS[Math.floor(Math.random() * BEHAVIORS.length)]),
-        { duration: rand(1600, 2700), delay: rand(0, 300), easing: "cubic-bezier(.35, 0, .45, 1)", fill: "forwards" })
+      f.animate(settleKeyframes(s, BEHAVIORS[Math.floor(Math.random() * BEHAVIORS.length)]),
+        { duration: rand(3200, 5000), delay: rand(0, 400), easing: "cubic-bezier(.3, 0, .5, 1)", fill: "forwards" })
     );
-    await done([...anims, veil]);
-    layer.remove();
+    await veil.finished;
+    // La page est visible : on la rend cliquable tout de suite, les plumes
+    // continuent de tomber par-dessus comme un simple décor.
+    layer.style.pointerEvents = "none";
+    busy = false;
+    done(anims).then(() => layer.remove());
   }
 
   function sparkle(layer, x, y, delay) {
@@ -642,8 +648,8 @@
     }
 
     busy = true;
-    if (hqMode()) await feathersSettleIn();
-    else if (data.mode === "heal" && isHome(location)) await rebuildHome();
+    if (hqMode()) { await feathersSettleIn(); return; }   // (rend la main dès la fin du fondu)
+    if (data.mode === "heal" && isHome(location)) await rebuildHome();
     else await revealFromVoid(data);
     busy = false;
   }
